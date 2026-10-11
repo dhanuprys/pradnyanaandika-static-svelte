@@ -1,4 +1,5 @@
 import { BookOpen, PenTool, LayoutDashboard } from '@lucide/svelte';
+import cvPdf from '$lib/assets/docs/CV_Andika _Pradnyana.pdf';
 import type { SiteLink, ServiceLink, SocialLink } from './types';
 
 // Re-export types for convenience
@@ -36,7 +37,7 @@ export const SITE_CONFIG = {
 		jobTitle: 'Lecturer & Researcher in Educational Technology',
 		avatar: 'https://pradnya.com/images/andika.png',
 		url: 'https://pradnya.com/about',
-		cvUrl: '/files/cv-andika.md',
+		cvUrl: cvPdf,
 		sameAs: [
 			'https://scholar.google.com',
 			'https://scopus.com',
