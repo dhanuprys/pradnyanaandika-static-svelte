@@ -22,16 +22,16 @@
 				<p class="mb-6 text-sm text-gray-400">
 					{siteConfig.brand.description}
 				</p>
-				<div class="flex gap-4">
+				<div class="flex flex-wrap gap-2.5">
 					{#each socialsConfig as social (social.id)}
 						<a
 							href={social.url}
 							target="_blank"
 							rel="noopener noreferrer external"
-							class="text-gray-400 transition-colors hover:text-white"
+							class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-all hover:bg-white/10 hover:text-white active:scale-95"
 							aria-label={social.name}
 						>
-							<div class="h-5 w-5 fill-current [&>svg]:h-full [&>svg]:w-full">
+							<div class="h-4.5 w-4.5 fill-current [&>svg]:h-full [&>svg]:w-full">
 								<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 								{@html social.svg}
 							</div>

@@ -21,7 +21,7 @@
 
 		<!-- Location Pill -->
 		<span
-			class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs backdrop-blur-md"
+			class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-900/80 px-2.5 py-1 text-xs font-bold text-white shadow-xs backdrop-blur-md"
 		>
 			<MapPin class="h-3.5 w-3.5 text-blue-400" />
 			{program.location}
@@ -29,7 +29,7 @@
 
 		<!-- Beneficiary Impact Pill -->
 		<span
-			class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-600/90 px-3 py-1 text-[11px] font-extrabold text-white shadow-xs backdrop-blur-md"
+			class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-600/90 px-3 py-1 text-xs font-extrabold text-white shadow-xs backdrop-blur-md"
 		>
 			<Users class="h-3.5 w-3.5" /> Dampak: {program.beneficiaries}
 		</span>
@@ -42,7 +42,7 @@
 				<Building2 class="h-3.5 w-3.5 text-blue-600" />
 				<span class="line-clamp-1">Mitra: {program.partner}</span>
 			</div>
-			<span class="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-slate-500">
+			<span class="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-slate-500">
 				<Calendar class="h-3 w-3" />
 				{program.year}
 			</span>
@@ -62,7 +62,7 @@
 
 		<!-- Outcomes Box -->
 		<div class="mt-auto rounded-xl border border-slate-100 bg-slate-50 p-3.5">
-			<h4 class="mb-2 text-[11px] font-extrabold tracking-wider text-slate-700 uppercase">
+			<h4 class="mb-2 text-xs font-extrabold tracking-wider text-slate-700 uppercase">
 				Capaian & Hasil Program:
 			</h4>
 			<ul class="space-y-1.5">

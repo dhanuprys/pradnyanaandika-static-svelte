@@ -54,7 +54,7 @@
 			<span>Terdaftar: {record.registrationDate}</span>
 		</div>
 
-		<span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+		<span class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">
 			DJKI Kemenkumham
 		</span>
 	</div>

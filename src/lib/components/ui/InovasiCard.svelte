@@ -21,7 +21,7 @@
 		></div>
 
 		<span
-			class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-600/90 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-xs backdrop-blur-md"
+			class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-600/90 px-2.5 py-1 text-xs font-extrabold text-white shadow-xs backdrop-blur-md"
 		>
 			<Sparkles class="h-3 w-3" />
 			{innovation.status} Engine
@@ -45,7 +45,7 @@
 		<div class="mb-4 flex flex-wrap gap-1.5">
 			{#each innovation.techStack as tech (tech)}
 				<span
-					class="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700"
+					class="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700"
 				>
 					<Cpu class="h-2.5 w-2.5 text-blue-600" />
 					{tech}
@@ -55,7 +55,7 @@
 
 		<!-- Key Features Box -->
 		<div class="mt-auto rounded-xl border border-slate-100 bg-slate-50 p-3.5">
-			<h4 class="mb-2 text-[11px] font-extrabold tracking-wider text-slate-700 uppercase">
+			<h4 class="mb-2 text-xs font-extrabold tracking-wider text-slate-700 uppercase">
 				Fitur Utama:
 			</h4>
 			<ul class="mb-3.5 space-y-1.5">
@@ -69,7 +69,7 @@
 
 			<a
 				href={resolve(`/portofolio/inovasi/${innovation.id}`)}
-				class="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 transition-all hover:border-blue-600 hover:bg-blue-600 hover:text-white active:scale-95"
+				class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 transition-all hover:border-blue-600 hover:bg-blue-600 hover:text-white active:scale-95"
 			>
 				Lihat Detail Inovasi <ArrowRight class="h-3.5 w-3.5" />
 			</a>

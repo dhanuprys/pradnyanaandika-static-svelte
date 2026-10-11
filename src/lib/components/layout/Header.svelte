@@ -32,6 +32,7 @@
 	let isDarkTheme = $derived(
 		$page.url.pathname === '/about' ||
 			$page.url.pathname === '/' ||
+			$page.url.pathname.startsWith('/portofolio') ||
 			$page.url.pathname.startsWith('/blogs') ||
 			$page.url.pathname === '/contact'
 	);

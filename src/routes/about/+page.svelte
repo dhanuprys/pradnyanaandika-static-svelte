@@ -12,6 +12,7 @@
 	} from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import { aboutConfig } from '$cms/pages';
+	import poseImg from '$lib/assets/images/pose.png';
 
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import { SITE_CONFIG, getPersonSchema } from '$cms/site';
@@ -80,7 +81,7 @@
 				<!-- Persona Image (Left side on desktop, bottom on mobile) -->
 				<div class="flex w-full shrink-0 items-end justify-center lg:w-auto lg:justify-start">
 					<img
-						src={aboutConfig.hero.image}
+						src={poseImg}
 						alt={aboutConfig.hero.name}
 						class="h-auto max-h-[340px] w-auto object-contain object-bottom drop-shadow-2xl sm:max-h-[480px] lg:max-h-[620px]"
 					/>
@@ -89,7 +90,7 @@
 				<!-- Right Info Content (Full width flex-1) -->
 				<div class="w-full flex-1 text-center lg:pb-28 lg:text-left">
 					<h1
-						class="mb-1 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+						class="mb-1 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
 					>
 						{aboutConfig.hero.title}
 					</h1>
@@ -134,7 +135,7 @@
 									</div>
 								{:else if badge.label}
 									<span
-										class="rounded {badge.labelBg} px-1 py-0.5 text-[10px] font-bold {badge.labelColor}"
+										class="rounded {badge.labelBg} px-1.5 py-0.5 text-xs font-bold {badge.labelColor}"
 										>{badge.label}</span
 									>
 								{:else if badge.icon}
@@ -150,9 +151,9 @@
 	</section>
 
 	<!-- Stats Bar / Key Highlights Overlay -->
-	<section class="relative z-20 mx-auto -mt-12 mb-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+	<section class="relative z-20 mx-auto -mt-8 mb-8 max-w-7xl px-4 sm:-mt-10 sm:px-6 lg:-mt-12 lg:px-8">
 		<div
-			class="grid grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-xl sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-gray-100"
+			class="grid grid-cols-1 gap-4 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-xl sm:grid-cols-2 sm:p-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-slate-100"
 		>
 			{#each aboutConfig.highlights as highlight (highlight.title)}
 				<div class="flex items-center gap-4 p-3 lg:px-6">
@@ -164,7 +165,7 @@
 					<div>
 						<h3 class="text-sm font-bold text-slate-900">{highlight.title}</h3>
 						<p class="text-xs text-slate-500">{highlight.subtitle1}</p>
-						<p class="text-[11px] text-slate-400">{highlight.subtitle2}</p>
+						<p class="text-xs text-slate-500">{highlight.subtitle2}</p>
 					</div>
 				</div>
 			{/each}
@@ -218,7 +219,7 @@
 						<div class="mt-1 text-xs font-bold text-blue-600">
 							{aboutConfig.profile.signature.fullName}
 						</div>
-						<div class="text-[11px] text-slate-400">{aboutConfig.profile.signature.role}</div>
+						<div class="text-xs text-slate-500">{aboutConfig.profile.signature.role}</div>
 					</div>
 				</div>
 
@@ -261,8 +262,8 @@
 
 					<div class="mt-6 pt-2">
 						<a
-							href="#"
-							class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700"
+							href={resolve('/portofolio')}
+							class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 transition-colors hover:text-blue-700 active:scale-95"
 						>
 							Lihat Detail Pendidikan <ArrowRight class="h-3.5 w-3.5" />
 						</a>
@@ -294,15 +295,15 @@
 									></span>
 									<div class="text-xs text-slate-400">{exp.year}</div>
 									<h4 class="text-xs font-bold text-slate-900">{exp.title}</h4>
-									<p class="text-[11px] text-slate-500">{exp.subtitle}</p>
+									<p class="text-xs text-slate-600">{exp.subtitle}</p>
 								</div>
 							{/each}
 						</div>
 					</div>
 					<div class="mt-6 pt-2">
 						<a
-							href="#"
-							class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700"
+							href={resolve('/portofolio')}
+							class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 transition-colors hover:text-blue-700 active:scale-95"
 						>
 							Lihat Semua Pengalaman <ArrowRight class="h-3.5 w-3.5" />
 						</a>
@@ -329,7 +330,7 @@
 									</div>
 									<div>
 										<h4 class="text-xs font-bold text-slate-900">{cert.title}</h4>
-										<p class="text-[11px] text-slate-500">{cert.subtitle}</p>
+										<p class="text-xs text-slate-600">{cert.subtitle}</p>
 									</div>
 								</div>
 							{/each}
@@ -337,8 +338,8 @@
 					</div>
 					<div class="mt-6 pt-2">
 						<a
-							href="#"
-							class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700"
+							href={resolve('/portofolio')}
+							class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 transition-colors hover:text-blue-700 active:scale-95"
 						>
 							Lihat Semua Sertifikasi <ArrowRight class="h-3.5 w-3.5" />
 						</a>
@@ -365,7 +366,7 @@
 									</div>
 									<div>
 										<h4 class="text-xs font-bold text-slate-900">{achievement.title}</h4>
-										<p class="text-[11px] text-slate-500">{achievement.subtitle}</p>
+										<p class="text-xs text-slate-600">{achievement.subtitle}</p>
 									</div>
 								</div>
 							{/each}
@@ -373,8 +374,8 @@
 					</div>
 					<div class="mt-6 pt-2">
 						<a
-							href="#"
-							class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700"
+							href={resolve('/portofolio')}
+							class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 transition-colors hover:text-blue-700 active:scale-95"
 						>
 							Lihat Semua Prestasi <ArrowRight class="h-3.5 w-3.5" />
 						</a>
@@ -400,10 +401,10 @@
 					</p>
 				</div>
 
-				<div class="flex flex-wrap items-center gap-3">
+				<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
 					<a
 						href={resolve('/contact')}
-						class="flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-700 sm:text-sm"
+						class="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-700 active:scale-95 sm:text-sm"
 					>
 						Hubungi Saya <Send class="h-4 w-4" />
 					</a>
@@ -411,7 +412,7 @@
 						href={SITE_CONFIG.author.cvUrl}
 						target="_blank"
 						rel="external"
-						class="flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-slate-900 shadow-xs transition-colors hover:bg-slate-100 sm:text-sm"
+						class="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-slate-900 shadow-xs transition-colors hover:bg-slate-100 active:scale-95 sm:text-sm"
 					>
 						Unduh CV <Download class="h-4 w-4" />
 					</a>

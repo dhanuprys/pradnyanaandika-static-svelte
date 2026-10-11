@@ -1,5 +1,6 @@
 import { getAllPosts } from '$cms';
 import { getAllProducts } from '$cms';
+import { getAllInovasi } from '$cms/inovasi';
 import { SITE_CONFIG } from '$cms/site';
 
 export const prerender = true;
@@ -12,6 +13,7 @@ const STATIC_ROUTES = ['/', '/about', '/blogs', '/contact', '/portofolio', '/sto
 export async function GET() {
 	const posts = await getAllPosts();
 	const products = await getAllProducts();
+	const inovasiList = getAllInovasi();
 
 	const staticUrls = STATIC_ROUTES.map(
 		(route) => `
@@ -45,6 +47,17 @@ export async function GET() {
 		)
 		.join('');
 
+	const inovasiUrls = inovasiList
+		.map(
+			(item) => `
+	<url>
+		<loc>${SITE_URL}/portofolio/inovasi/${item.id}</loc>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>`
+		)
+		.join('');
+
 	const sitemap = `<?xml version="1.0" encoding="UTF-8" ?>
 <urlset
 	xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -55,6 +68,7 @@ export async function GET() {
 	${staticUrls}
 	${postUrls}
 	${productUrls}
+	${inovasiUrls}
 </urlset>`;
 
 	return new Response(sitemap.trim(), {

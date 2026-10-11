@@ -100,7 +100,7 @@
 
 <div class="bg-slate-50/50 pb-16 text-slate-800">
 	<!-- Top Hero Header (Standard max-w-7xl container width) -->
-	<section class="relative overflow-hidden bg-primary-950 pt-24 pb-20 text-white lg:pt-32 lg:pb-24">
+	<section class="relative overflow-hidden bg-primary-950 pt-24 pb-14 text-white sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20">
 		<div
 			class="absolute inset-0 z-0 opacity-15"
 			style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 36px 36px;"
@@ -141,7 +141,7 @@
 
 			<!-- Title -->
 			<h1
-				class="mb-6 max-w-4xl text-2xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl"
+				class="mb-6 max-w-4xl font-display text-2xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl"
 			>
 				{data.metadata?.title}
 			</h1>
@@ -215,14 +215,14 @@
 					>
 						<a
 							href={resolve('/blogs')}
-							class="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-extrabold text-slate-800 transition-colors hover:bg-blue-600 hover:text-white"
+							class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-extrabold text-slate-800 transition-colors hover:bg-blue-600 hover:text-white active:scale-95"
 						>
 							<ArrowLeft class="h-4 w-4" /> Kembali ke Daftar Artikel
 						</a>
 
 						<button
 							onclick={copyToClipboard}
-							class="flex items-center gap-1.5 rounded-xl border border-gray-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100"
+							class="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 active:scale-95"
 						>
 							{#if copied}
 								<Check class="h-4 w-4 text-emerald-600" /> Link Disalin!
@@ -260,7 +260,7 @@
 					</p>
 					<a
 						href={resolve('/about')}
-						class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-100 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-200"
+						class="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-slate-100 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-200 active:scale-95"
 					>
 						Lihat Profil Penulis <User class="h-3.5 w-3.5" />
 					</a>
@@ -293,7 +293,7 @@
 										>
 											{item.name}
 										</h4>
-										<p class="mt-0.5 text-[11px] font-bold text-slate-700">
+										<p class="mt-0.5 text-xs font-bold text-slate-700">
 											{new Intl.NumberFormat('id-ID', {
 												style: 'currency',
 												currency: item.currency,
@@ -307,7 +307,7 @@
 
 						<a
 							href={resolve('/store')}
-							class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-600"
+							class="mt-4 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-600 active:scale-95"
 						>
 							Kunjungi Store <ArrowRight class="h-3.5 w-3.5" />
 						</a>
@@ -327,7 +327,7 @@
 						</p>
 						<a
 							href={resolve('/store')}
-							class="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-600"
+							class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-600 active:scale-95"
 						>
 							Kunjungi Academy Store <ArrowRight class="h-3.5 w-3.5" />
 						</a>

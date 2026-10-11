@@ -7,12 +7,21 @@ The CMS is split into two main areas:
 1. **Data Layer** (collections like `blogs`, `research`, `products`)
 2. **Page Config Layer** (`pageconfig` folder, for page-specific static strings)
 
-## 📁 Directory Structure
+# In-Code CMS Architecture
+
+Welcome to the internal content management system. This directory (`src/lib/cms`) contains all content entries, page configurations, and helper functions to retrieve them.
+
+The CMS is split into two main areas:
+
+1. **Data Layer** (collections like `blogs`, `research`, `products`)
+2. **Page Config Layer** (`pageconfig` folder, for page-specific static strings)
+
+## Directory Structure
 
 ```text
 src/lib/cms/
-├── index.ts                 # 👈 Central barrel export for all data
-├── _utils.ts                # 👈 Shared helpers (slugs, reading time, schema)
+├── index.ts                 # Central barrel export for all data
+├── _utils.ts                # Shared helpers (slugs, reading time, schema)
 │
 ├── blogs/                   # Markdown blogs (mdsvex)
 ├── inovasi/                 # Markdown products/apps (mdsvex)
@@ -24,12 +33,12 @@ src/lib/cms/
 ├── pengabdian/
 │
 └── pageconfig/              # Page specific static configurations
-    └── index.ts             # 👈 Central barrel export for all page configs
+    └── index.ts             # Central barrel export for all page configs
 ```
 
 ---
 
-## 🛠️ How to Add New Content
+## How to Add New Content
 
 ### Pattern A: Simple Array Collections (Research, Publications, HKI, Pengabdian)
 
@@ -60,17 +69,17 @@ Products are complex TS objects grouped in folders (for colocation of assets).
 
 ---
 
-## 🔗 Using the CMS in Svelte Components
+## Using the CMS in Svelte Components
 
 Always import data and types from the central barrel export:
 
 ```svelte
 <script lang="ts">
-	// ✅ GOOD: Import from central barrel
+	// GOOD: Import from central barrel
 	import { getAllResearch, getResearchSchema } from '$cms';
 	import type { ResearchProject } from '$cms';
 
-	// ❌ BAD: Don't import from deep paths
+	// BAD: Don't import from deep paths
 	import { getAllResearch } from '$cms/research/index';
 </script>
 ```

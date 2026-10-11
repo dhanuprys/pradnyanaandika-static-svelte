@@ -68,7 +68,8 @@
 			</div>
 			<button
 				onclick={onClose}
-				class="rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+				aria-label="Tutup keranjang"
+				class="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 active:scale-95"
 			>
 				<X class="h-5 w-5" />
 			</button>
@@ -86,7 +87,7 @@
 					<a
 						href={resolve('/store')}
 						onclick={onClose}
-						class="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-700"
+						class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-700 active:scale-95"
 					>
 						Lihat Produk Store
 					</a>
@@ -106,7 +107,8 @@
 								</h3>
 								<button
 									onclick={() => removeItem(item.id, item.name)}
-									class="text-slate-400 transition-colors hover:text-rose-600"
+									aria-label={`Hapus ${item.name} dari keranjang`}
+									class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 active:scale-95"
 								>
 									<Trash2 class="h-4 w-4" />
 								</button>
@@ -121,17 +123,19 @@
 									}).format(item.price)}
 								</span>
 
-								<div class="flex items-center rounded-lg border border-gray-200 bg-white">
+								<div class="flex items-center rounded-lg border border-gray-200 bg-white shadow-2xs">
 									<button
 										onclick={() => updateQuantity(item.id, -1)}
-										class="rounded-l-lg px-2 py-0.5 text-xs font-bold text-slate-600 hover:bg-slate-100"
+										aria-label="Kurangi jumlah"
+										class="flex h-8 w-8 items-center justify-center rounded-l-lg text-xs font-bold text-slate-600 hover:bg-slate-100 active:scale-90"
 									>
 										-
 									</button>
-									<span class="px-2 text-xs font-bold text-slate-800">{item.quantity}</span>
+									<span class="min-w-[28px] text-center text-xs font-bold text-slate-800">{item.quantity}</span>
 									<button
 										onclick={() => updateQuantity(item.id, 1)}
-										class="rounded-r-lg px-2 py-0.5 text-xs font-bold text-slate-600 hover:bg-slate-100"
+										aria-label="Tambah jumlah"
+										class="flex h-8 w-8 items-center justify-center rounded-r-lg text-xs font-bold text-slate-600 hover:bg-slate-100 active:scale-90"
 									>
 										+
 									</button>
@@ -155,7 +159,7 @@
 
 				<button
 					onclick={checkoutViaWhatsApp}
-					class="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-emerald-700"
+					class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-emerald-700 active:scale-95"
 				>
 					Checkout via WhatsApp <ArrowRight class="h-4 w-4" />
 				</button>

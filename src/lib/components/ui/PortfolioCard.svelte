@@ -19,7 +19,7 @@
 </script>
 
 <div
-	class="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-gray-200 hover:shadow-xl {className}"
+	class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl {className}"
 >
 	<div class="relative aspect-video w-full overflow-hidden bg-slate-900">
 		<img
@@ -32,9 +32,9 @@
 		></div>
 
 		<span
-			class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-md backdrop-blur-md"
+			class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-bold text-white shadow-md backdrop-blur-md"
 		>
-			<FlaskConical class="h-3 w-3" />
+			<FlaskConical class="h-3.5 w-3.5" />
 			{category}
 		</span>
 	</div>
@@ -48,7 +48,7 @@
 		<p class="mb-5 line-clamp-3 flex-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
 			{description}
 		</p>
-		<div class="mt-auto border-t border-gray-100 pt-4">
+		<div class="mt-auto border-t border-slate-100 pt-4">
 			<a
 				// eslint-disable-next-line svelte/no-navigation-without-resolve
 				{href}

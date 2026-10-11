@@ -3,6 +3,9 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
+	--font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+	--font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+
 	--color-primary-50: #eff6ff;
 	--color-primary-100: #dbeafe;
 	--color-primary-200: #bfdbfe;
@@ -19,9 +22,36 @@
 	--color-accent-500: #f59e0b;
 }
 
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-fade-in-up {
+	animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-fade-in-up {
+		animation: none;
+		opacity: 1;
+		transform: none;
+	}
+}
+
 @layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
 	body {
-		@apply bg-slate-50 font-sans text-slate-800 antialiased;
+		@apply bg-slate-50 font-sans text-slate-800 antialiased selection:bg-blue-600 selection:text-white;
 		overflow-x: hidden;
 	}
 }

@@ -35,7 +35,7 @@
 />
 
 <!-- Hero Section -->
-<section class="relative overflow-hidden bg-primary-950 pt-16 pb-16 lg:pt-24 lg:pb-0">
+<section class="relative overflow-hidden bg-primary-950 pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-0">
 	<!-- Background graphic -->
 	<div
 		class="absolute inset-0 z-0 opacity-20"
@@ -61,7 +61,7 @@
 			<!-- Text Content (Right side) -->
 			<div class="w-full flex-1 text-center lg:pb-24 lg:text-left">
 				<h1
-					class="mb-3 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+					class="mb-3 font-display text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
 				>
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 					{@html profileConfig.name.replace(
@@ -86,7 +86,7 @@
 						href={resolve('/portofolio')}
 						class="w-full justify-center sm:w-auto"
 					>
-						Lihat Portofolio <ArrowRight class="ml-2 h-5 w-5" />
+						Jelajahi Riset & Inovasi <ArrowRight class="ml-2 h-5 w-5" />
 					</Button>
 					<Button
 						variant="secondary"
@@ -133,9 +133,9 @@
 </section>
 
 <!-- Stats Bar -->
-<section class="relative z-20 mx-auto -mt-16 max-w-6xl px-4 sm:px-6 lg:px-8">
+<section class="relative z-20 mx-auto -mt-10 sm:-mt-12 lg:-mt-14 max-w-6xl px-4 sm:px-6 lg:px-8">
 	<div
-		class="grid grid-cols-2 divide-y divide-gray-100 rounded-2xl bg-white p-4 shadow-xl md:grid-cols-4 md:divide-x md:divide-y-0"
+		class="grid grid-cols-2 gap-2 sm:gap-4 rounded-3xl border border-slate-200/80 bg-white/95 p-3 sm:p-6 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.07)] backdrop-blur-md md:grid-cols-4 md:divide-x md:divide-slate-100"
 	>
 		<StatBadge icon={GraduationCap} value="35+" label="Publikasi" class="justify-center" />
 		<StatBadge icon={FlaskConical} value="20+" label="Penelitian" class="justify-center" />
@@ -144,88 +144,132 @@
 	</div>
 </section>
 
-<!-- Expertise Section -->
-<section class="bg-slate-50 py-16 lg:py-24">
+<!-- Expertise Section (Bento Grid) -->
+<section class="bg-slate-50/70 py-16 lg:py-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<SectionTitle title="Bidang Keahlian" />
-		<div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6">
+		<div class="mb-10 text-center sm:text-left">
+			<span class="mb-2 inline-block text-xs font-bold tracking-wider text-blue-600 uppercase">
+				Pilar Riset & Spesialisasi
+			</span>
+			<h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+				Bidang Keahlian Akademik
+			</h2>
+			<p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500 sm:text-base">
+				Fokus integrasi teknologi cerdas dan pedagogi transformatif untuk memajukan riset dan mutu pembelajaran masa depan.
+			</p>
+		</div>
+
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
+			<!-- Bento Card 1: AI Education (Feature - 6 cols) -->
 			<div
-				class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:border-blue-200 hover:shadow-md sm:p-7"
+				class="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl lg:col-span-6 sm:p-8"
 			>
-				<div
-					class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-				>
-					<Bot class="h-5 w-5" />
+				<div class="pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full bg-blue-500/10 blur-2xl transition-all duration-500 group-hover:bg-blue-500/20"></div>
+				<div>
+					<div class="mb-6 flex items-center justify-between">
+						<div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-500/20">
+							<Bot class="h-6 w-6" />
+						</div>
+						<span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+							Flagship Research
+						</span>
+					</div>
+					<h3 class="mb-2 text-xl font-extrabold text-slate-900 transition-colors group-hover:text-blue-600">
+						AI in Education
+					</h3>
+					<p class="text-sm leading-relaxed text-slate-600">
+						Pemanfaatan Artificial Intelligence & LLM dalam pembelajaran adaptif, kurasi konten otomatis, dan personalisasi pengalaman belajar mahasiswa & guru.
+					</p>
 				</div>
-				<h3 class="mb-1.5 text-sm font-bold text-slate-900 sm:text-base">AI Education</h3>
-				<p class="text-xs leading-relaxed text-slate-500 sm:text-sm">
-					Pemanfaatan Artificial Intelligence dalam pembelajaran adaptif dan personalisasi
-					pengalaman belajar.
-				</p>
+				<div class="mt-8 flex flex-wrap gap-2 border-t border-slate-100 pt-5">
+					<span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">Adaptive Learning</span>
+					<span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">GenAI Assessment</span>
+					<span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">Prompt Pedagogy</span>
+				</div>
 			</div>
 
+			<!-- Bento Card 2: VR Learning (Feature - 6 cols) -->
 			<div
-				class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:border-blue-200 hover:shadow-md sm:p-7"
+				class="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl lg:col-span-6 sm:p-8"
 			>
-				<div
-					class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-				>
-					<MonitorPlay class="h-5 w-5" />
+				<div class="pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full bg-indigo-500/10 blur-2xl transition-all duration-500 group-hover:bg-indigo-500/20"></div>
+				<div>
+					<div class="mb-6 flex items-center justify-between">
+						<div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-500/20">
+							<MonitorPlay class="h-6 w-6" />
+						</div>
+						<span class="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
+							Immersive Lab
+						</span>
+					</div>
+					<h3 class="mb-2 text-xl font-extrabold text-slate-900 transition-colors group-hover:text-indigo-600">
+						Virtual Reality Learning
+					</h3>
+					<p class="text-sm leading-relaxed text-slate-600">
+						Rancang bangun lingkungan virtual 3D, simulasi praktikum digital, dan skenario pembelajaran imersif dengan headset VR untuk retensi kognitif maksimal.
+					</p>
 				</div>
-				<h3 class="mb-1.5 text-sm font-bold text-slate-900 sm:text-base">
-					Virtual Reality Learning
-				</h3>
-				<p class="text-xs leading-relaxed text-slate-500 sm:text-sm">
-					Pengembangan VR untuk pembelajaran imersif dan simulasi lingkungan belajar interaktif.
-				</p>
+				<div class="mt-8 flex flex-wrap gap-2 border-t border-slate-100 pt-5">
+					<span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">Spatial Computing</span>
+					<span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">3D Simulation</span>
+					<span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">Metaverse Learning</span>
+				</div>
 			</div>
 
+			<!-- Bento Card 3: Educational Technology (6 cols) -->
 			<div
-				class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:border-blue-200 hover:shadow-md sm:p-7"
+				class="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg lg:col-span-6 sm:p-7"
 			>
-				<div
-					class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-				>
-					<Lightbulb class="h-5 w-5" />
+				<div class="flex items-start gap-4">
+					<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+						<Lightbulb class="h-5 w-5" />
+					</div>
+					<div>
+						<h3 class="mb-1 text-base font-bold text-slate-900 transition-colors group-hover:text-blue-600">
+							Educational Technology
+						</h3>
+						<p class="text-xs leading-relaxed text-slate-600 sm:text-sm">
+							Integrasi teknologi digital, evaluasi instrumen, dan metodologi pembelajaran modern untuk akselerasi efektivitas kurikulum perguruan tinggi dan sekolah.
+						</p>
+					</div>
 				</div>
-				<h3 class="mb-1.5 text-sm font-bold text-slate-900 sm:text-base">Educational Technology</h3>
-				<p class="text-xs leading-relaxed text-slate-500 sm:text-sm">
-					Integrasi teknologi digital dalam proses belajar untuk transformasi pendidikan modern.
-				</p>
 			</div>
 
+			<!-- Bento Card 4: Learning Media Development (6 cols) -->
 			<div
-				class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:border-blue-200 hover:shadow-md sm:p-7"
+				class="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg lg:col-span-6 sm:p-7"
 			>
-				<div
-					class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-				>
-					<BookOpen class="h-5 w-5" />
+				<div class="flex items-start gap-4">
+					<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+						<BookOpen class="h-5 w-5" />
+					</div>
+					<div>
+						<h3 class="mb-1 text-base font-bold text-slate-900 transition-colors group-hover:text-blue-600">
+							Learning Media Development
+						</h3>
+						<p class="text-xs leading-relaxed text-slate-600 sm:text-sm">
+							Pengembangan modul ajar terstandar, aplikasi pembelajaran interaktif berbasis web, serta materi pelatihan akademik terdaftar HKI.
+						</p>
+					</div>
 				</div>
-				<h3 class="mb-1.5 text-sm font-bold text-slate-900 sm:text-base">
-					Learning Media Development
-				</h3>
-				<p class="text-xs leading-relaxed text-slate-500 sm:text-sm">
-					Desain dan pengembangan media pembelajaran inovatif berbasis riset.
-				</p>
 			</div>
 		</div>
 	</div>
 </section>
 
 <!-- Featured Portfolio -->
-<section class="bg-white py-24">
+<section class="bg-white py-14 sm:py-20 lg:py-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="mb-10 flex items-end justify-between border-b border-gray-200 pb-4">
-			<SectionTitle title="Portofolio Unggulan" align="left" class="mb-0" />
+		<div class="mb-8 flex items-end justify-between border-b border-gray-200 pb-4 sm:mb-10">
+			<SectionTitle title="Riset & Inovasi Unggulan" align="left" class="mb-0" />
 			<a
 				href={resolve('/portofolio')}
 				class="hidden items-center text-sm font-semibold text-primary-600 hover:text-primary-700 sm:flex"
 			>
-				Lihat Semua Portofolio <ArrowRight class="ml-1 h-4 w-4" />
+				Buka Semua Riset & Inovasi <ArrowRight class="ml-1 h-4 w-4" />
 			</a>
 		</div>
-		<div class="grid gap-8 md:grid-cols-3">
+		<div class="grid gap-6 sm:gap-8 md:grid-cols-3">
 			{#each featuredResearch as item (item.id)}
 				<PortfolioCard
 					image={item.image}
@@ -236,24 +280,33 @@
 				/>
 			{/each}
 		</div>
+		<div class="mt-8 flex justify-center sm:hidden">
+			<a
+				href={resolve('/portofolio')}
+				class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-100"
+			>
+				Lihat Semua Portofolio <ArrowRight class="h-3.5 w-3.5 text-blue-600" />
+			</a>
+		</div>
 	</div>
 </section>
 
 <!-- Best Selling Products -->
-<section class="bg-slate-50 py-24">
+<section class="bg-slate-50 py-14 sm:py-20 lg:py-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="mb-10 flex items-end justify-between border-b border-gray-200 pb-4">
-			<SectionTitle title="Produk Digital" align="left" class="mb-0" />
+		<div class="mb-8 flex items-end justify-between border-b border-gray-200 pb-4 sm:mb-10">
+			<SectionTitle title="Modul & Buku Digital Akademik" align="left" class="mb-0" />
 			<a
 				href={resolve('/store')}
 				class="hidden items-center text-sm font-semibold text-primary-600 hover:text-primary-700 sm:flex"
 			>
-				Lihat Semua Produk <ArrowRight class="ml-1 h-4 w-4" />
+				Buka Katalog Modul & Buku <ArrowRight class="ml-1 h-4 w-4" />
 			</a>
 		</div>
 		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 			{#each data.products.slice(0, 4) as product (product.id)}
 				<ProductCard
+					id={product.id}
 					image={product.images[0]}
 					title={product.name}
 					description={product.shortDescription}
@@ -261,25 +314,34 @@
 						style: 'currency',
 						currency: product.currency
 					}).format(product.price)}
+					numericPrice={product.price}
 					rating={5}
 					reviews={product.stock}
 					href={resolve(`/store/${product.id}`)}
 				/>
 			{/each}
 		</div>
+		<div class="mt-8 flex justify-center sm:hidden">
+			<a
+				href={resolve('/store')}
+				class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-bold text-slate-800 shadow-xs transition-colors hover:bg-slate-50"
+			>
+				Lihat Semua Produk <ArrowRight class="h-3.5 w-3.5 text-blue-600" />
+			</a>
+		</div>
 	</div>
 </section>
 
 <!-- Latest Articles -->
-<section class="bg-white py-24">
+<section class="bg-white py-14 sm:py-20 lg:py-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="mb-10 flex items-end justify-between border-b border-gray-200 pb-4">
-			<SectionTitle title="Artikel Terbaru" align="left" class="mb-0" />
+		<div class="mb-8 flex items-end justify-between border-b border-gray-200 pb-4 sm:mb-10">
+			<SectionTitle title="Wawasan & Publikasi Edukasi" align="left" class="mb-0" />
 			<a
 				href={resolve('/blogs')}
 				class="hidden items-center text-sm font-semibold text-primary-600 hover:text-primary-700 sm:flex"
 			>
-				Lihat Semua Artikel <ArrowRight class="ml-1 h-4 w-4" />
+				Baca Seluruh Artikel <ArrowRight class="ml-1 h-4 w-4" />
 			</a>
 		</div>
 		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -296,6 +358,14 @@
 					href={resolve(`/blogs/${post.slug}`)}
 				/>
 			{/each}
+		</div>
+		<div class="mt-8 flex justify-center sm:hidden">
+			<a
+				href={resolve('/blogs')}
+				class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-100"
+			>
+				Lihat Semua Artikel <ArrowRight class="h-3.5 w-3.5 text-blue-600" />
+			</a>
 		</div>
 	</div>
 </section>

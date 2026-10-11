@@ -13,7 +13,8 @@
 		Headphones,
 		Award,
 		MessageCircle,
-		FileCode
+		FileCode,
+		RotateCcw
 	} from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import SEO from '$lib/components/seo/SEO.svelte';
@@ -113,12 +114,12 @@
 				<!-- Left Text & Search -->
 				<div class="lg:col-span-7">
 					<span
-						class="mb-3 inline-block text-xs font-bold tracking-wider text-indigo-600 uppercase"
+						class="mb-3 inline-block rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold tracking-wider text-blue-700 uppercase"
 					>
 						ACADEMY STORE
 					</span>
 					<h1
-						class="mb-4 text-3xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
+						class="mb-4 font-display text-3xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
 					>
 						Dapatkan Materi Berkualitas untuk Meningkatkan Kompetensi Anda
 					</h1>
@@ -133,7 +134,7 @@
 							bind:value={searchQuery}
 							oninput={handleSearchInput}
 							placeholder="Cari produk yang Anda butuhkan..."
-							class="w-full rounded-xl border border-gray-200 bg-white py-3.5 pr-10 pl-4 text-base text-slate-800 placeholder-slate-400 shadow-xs focus:border-blue-500 focus:outline-none sm:text-sm"
+							class="w-full rounded-2xl border border-gray-200 bg-white py-3.5 pr-10 pl-4 text-base text-slate-800 placeholder-slate-400 shadow-xs focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:text-sm"
 						/>
 						<Search class="absolute top-3.5 right-3.5 h-4 w-4 text-slate-400" />
 					</div>
@@ -141,12 +142,51 @@
 
 				<!-- Right Hero Graphic / Mockup -->
 				<div class="relative hidden justify-center lg:col-span-5 lg:flex">
-					<div class="relative flex items-center justify-center">
-						<img
-							src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-							alt="Academy Digital Learning Mockup"
-							class="h-auto max-h-[300px] w-auto rounded-2xl border border-gray-200/80 object-cover shadow-xl"
-						/>
+					<div
+						class="relative w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xl"
+					>
+						<div class="mb-4 flex items-center justify-between">
+							<span
+								class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700"
+							>
+								<Award class="h-3.5 w-3.5" /> Resmi & Terverifikasi
+							</span>
+							<span class="text-xs font-bold text-slate-400">Andika Academy</span>
+						</div>
+						<div class="mb-4 space-y-2.5">
+							<div class="flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
+								<div
+									class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs"
+								>
+									<BookOpen class="h-4 w-4" />
+								</div>
+								<div class="min-w-0 flex-1">
+									<div class="truncate text-xs font-bold text-slate-800">
+										Modul AI & Prompt Engineering
+									</div>
+									<div class="text-xs text-slate-500">PDF + Dataset Riset</div>
+								</div>
+							</div>
+							<div class="flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
+								<div
+									class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs"
+								>
+									<MonitorPlay class="h-4 w-4" />
+								</div>
+								<div class="min-w-0 flex-1">
+									<div class="truncate text-xs font-bold text-slate-800">
+										Video Course Publikasi Scopus
+									</div>
+									<div class="text-xs text-slate-500">12 Video HD + Template</div>
+								</div>
+							</div>
+						</div>
+						<div class="flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+							<span class="font-semibold text-slate-500">Akses Instan Selamanya</span>
+							<span class="flex items-center gap-1 font-bold text-amber-500">
+								<Star class="h-3.5 w-3.5 fill-current" /> 4.9 (500+ Ulasan)
+							</span>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -174,8 +214,8 @@
 						<div class="text-left">
 							<div class="text-xs leading-tight font-bold whitespace-nowrap">{category.label}</div>
 							<div
-								class="text-[10px] font-medium whitespace-nowrap
-								{activeCategory === category.id ? 'text-blue-100' : 'text-slate-400'}"
+								class="text-xs font-medium whitespace-nowrap
+								{activeCategory === category.id ? 'text-blue-100' : 'text-slate-500'}"
 							>
 								{category.desc}
 							</div>
@@ -196,6 +236,14 @@
 				</div>
 
 				<div class="flex items-center gap-3">
+					{#if activeCategory !== 'all' || searchQuery.trim()}
+						<button
+							onclick={() => { activeCategory = 'all'; searchQuery = ''; }}
+							class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-600 transition-colors hover:bg-rose-100 active:scale-95"
+						>
+							<RotateCcw class="h-3 w-3" /> Reset Filter
+						</button>
+					{/if}
 					<label for="sort-select" class="text-xs font-semibold text-slate-500">Urutkan:</label>
 					<select
 						id="sort-select"
@@ -214,10 +262,12 @@
 				<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 					{#each displayedProducts as product (product.id)}
 						<ProductCard
+							id={product.id}
 							image={product.images[0]}
 							title={product.name}
 							description={product.shortDescription}
 							price={formatPrice(product.price, product.currency)}
+							numericPrice={product.price}
 							rating={5}
 							reviews={product.stock}
 							href={resolve(`/store/${product.id}`)}
@@ -271,7 +321,7 @@
 								>
 									{product.name}
 								</h3>
-								<p class="line-clamp-2 text-[11px] leading-relaxed text-slate-500">
+								<p class="line-clamp-2 text-xs leading-relaxed text-slate-500">
 									{product.shortDescription}
 								</p>
 							</div>
@@ -279,9 +329,9 @@
 								<div class="text-sm font-extrabold text-blue-600">
 									{formatPrice(product.price, product.currency)}
 								</div>
-								<div class="flex items-center gap-1 text-[10px] text-amber-400">
+								<div class="flex items-center gap-1 text-xs text-amber-500">
 									{#each [0, 1, 2, 3, 4] as i (i)}<Star class="h-3 w-3 fill-current" />{/each}
-									<span class="ml-0.5 text-slate-400">({product.stock})</span>
+									<span class="ml-0.5 text-xs text-slate-400">({product.stock})</span>
 								</div>
 							</div>
 						</div>

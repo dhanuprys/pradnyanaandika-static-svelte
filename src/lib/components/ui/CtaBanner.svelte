@@ -39,7 +39,7 @@
 				<Briefcase class="h-7 w-7" />
 			</div>
 			<div>
-				<h2 class="mb-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+				<h2 class="mb-2 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
 					{title}
 				</h2>
 				<p class="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">

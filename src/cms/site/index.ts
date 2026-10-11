@@ -1,5 +1,5 @@
 import { BookOpen, PenTool, LayoutDashboard } from '@lucide/svelte';
-import cvPdf from '$lib/assets/docs/CV_Andika _Pradnyana.pdf';
+import cvPdf from '$lib/assets/docs/CV_Andika_Pradnyana.pdf';
 import type { SiteLink, ServiceLink, SocialLink } from './types';
 
 // Re-export types for convenience

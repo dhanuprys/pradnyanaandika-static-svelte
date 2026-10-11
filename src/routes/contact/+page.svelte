@@ -54,33 +54,39 @@
 
 <div class="bg-slate-50/50 pb-16 text-slate-800">
 	<!-- Hero Header -->
-	<section class="relative overflow-hidden bg-primary-950 pt-24 pb-20 text-white lg:pt-32 lg:pb-24">
+	<section
+		class="relative overflow-hidden bg-primary-950 pt-24 pb-16 text-white sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
+	>
 		<div
-			class="absolute inset-0 z-0 opacity-15"
+			class="pointer-events-none absolute inset-0 z-0 opacity-15"
 			style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 36px 36px;"
 		></div>
 
-		<div class="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+		<div class="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
 			<!-- Breadcrumb -->
 			<nav
-				class="mb-4 flex items-center justify-center gap-2 text-xs font-medium text-slate-400 sm:text-sm"
+				class="mb-4 flex items-center justify-center gap-2 text-xs font-semibold tracking-wider text-slate-400 uppercase"
 			>
 				<a href={resolve('/')} class="transition-colors hover:text-white">Home</a>
 				<span>/</span>
-				<span class="font-bold text-slate-300">Kontak</span>
+				<span class="text-blue-400">Kontak Resmi</span>
 			</nav>
 
-			<h1 class="mb-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+			<h1
+				class="mb-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+			>
 				{contactConfig.hero.title}
 			</h1>
-			<p class="mx-auto max-w-2xl text-base text-slate-300 sm:text-lg">
+			<p class="mx-auto max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
 				{contactConfig.hero.description}
 			</p>
 		</div>
 	</section>
 
 	<!-- Contact Highlights Bar Overlay -->
-	<section class="relative z-20 mx-auto -mt-12 mb-12 max-w-7xl px-4 sm:px-6 lg:px-8">
+	<section
+		class="relative z-20 mx-auto -mt-8 mb-8 max-w-7xl px-4 sm:-mt-10 sm:px-6 lg:-mt-12 lg:px-8"
+	>
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
 			<!-- Email Card -->
 			<div
@@ -96,7 +102,7 @@
 						>{contactConfig.cards.email.label}</span
 					>
 					<h3 class="text-sm font-bold text-slate-900">{contactConfig.cards.email.value}</h3>
-					<p class="text-[11px] text-slate-500">{contactConfig.cards.email.note}</p>
+					<p class="text-xs text-slate-500">{contactConfig.cards.email.note}</p>
 				</div>
 			</div>
 
@@ -105,7 +111,7 @@
 				href={contactConfig.cards.whatsapp.url}
 				target="_blank"
 				rel="noopener noreferrer external"
-				class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-xl transition-all hover:border-blue-200 hover:shadow-2xl"
+				class="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"
 			>
 				<div
 					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600"
@@ -117,13 +123,13 @@
 						>{contactConfig.cards.whatsapp.label}</span
 					>
 					<h3 class="text-sm font-bold text-slate-900">{contactConfig.cards.whatsapp.value}</h3>
-					<p class="text-[11px] text-slate-500">{contactConfig.cards.whatsapp.note}</p>
+					<p class="text-xs text-slate-500">{contactConfig.cards.whatsapp.note}</p>
 				</div>
 			</a>
 
 			<!-- Location Card -->
 			<div
-				class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-xl transition-shadow hover:shadow-2xl"
+				class="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"
 			>
 				<div
 					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600"
@@ -135,7 +141,7 @@
 						>{contactConfig.cards.location.label}</span
 					>
 					<h3 class="text-sm font-bold text-slate-900">{contactConfig.cards.location.value}</h3>
-					<p class="text-[11px] text-slate-500">{contactConfig.cards.location.note}</p>
+					<p class="text-xs text-slate-500">{contactConfig.cards.location.note}</p>
 				</div>
 			</div>
 		</div>
@@ -279,7 +285,7 @@
 						href={contactConfig.cards.whatsapp.url}
 						target="_blank"
 						rel="noopener noreferrer external"
-						class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-emerald-800 shadow-md transition-colors hover:bg-emerald-50"
+						class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-emerald-800 shadow-md transition-colors hover:bg-emerald-50 active:scale-95 sm:w-auto"
 					>
 						{contactConfig.support.buttonText}
 						<ArrowRight class="h-4 w-4" />
@@ -298,7 +304,7 @@
 							<div class="overflow-hidden rounded-2xl border border-gray-100 bg-slate-50/60">
 								<button
 									onclick={() => toggleFaq(idx)}
-									class="flex w-full items-center justify-between p-4 text-left text-xs font-bold text-slate-800 transition-colors hover:text-blue-600"
+									class="flex min-h-[44px] w-full items-center justify-between p-4 text-left text-xs font-bold text-slate-800 transition-colors hover:text-blue-600"
 								>
 									<span>{faq.question}</span>
 									<ChevronDown

@@ -22,6 +22,7 @@ export interface ListItem {
 }
 
 import { profileConfig } from './profile';
+import poseImg from '$lib/assets/images/pose.png';
 
 export const aboutConfig = {
 	hero: {
@@ -29,7 +30,7 @@ export const aboutConfig = {
 		name: profileConfig.name,
 		role: profileConfig.role,
 		description: profileConfig.description,
-		image: profileConfig.image,
+		image: poseImg,
 		badges: profileConfig.badges
 	},
 

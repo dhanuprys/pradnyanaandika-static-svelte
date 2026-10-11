@@ -1,6 +1,18 @@
 <script lang="ts">
 	import type { Product } from '$cms';
-	import { ArrowLeft, Star, ChevronRight, X, ArrowRight, Minus, Plus } from '@lucide/svelte';
+	import {
+		ArrowLeft,
+		Star,
+		X,
+		ArrowRight,
+		Minus,
+		Plus,
+		ShieldCheck,
+		CheckCircle2,
+		ShoppingBag,
+		MessageCircle,
+		Download
+	} from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import ProductCard from '$lib/components/ui/ProductCard.svelte';
 	import { cart } from '$lib/stores/cart.svelte';
@@ -59,10 +71,10 @@
 		<!-- Top Breadcrumb -->
 		<nav class="mb-8 flex items-center gap-2 text-xs text-slate-500">
 			<a href={resolve('/store')} class="inline-flex items-center gap-1 hover:text-blue-600"
-				><ArrowLeft class="h-3 w-3" /> Back</a
+				><ArrowLeft class="h-3 w-3" /> Kembali ke Katalog</a
 			>
 			<span class="mx-2 h-3 border-l border-gray-300"></span>
-			<a href={resolve('/')} class="hover:text-blue-600">Home</a>
+			<a href={resolve('/')} class="hover:text-blue-600">Beranda</a>
 			<span>/</span>
 			<a href={resolve('/store')} class="hover:text-blue-600">Store</a>
 			<span>/</span>
@@ -172,12 +184,13 @@
 				<!-- Quantity -->
 				<div class="mb-8">
 					<div class="mb-2 text-sm text-slate-500">
-						Quantity: <span class="font-semibold text-slate-900">{quantity}</span>
+						Jumlah: <span class="font-semibold text-slate-900">{quantity}</span>
 					</div>
 					<div class="flex w-[120px] items-center rounded-full border border-gray-200 p-1">
 						<button
 							onclick={() => (quantity = Math.max(1, quantity - 1))}
-							class="flex h-8 w-8 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100"
+							aria-label="Kurangi jumlah"
+							class="flex h-8 w-8 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 active:scale-90"
 						>
 							<Minus class="h-4 w-4" />
 						</button>
@@ -186,7 +199,8 @@
 						</div>
 						<button
 							onclick={() => quantity++}
-							class="flex h-8 w-8 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100"
+							aria-label="Tambah jumlah"
+							class="flex h-8 w-8 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 active:scale-90"
 						>
 							<Plus class="h-4 w-4" />
 						</button>
@@ -199,9 +213,9 @@
 						class="flex items-center justify-between rounded-2xl border border-gray-200 bg-white px-4 py-3"
 					>
 						<span class="text-sm text-slate-500">
-							Pengiriman via <span class="font-bold text-slate-900">Instant Download</span>
+							Akses Berkas: <span class="font-bold text-slate-900">Unduhan Instan Langsung</span>
 						</span>
-						<ChevronRight class="h-4 w-4 text-slate-400" />
+						<Download class="h-4 w-4 text-blue-600" />
 					</div>
 				</div>
 			</div>
@@ -209,40 +223,43 @@
 
 		<!-- Action Bar -->
 		<div
-			class="mb-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:p-6"
+			class="mb-12 flex flex-col items-stretch justify-between gap-5 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:p-6"
 		>
-			<div class="flex items-center gap-6">
+			<div class="flex flex-wrap items-center justify-between gap-4 sm:justify-start">
 				<div class="text-sm font-medium text-slate-500">
-					Total Price: <span class="ml-2 text-lg font-bold text-slate-900">{formattedPrice}</span>
+					Total Investasi: <span class="ml-2 text-xl font-extrabold text-slate-900 sm:text-2xl"
+						>{formattedPrice}</span
+					>
+				</div>
+				<div class="flex items-center gap-2">
+					<span
+						class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600 uppercase"
+						>{product.category}</span
+					>
+					<span
+						class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600"
+						>Jumlah: {quantity}</span
+					>
 				</div>
 			</div>
 
-			<div class="flex flex-wrap items-center justify-center gap-3">
-				<span
-					class="rounded-full border border-gray-200 px-4 py-1.5 text-xs font-semibold text-slate-600"
-					>{product.category.toUpperCase()}</span
+			<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+				<button
+					onclick={addToCart}
+					class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-sm font-bold text-slate-800 transition-all hover:bg-slate-50 active:scale-95"
 				>
-				<span
-					class="rounded-full border border-gray-200 px-4 py-1.5 text-xs font-semibold text-slate-600"
-					>Qty: {quantity}</span
+					<ShoppingBag class="h-4 w-4 text-slate-600" />
+					Tambah ke Keranjang
+				</button>
+				<a
+					href={whatsappUrl}
+					target="_blank"
+					rel="noopener noreferrer external"
+					class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-8 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-blue-700 active:scale-95"
 				>
-
-				<div class="ml-2 flex items-center gap-3">
-					<button
-						onclick={addToCart}
-						class="rounded-xl border border-slate-900 bg-white px-6 py-2.5 text-sm font-bold text-slate-900 transition-all hover:bg-slate-50"
-					>
-						Add to cart
-					</button>
-					<a
-						href={whatsappUrl}
-						target="_blank"
-						rel="noopener noreferrer external"
-						class="rounded-xl bg-blue-600 px-8 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-blue-700 hover:shadow-lg"
-					>
-						Buy Now
-					</a>
-				</div>
+					<MessageCircle class="h-4 w-4" />
+					Beli Sekarang (WhatsApp)
+				</a>
 			</div>
 		</div>
 
@@ -253,22 +270,22 @@
 				<div
 					class="rounded-3xl border border-gray-100 bg-white p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] sm:p-8"
 				>
-					<h2 class="mb-6 text-xl font-bold text-slate-900">Item Details</h2>
+					<h2 class="mb-6 text-xl font-bold text-slate-900">Spesifikasi Produk</h2>
 
 					<div class="grid grid-cols-1 gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
 						<div class="flex items-start">
-							<span class="w-28 text-slate-500">Category:</span>
+							<span class="w-28 text-slate-500">Kategori:</span>
 							<span class="font-medium text-slate-900 capitalize">{product.category}</span>
 						</div>
 						<div class="flex items-start">
-							<span class="w-28 text-slate-500">Stock:</span>
-							<span class="font-medium text-slate-900">{product.stock} items</span>
+							<span class="w-28 text-slate-500">Ketersediaan:</span>
+							<span class="font-medium text-slate-900">{product.stock} unit</span>
 						</div>
 
 						{#if product.specifications}
 							{#if product.specifications.fileFormat}
 								<div class="flex items-start">
-									<span class="w-28 text-slate-500">Format:</span>
+									<span class="w-28 text-slate-500">Format Berkas:</span>
 									<span class="font-medium text-slate-900"
 										>{product.specifications.fileFormat.join(', ')}</span
 									>
@@ -276,27 +293,27 @@
 							{/if}
 							{#if product.specifications.fileSize}
 								<div class="flex items-start">
-									<span class="w-28 text-slate-500">Size:</span>
+									<span class="w-28 text-slate-500">Ukuran:</span>
 									<span class="font-medium text-slate-900">{product.specifications.fileSize}</span>
 								</div>
 							{/if}
 							{#if product.specifications.pageCount}
 								<div class="flex items-start">
-									<span class="w-28 text-slate-500">Pages:</span>
+									<span class="w-28 text-slate-500">Jumlah Halaman:</span>
 									<span class="font-medium text-slate-900"
-										>{product.specifications.pageCount} Pages</span
+										>{product.specifications.pageCount} Halaman</span
 									>
 								</div>
 							{/if}
 							{#if product.specifications.duration}
 								<div class="flex items-start">
-									<span class="w-28 text-slate-500">Duration:</span>
+									<span class="w-28 text-slate-500">Durasi:</span>
 									<span class="font-medium text-slate-900">{product.specifications.duration}</span>
 								</div>
 							{/if}
 							{#if product.specifications.language}
 								<div class="flex items-start">
-									<span class="w-28 text-slate-500">Language:</span>
+									<span class="w-28 text-slate-500">Bahasa:</span>
 									<span class="font-medium text-slate-900">{product.specifications.language}</span>
 								</div>
 							{/if}
@@ -311,57 +328,54 @@
 				</div>
 			</div>
 
-			<!-- Seller Info -->
+			<!-- Seller Info & Guarantees -->
 			<div class="flex flex-col gap-6 lg:col-span-4">
-				<!-- Social proof -->
+				<!-- Jaminan & Keaslian Materi -->
 				<div
 					class="rounded-3xl border border-gray-100 bg-white p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]"
 				>
-					<div class="mb-4 flex items-center gap-[-8px]">
-						<!-- Dummy avatars -->
-						<div
-							class="relative z-30 h-8 w-8 rounded-full border-2 border-white bg-slate-200"
-						></div>
-						<div
-							class="relative z-20 -ml-3 h-8 w-8 rounded-full border-2 border-white bg-slate-300"
-						></div>
-						<div
-							class="relative z-10 -ml-3 h-8 w-8 rounded-full border-2 border-white bg-slate-400"
-						></div>
+					<div class="mb-3 flex items-center gap-2 text-emerald-700">
+						<ShieldCheck class="h-5 w-5 shrink-0" />
+						<h3 class="text-xs font-bold tracking-wider uppercase">Jaminan Mutu Akademik</h3>
 					</div>
-					<p class="text-xs leading-relaxed text-slate-600">
-						Saved to wishlist by <span class="font-bold text-slate-900"
-							>katrine, jhon, markskot</span
-						>
-						and <span class="font-bold text-slate-900">212 others</span>
-					</p>
-					<button
-						class="mt-3 text-xs font-bold text-slate-900 underline decoration-slate-300 underline-offset-4"
-					>
-						See all interested
-					</button>
+					<ul class="space-y-2.5 text-xs leading-relaxed text-slate-600">
+						<li class="flex items-start gap-2">
+							<CheckCircle2 class="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+							<span>Materi disusun langsung oleh akademisi berpengalaman publikasi Scopus.</span>
+						</li>
+						<li class="flex items-start gap-2">
+							<CheckCircle2 class="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+							<span>Akses berkas digital seumur hidup tanpa biaya langganan berulang.</span>
+						</li>
+						<li class="flex items-start gap-2">
+							<CheckCircle2 class="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+							<span>Tersedia panduan implementasi praktis dan dukungan komunikasi langsung.</span>
+						</li>
+					</ul>
 				</div>
 
-				<!-- Meet Seller -->
+				<!-- Profil Penulis -->
 				<div
 					class="rounded-3xl border border-gray-100 bg-white p-6 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]"
 				>
 					<div class="mb-4 flex items-center justify-between">
-						<h3 class="font-bold text-slate-900">Meet your author</h3>
-						<div class="text-slate-400">...</div>
+						<h3 class="text-sm font-bold text-slate-900">Tentang Penulis</h3>
+						<span class="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700"
+							>Terverifikasi</span
+						>
 					</div>
 
 					<div class="flex items-center gap-3">
 						<div class="h-12 w-12 overflow-hidden rounded-full bg-slate-100">
 							<img
 								src="/images/andika.png"
-								alt="Author"
+								alt="I Ketut Andika Pradnyana"
 								class="h-full w-full object-cover object-top"
 							/>
 						</div>
 						<div>
 							<div class="text-sm font-bold text-slate-900">I Ketut Andika Pradnyana</div>
-							<div class="text-xs text-slate-500">Academic & Researcher</div>
+							<div class="text-xs text-slate-500">Dosen & Peneliti Pendidikan (S.Pd., M.Pd.)</div>
 						</div>
 					</div>
 				</div>

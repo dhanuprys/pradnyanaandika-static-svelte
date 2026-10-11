@@ -14,7 +14,7 @@
 			class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3.5"
 		>
 			<span
-				class="inline-flex items-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-blue-700"
+				class="inline-flex items-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-extrabold tracking-wide text-blue-700"
 			>
 				<BookOpen class="h-3.5 w-3.5 text-blue-600" />
 				{publication.indexing}
@@ -23,7 +23,7 @@
 			<div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
 				{#if publication.citationCount}
 					<span
-						class="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700"
+						class="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700"
 					>
 						<Quote class="h-3 w-3 text-blue-600" />
 						{publication.citationCount} Sitasi
@@ -64,7 +64,7 @@
 				href={publication.targetUrl || `https://doi.org/${publication.doi}`}
 				target="_blank"
 				rel="noopener noreferrer external"
-				class="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-800 transition-all hover:border-blue-600 hover:bg-blue-600 hover:text-white active:scale-95"
+				class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-800 transition-all hover:border-blue-600 hover:bg-blue-600 hover:text-white active:scale-95"
 			>
 				Baca Journal / DOI <ExternalLink class="h-3.5 w-3.5" />
 			</a>

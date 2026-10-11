@@ -1,0 +1,27 @@
+# I Ketut Andika Pradnyana, S.Pd., M.Pd. | Andika Academy
+> Situs resmi dosen, peneliti pendidikan, dan pengembang teknologi pembelajaran (EdTech). Berfokus pada Artificial Intelligence in Education (AI Ed), Virtual Reality (VR) Learning, metodologi penelitian kuantitatif/kualitatif, serta publikasi jurnal bereputasi internasional (Scopus) dan nasional (SINTA).
+
+## Ringkasan Kredensial & Profil
+- Nama: I Ketut Andika Pradnyana, S.Pd., M.Pd.
+- Profesi: Dosen, Peneliti Pendidikan, Founder Andika Academy
+- Bidang Kepakaran: AI in Education, VR Learning Simulations, Metodologi Penelitian, Publikasi Jurnal Scopus & SINTA
+- Metrik Akademik: 35+ Publikasi Ilmiah, 20+ Penelitian Terapan, 15+ Hak Cipta & Paten HKI terdaftar di DJKI Kemenkumham RI, Sinta Score 500+
+- Afiliasi & Institusi: Universitas Pendidikan Ganesha (Undiksha) / Andika Academy
+
+## Direktori Halaman Utama
+- [Beranda](https://pradnya.com/): Ikhtisar kepakaran, riset unggulan, metrik akademik, dan produk digital.
+- [Tentang](https://pradnya.com/about): Biografi profesional, latar belakang pendidikan, sertifikasi kompetensi, riwayat karir, dan daftar HKI resmi.
+- [Portofolio Riset & Inovasi](https://pradnya.com/portofolio): Dokumentasi publikasi jurnal internasional terindeks Scopus, hibah penelitian nasional, pengabdian masyarakat, dan aplikasi EdTech interaktif.
+- [Store Produk Akademik](https://pradnya.com/store): Katalog modul ajar terstandar, e-book panduan riset, template instrumen penelitian, dan paket workshop akademik.
+- [Blog & Wawasan Edukasi](https://pradnya.com/blogs): Artikel dan panduan praktis seputar penerapan GenAI dalam pedagogi, integrasi headset VR di kelas, strategi tembus Scopus Q1-Q4, dan analisis data statistik.
+- [Kontak Resmi & Kerjasama](https://pradnya.com/contact): Layanan pengajuan narasumber seminar/workshop, konsultasi penelitian institusi, bimbingan penulisan karya ilmiah, dan kemitraan EdTech.
+
+## Produk Digital & Buku Unggulan
+- [Buku: Pembelajaran Adaptif Berbasis AI](https://pradnya.com/store/buku-ai-education): Panduan komprehensif implementasi Large Language Models dan machine learning dalam perancangan kurikulum modern.
+- [Modul: Simulasi Sains Imersif Virtual Reality](https://pradnya.com/store/modul-vr-learning): Kurikulum praktikum laboratorium digital berbasis spatial computing untuk peningkatan retensi kognitif siswa.
+- [Template: Instrumen Validasi & Analisis Data Penelitian](https://pradnya.com/store/template-analisis-data): Kerangka kerja pengujian reliabilitas, validitas butir, dan pemodelan statistik kuantitatif terstandar.
+
+## Kebijakan Akses AI & Agen
+- Berkas representasi harga dan katalog mesin: https://pradnya.com/pricing.md
+- Sitemap XML resmi: https://pradnya.com/sitemap.xml
+- Format konten: Markdown dan semantik HTML berstandar W3C dengan schema.org JSON-LD terintegrasi.

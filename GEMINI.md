@@ -3,6 +3,7 @@
 - **Language**: TypeScript
 - **Package Manager**: npm
 - **Add-ons**: prettier, eslint, vitest, tailwindcss, sveltekit-adapter, mdsvex, mcp
+- **Zero-Emoji Policy**: Strictly NEVER use emojis on this site. Use clean Lucide SVG icons or CSS primitives for all badges, alerts, buttons, and UI elements.
 
 ---
 

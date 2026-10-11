@@ -1,5 +1,15 @@
-# allow crawling everything by default
+# Allow crawling everything by default for standard and AI search discovery engines
 User-agent: *
+Disallow:
+
+# AI Search Crawlers Explicit Allowance (Google AI, ChatGPT, Perplexity, Claude, Copilot)
+User-agent: OAI-SearchBot
+Disallow:
+
+User-agent: PerplexityBot
+Disallow:
+
+User-agent: Claude-SearchBot
 Disallow:
 
 Sitemap: https://pradnya.com/sitemap.xml

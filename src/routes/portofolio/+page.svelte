@@ -32,6 +32,7 @@
 	import PengabdianCard from '$lib/components/ui/PengabdianCard.svelte';
 	import InovasiCard from '$lib/components/ui/InovasiCard.svelte';
 	import CtaBanner from '$lib/components/ui/CtaBanner.svelte';
+	import StatBadge from '$lib/components/ui/StatBadge.svelte';
 
 	const categories = [
 		{ id: 'all', label: 'Semua', icon: LayoutGrid },
@@ -74,63 +75,69 @@
 />
 
 <!-- Portfolio Hero -->
-<section
-	class="relative overflow-hidden bg-linear-to-r from-slate-100 via-slate-100 via-50% to-primary-950 pt-6 pb-12 lg:pt-8 lg:pb-0"
->
+<section class="relative overflow-hidden bg-primary-950 pt-24 pb-14 text-white sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-0">
+	<!-- Background graphic -->
+	<div
+		class="pointer-events-none absolute inset-0 z-0 opacity-20"
+		style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 40px 40px;"
+	></div>
+	<div class="pointer-events-none absolute top-0 right-0 translate-x-1/3 -translate-y-12 opacity-30">
+		<div class="h-96 w-96 rounded-full bg-primary-500 blur-3xl"></div>
+	</div>
+
 	<!-- Tech icons floating in deep blue background on the right -->
 	<div
 		class="pointer-events-none absolute top-0 right-0 bottom-0 hidden w-1/2 overflow-hidden lg:block"
 	>
-		<div class="absolute top-8 right-[30%] text-blue-200 opacity-15">
+		<div class="absolute top-8 right-[30%] text-blue-300 opacity-20">
 			<GraduationCap class="h-16 w-16" />
 		</div>
-		<div class="absolute top-6 right-[10%] text-blue-200 opacity-15">
+		<div class="absolute top-6 right-[10%] text-blue-300 opacity-20">
 			<Cpu class="h-14 w-14" />
 		</div>
-		<div class="absolute right-[35%] bottom-16 text-blue-200 opacity-15">
+		<div class="absolute right-[35%] bottom-16 text-blue-300 opacity-20">
 			<BarChart3 class="h-14 w-14" />
 		</div>
-		<div class="absolute right-[8%] bottom-10 text-blue-200 opacity-15">
+		<div class="absolute right-[8%] bottom-10 text-blue-300 opacity-20">
 			<BookOpen class="h-16 w-16" />
 		</div>
 	</div>
 
 	<div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div
-			class="flex flex-col items-center gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12"
+			class="flex flex-col-reverse items-center gap-8 pt-4 sm:pt-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pt-0"
 		>
 			<!-- Text Content (Left Side) -->
-			<div class="w-full pt-4 pb-16 lg:w-1/2 lg:pt-8 lg:pb-28">
+			<div class="w-full text-center lg:w-1/2 lg:pb-24 lg:text-left">
 				<!-- Breadcrumb -->
 				<nav
-					class="mb-6 flex items-center gap-2 text-xs font-semibold tracking-wider text-slate-500 uppercase"
+					class="mb-6 flex items-center justify-center gap-2 text-xs font-semibold tracking-wider text-slate-400 uppercase lg:justify-start"
 				>
-					<a href={resolve('/')} class="transition-colors hover:text-blue-600">Home</a>
+					<a href={resolve('/')} class="transition-colors hover:text-white">Home</a>
 					<span>/</span>
-					<span class="text-blue-600">Portofolio Akademik</span>
+					<span class="text-blue-400">Portofolio Akademik</span>
 				</nav>
 
 				<h1
-					class="mb-6 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
+					class="mb-6 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl"
 				>
 					Portofolio Penelitian, Publikasi & Karya Inovasi
 				</h1>
-				<p class="mb-8 text-sm leading-relaxed text-slate-600 sm:text-base">
+				<p class="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base lg:mx-0">
 					Rekam jejak kontribusi akademik, hibah penelitian terapan, hak kekayaan intelektual (HKI),
 					dan produk inovasi teknopedagogi I Ketut Andika Pradnyana.
 				</p>
 			</div>
 
 			<!-- Image Showcase (Right Side) -->
-			<div class="relative flex w-full justify-center lg:w-1/2 lg:justify-end">
+			<div class="relative flex w-full shrink-0 justify-center lg:w-1/2 lg:justify-end">
 				<div
-					class="relative h-[340px] w-full max-w-[340px] sm:h-[460px] sm:max-w-[440px] lg:h-[480px]"
+					class="relative h-[340px] w-full max-w-[340px] sm:h-[440px] sm:max-w-[420px] lg:h-[520px]"
 				>
-					<div class="absolute inset-0 rounded-t-3xl"></div>
 					<img
 						src="/images/andika.png"
 						alt="I Ketut Andika Pradnyana"
-						class="absolute bottom-0 left-1/2 h-full max-h-[340px] w-auto -translate-x-1/2 object-contain drop-shadow-2xl sm:max-h-[460px] lg:max-h-[480px]"
+						class="absolute bottom-0 left-1/2 h-full max-h-[340px] w-auto -translate-x-1/2 object-contain object-bottom drop-shadow-2xl sm:max-h-[440px] lg:max-h-[520px]"
 					/>
 				</div>
 			</div>
@@ -139,9 +146,9 @@
 </section>
 
 <!-- Category Tabs Bar -->
-<section class="relative z-20 mx-auto -mt-12 mb-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+<section class="relative z-20 mx-auto -mt-8 mb-8 max-w-7xl px-4 sm:-mt-10 sm:px-6 lg:-mt-12 lg:px-8">
 	<div
-		class="no-scrollbar flex snap-x items-center gap-2 overflow-x-auto rounded-2xl border border-gray-100 bg-white p-2 whitespace-nowrap shadow-md"
+		class="no-scrollbar flex snap-x items-center gap-2 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white p-2 whitespace-nowrap shadow-md"
 	>
 		{#each categories as category (category.id)}
 			<button
@@ -168,109 +175,24 @@
 <!-- Quick Stats Counter -->
 <section class="mb-8 py-4">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
-			<div
-				class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-xs transition-shadow hover:shadow-md sm:p-5"
-			>
-				<div
-					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm sm:h-14 sm:w-14"
-				>
-					<FlaskConical class="h-6 w-6 sm:h-7 sm:w-7" />
-				</div>
-				<div class="flex flex-col">
-					<span class="text-2xl font-extrabold text-slate-900 sm:text-3xl"
-						>{researchList.length}+</span
-					>
-					<span class="text-xs font-medium whitespace-nowrap text-slate-500 sm:text-sm"
-						>Penelitian</span
-					>
-				</div>
+		<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+			<div class="rounded-2xl border border-gray-100 bg-white shadow-xs transition-shadow hover:shadow-md">
+				<StatBadge icon={FlaskConical} value={`${researchList.length}+`} label="Penelitian" />
 			</div>
-
-			<div
-				class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-xs transition-shadow hover:shadow-md sm:p-5"
-			>
-				<div
-					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm sm:h-14 sm:w-14"
-				>
-					<FileText class="h-6 w-6 sm:h-7 sm:w-7" />
-				</div>
-				<div class="flex flex-col">
-					<span class="text-2xl font-extrabold text-slate-900 sm:text-3xl"
-						>{publicationList.length}+</span
-					>
-					<span class="text-xs font-medium whitespace-nowrap text-slate-500 sm:text-sm"
-						>Publikasi</span
-					>
-				</div>
+			<div class="rounded-2xl border border-gray-100 bg-white shadow-xs transition-shadow hover:shadow-md">
+				<StatBadge icon={FileText} value={`${publicationList.length}+`} label="Publikasi" />
 			</div>
-
-			<div
-				class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-xs transition-shadow hover:shadow-md sm:p-5"
-			>
-				<div
-					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm sm:h-14 sm:w-14"
-				>
-					<ShieldCheck class="h-6 w-6 sm:h-7 sm:w-7" />
-				</div>
-				<div class="flex flex-col">
-					<span class="text-2xl font-extrabold text-slate-900 sm:text-3xl">{hkiList.length}+</span>
-					<span class="text-xs font-medium whitespace-nowrap text-slate-500 sm:text-sm"
-						>HKI & Paten</span
-					>
-				</div>
+			<div class="rounded-2xl border border-gray-100 bg-white shadow-xs transition-shadow hover:shadow-md">
+				<StatBadge icon={ShieldCheck} value={`${hkiList.length}+`} label="HKI & Paten" />
 			</div>
-
-			<div
-				class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-xs transition-shadow hover:shadow-md sm:p-5"
-			>
-				<div
-					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm sm:h-14 sm:w-14"
-				>
-					<Library class="h-6 w-6 sm:h-7 sm:w-7" />
-				</div>
-				<div class="flex flex-col">
-					<span class="text-2xl font-extrabold text-slate-900 sm:text-3xl">5+</span>
-					<span class="text-xs font-medium whitespace-nowrap text-slate-500 sm:text-sm"
-						>Buku & Modul</span
-					>
-				</div>
+			<div class="rounded-2xl border border-gray-100 bg-white shadow-xs transition-shadow hover:shadow-md">
+				<StatBadge icon={Library} value="5+" label="Buku & Modul" />
 			</div>
-
-			<div
-				class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-xs transition-shadow hover:shadow-md sm:p-5"
-			>
-				<div
-					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm sm:h-14 sm:w-14"
-				>
-					<Users class="h-6 w-6 sm:h-7 sm:w-7" />
-				</div>
-				<div class="flex flex-col">
-					<span class="text-2xl font-extrabold text-slate-900 sm:text-3xl"
-						>{pengabdianList.length}+</span
-					>
-					<span class="text-xs font-medium whitespace-nowrap text-slate-500 sm:text-sm"
-						>Pengabdian</span
-					>
-				</div>
+			<div class="rounded-2xl border border-gray-100 bg-white shadow-xs transition-shadow hover:shadow-md">
+				<StatBadge icon={Users} value={`${pengabdianList.length}+`} label="Pengabdian" />
 			</div>
-
-			<div
-				class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-xs transition-shadow hover:shadow-md sm:p-5"
-			>
-				<div
-					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm sm:h-14 sm:w-14"
-				>
-					<Lightbulb class="h-6 w-6 sm:h-7 sm:w-7" />
-				</div>
-				<div class="flex flex-col">
-					<span class="text-2xl font-extrabold text-slate-900 sm:text-3xl"
-						>{inovasiList.length}+</span
-					>
-					<span class="text-xs font-medium whitespace-nowrap text-slate-500 sm:text-sm"
-						>Inovasi</span
-					>
-				</div>
+			<div class="rounded-2xl border border-gray-100 bg-white shadow-xs transition-shadow hover:shadow-md">
+				<StatBadge icon={Lightbulb} value={`${inovasiList.length}+`} label="Inovasi" />
 			</div>
 		</div>
 	</div>
@@ -306,6 +228,15 @@
 					/>
 				{/each}
 			</div>
+
+			<div class="mt-8 flex justify-center sm:hidden">
+				<a
+					href={resolve('/contact')}
+					class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-100 active:scale-95"
+				>
+					Ajukan Kolaborasi <ArrowRight class="h-3.5 w-3.5 text-blue-600" />
+				</a>
+			</div>
 		</div>
 	</section>
 {/if}
@@ -335,6 +266,17 @@
 				{#each publicationList as publication (publication.id)}
 					<PublicationCard {publication} />
 				{/each}
+			</div>
+
+			<div class="mt-8 flex justify-center sm:hidden">
+				<a
+					href="https://scholar.google.com"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-50 active:scale-95"
+				>
+					Google Scholar <ArrowRight class="h-3.5 w-3.5 text-blue-600" />
+				</a>
 			</div>
 		</div>
 	</section>
@@ -367,6 +309,17 @@
 				{#each hkiList as record (record.id)}
 					<HkiCard {record} />
 				{/each}
+			</div>
+
+			<div class="mt-8 flex justify-center sm:hidden">
+				<a
+					href="https://dgip.go.id"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-100 active:scale-95"
+				>
+					Database DJKI <ExternalLink class="h-3.5 w-3.5 text-emerald-600" />
+				</a>
 			</div>
 		</div>
 	</section>
@@ -464,6 +417,15 @@
 					<PengabdianCard {program} />
 				{/each}
 			</div>
+
+			<div class="mt-8 flex justify-center sm:hidden">
+				<a
+					href={resolve('/contact')}
+					class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-100 active:scale-95"
+				>
+					Undang Pelatihan <ArrowRight class="h-3.5 w-3.5 text-purple-600" />
+				</a>
+			</div>
 		</div>
 	</section>
 {/if}
@@ -491,6 +453,15 @@
 				{#each inovasiList as innovation (innovation.id)}
 					<InovasiCard {innovation} />
 				{/each}
+			</div>
+
+			<div class="mt-8 flex justify-center sm:hidden">
+				<a
+					href={resolve('/contact')}
+					class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-50 active:scale-95"
+				>
+					Diskusi Inovasi <ArrowRight class="h-3.5 w-3.5 text-blue-600" />
+				</a>
 			</div>
 		</div>
 	</section>

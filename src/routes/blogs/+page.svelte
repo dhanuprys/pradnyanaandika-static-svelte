@@ -83,32 +83,92 @@
 />
 
 <div class="bg-slate-50/50 pb-12 text-slate-800">
-	<!-- Hero Section (Clean navy hero without top badge) -->
-	<section class="relative overflow-hidden bg-primary-950 pt-24 pb-16 lg:pt-32 lg:pb-20">
+	<!-- Split Hero Section (Editorial + Interactive Glassmorphism Widget) -->
+	<section class="relative overflow-hidden bg-primary-950 pt-24 pb-14 text-white sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20">
 		<div
-			class="absolute inset-0 z-0 opacity-15"
+			class="pointer-events-none absolute inset-0 z-0 opacity-15"
 			style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 36px 36px;"
 		></div>
+		<div class="pointer-events-none absolute top-0 right-0 translate-x-1/3 -translate-y-12 opacity-30">
+			<div class="h-96 w-96 rounded-full bg-blue-500 blur-3xl"></div>
+		</div>
 
-		<div class="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-			<h1 class="mb-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-				{blogsConfig.hero.title}
-			</h1>
-			<p class="mx-auto mb-8 max-w-2xl text-base text-slate-300 sm:text-lg">
-				{blogsConfig.hero.description}
-			</p>
+		<div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+			<div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+				<!-- Left Column: Editorial Headline & Search -->
+				<div class="text-center lg:col-span-7 lg:text-left">
+					<!-- Breadcrumb -->
+					<nav
+						class="mb-4 flex items-center justify-center gap-2 text-xs font-semibold tracking-wider text-slate-400 uppercase lg:justify-start"
+					>
+						<a href={resolve('/')} class="transition-colors hover:text-white">Home</a>
+						<span>/</span>
+						<span class="text-blue-400">Blog & Artikel</span>
+					</nav>
 
-			<!-- Search Bar -->
-			<div class="mx-auto max-w-xl">
-				<div class="relative">
-					<input
-						type="text"
-						bind:value={searchQuery}
-						oninput={handleSearchInput}
-						placeholder={blogsConfig.hero.searchPlaceholder}
-						class="w-full rounded-2xl border border-white/20 bg-white/10 py-3.5 pr-12 pl-5 text-base text-white placeholder-slate-400 shadow-xl backdrop-blur-md focus:border-blue-400 focus:outline-none sm:text-sm"
-					/>
-					<Search class="absolute top-3.5 right-4 h-5 w-5 text-slate-300" />
+					<h1 class="mb-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+						{blogsConfig.hero.title}
+					</h1>
+					<p class="mb-8 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+						{blogsConfig.hero.description}
+					</p>
+
+					<!-- Live Search Bar -->
+					<div class="relative max-w-lg">
+						<input
+							type="text"
+							bind:value={searchQuery}
+							oninput={handleSearchInput}
+							placeholder={blogsConfig.hero.searchPlaceholder}
+							class="w-full rounded-2xl border border-white/20 bg-white/10 py-3.5 pr-12 pl-5 text-base text-white placeholder-slate-400 shadow-xl backdrop-blur-md transition-all focus:border-blue-400 focus:bg-white/15 focus:outline-none sm:text-sm"
+						/>
+						<Search class="absolute top-3.5 right-4 h-5 w-5 text-slate-300" />
+					</div>
+
+					<!-- Quick Search Tags -->
+					<div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400 lg:justify-start">
+						<span class="font-semibold text-slate-400">Paling dicari:</span>
+						{#each ['AI Education', 'Scopus', 'VR Learning', 'Metodologi'] as tag (tag)}
+							<button
+								onclick={() => { searchQuery = tag; currentPage = 1; }}
+								class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-slate-300 transition-colors hover:border-blue-400 hover:text-white active:scale-95"
+							>
+								#{tag}
+							</button>
+						{/each}
+					</div>
+				</div>
+
+				<!-- Right Column: Interactive Editor's Insight Widget -->
+				<div class="lg:col-span-5">
+					<div class="rounded-3xl border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur-xl sm:p-7">
+						<div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+							<span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/20 px-3 py-1 text-xs font-bold text-blue-300">
+								<BookOpen class="h-3.5 w-3.5" /> Fokus Topik Pilihan
+							</span>
+							<span class="text-xs font-semibold text-slate-400">
+								{data.posts.length} Publikasi Aktif
+							</span>
+						</div>
+
+						<p class="mb-5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+							Telusuri panduan praktis penulisan karya ilmiah, tren pedagogi digital, dan pemanfaatan kecerdasan buatan untuk akselerasi riset akademik.
+						</p>
+
+						<div class="space-y-2.5">
+							{#each categories.slice(1, 4) as cat (cat.id)}
+								<button
+									onclick={() => selectCategory(cat.id)}
+									class="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3 text-left transition-all hover:border-blue-400/50 hover:bg-white/10 active:scale-98"
+								>
+									<span class="text-xs font-bold text-white sm:text-sm">{cat.label}</span>
+									<span class="inline-flex items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-xs font-bold text-blue-300">
+										Buka <ArrowRight class="h-3 w-3" />
+									</span>
+								</button>
+							{/each}
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -152,7 +212,7 @@
 								class="h-full max-h-[300px] w-full object-cover transition-transform duration-500 group-hover:scale-105 lg:max-h-[340px]"
 							/>
 							<span
-								class="absolute top-3 left-3 rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs"
+								class="absolute top-3 left-3 rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-bold text-white shadow-xs"
 							>
 								ARTIKEL TERBARU
 							</span>
@@ -196,7 +256,7 @@
 							<div class="flex items-center justify-between border-t border-gray-100 pt-3">
 								<div class="flex items-center gap-2">
 									<div
-										class="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-[11px] font-bold text-blue-700"
+										class="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700"
 									>
 										DA
 									</div>
@@ -255,7 +315,7 @@
 		<!-- Pagination Bar -->
 		{#if totalPages > 1}
 			<section class="mb-12 flex justify-center">
-				<nav class="flex items-center gap-2">
+				<nav class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
 					<button
 						onclick={() => goToPage(currentPage - 1)}
 						disabled={currentPage === 1}
@@ -303,7 +363,7 @@
 
 				<a
 					href={resolve('/contact')}
-					class="flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-blue-600 shadow-xs transition-colors hover:bg-blue-50 sm:text-sm"
+					class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-blue-600 shadow-xs transition-colors hover:bg-blue-50 active:scale-95 sm:w-auto sm:text-sm"
 				>
 					Kirim Tulisan <Send class="h-4 w-4" />
 				</a>

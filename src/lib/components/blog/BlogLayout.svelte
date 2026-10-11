@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { AlertTriangle } from '@lucide/svelte';
 
 	/**
 	 * BlogLayout is used as the default mdsvex layout.
@@ -75,9 +76,10 @@
 	<!-- Draft indicator -->
 	{#if draft}
 		<div
-			class="mb-6 rounded-lg border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 text-sm text-yellow-400"
+			class="mb-6 flex items-center gap-2 rounded-lg border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 text-sm text-yellow-400"
 		>
-			⚠️ This post is a draft and will not be visible in production.
+			<AlertTriangle class="h-4 w-4 shrink-0" />
+			<span>This post is a draft and will not be visible in production.</span>
 		</div>
 	{/if}
 

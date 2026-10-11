@@ -26,7 +26,9 @@
 
 <div class="bg-slate-50/50 pb-16 text-slate-800">
 	<!-- Top Hero Header -->
-	<section class="relative overflow-hidden bg-primary-950 pt-24 pb-20 text-white lg:pt-32 lg:pb-24">
+	<section
+		class="relative overflow-hidden bg-primary-950 pt-24 pb-14 text-white sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20"
+	>
 		<div
 			class="absolute inset-0 z-0 opacity-15"
 			style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 36px 36px;"
@@ -38,7 +40,7 @@
 				<nav class="flex items-center gap-2 text-xs text-slate-300">
 					<a
 						href={resolve('/portofolio')}
-						class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-bold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+						class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-bold text-white backdrop-blur-xs transition-colors hover:bg-white/20 active:scale-95"
 					>
 						<ArrowLeft class="h-4 w-4 text-blue-400" /> Kembali ke Portofolio
 					</a>
@@ -66,7 +68,7 @@
 
 			<!-- Title -->
 			<h1
-				class="mb-6 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+				class="mb-6 font-display text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
 			>
 				{inovasi.title}
 			</h1>
@@ -88,7 +90,7 @@
 	<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 		<!-- Cover Image -->
 		{#if inovasi.image}
-			<div class="relative -mt-12 mb-12 sm:-mt-16">
+			<div class="relative -mt-8 mb-8 sm:-mt-12 sm:mb-12 lg:-mt-16">
 				<div class="overflow-hidden rounded-3xl border-4 border-white bg-white shadow-2xl">
 					<img
 						src={inovasi.image}
@@ -102,7 +104,7 @@
 		{/if}
 
 		<!-- Main Content -->
-		<div class="mb-12 rounded-3xl border border-gray-100 bg-white p-8 shadow-xl sm:p-12">
+		<div class="mb-12 rounded-3xl border border-gray-100 bg-white p-6 shadow-xl sm:p-8 md:p-12">
 			<!-- Description -->
 			<h2 class="mb-4 text-2xl font-bold text-slate-900">Tentang Inovasi</h2>
 			<div class="prose mb-10 text-base leading-relaxed text-slate-600 prose-slate">
@@ -126,14 +128,16 @@
 
 			<!-- Demo Action -->
 			{#if inovasi.demoUrl}
-				<div class="mt-12 flex justify-center rounded-2xl border border-slate-100 bg-slate-50 p-6">
+				<div
+					class="mt-12 flex justify-center rounded-2xl border border-slate-100 bg-slate-50 p-4 sm:p-6"
+				>
 					<a
 						href={inovasi.demoUrl}
 						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-8 py-4 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:bg-blue-700 hover:shadow-xl active:scale-95"
+						rel="noopener noreferrer external"
+						class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-center text-sm font-bold text-white shadow-lg transition-all hover:bg-blue-700 hover:shadow-xl active:scale-95 sm:w-auto"
 					>
-						Coba Demo / Informasi Lebih Lanjut <ExternalLink class="h-5 w-5" />
+						Coba Demo / Informasi Lebih Lanjut <ExternalLink class="h-4 w-4" />
 					</a>
 				</div>
 			{/if}
