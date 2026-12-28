@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Star } from '@lucide/svelte';
 	import type { ProductCategory } from '$cms';
-	import BookCover from '$lib/components/store/BookCover.svelte';
+	import ProductTile from '$lib/components/store/ProductTile.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { cart } from '$lib/stores/cart.svelte';
 	import { toast } from 'svelte-sonner';
@@ -41,13 +41,13 @@
 	}
 </script>
 
-<article class="grid grid-cols-[8rem_minmax(0,1fr)] gap-x-5 sm:flex sm:flex-col {className}">
+<article class="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-5 sm:flex sm:flex-col {className}">
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<a {href} tabindex="-1" aria-hidden="true" class="row-span-3 block sm:mb-5">
-		<BookCover {title} {category} />
+		<ProductTile {title} {category} />
 	</a>
-	<h3 class="text-xl leading-snug font-semibold">
-		<a {href} class="underline-offset-4 hover:text-cloth hover:underline">{title}</a>
+	<h3 class="text-xl leading-snug font-medium">
+		<a {href} class="transition-colors hover:text-blue">{title}</a>
 	</h3>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	<p class="mt-2 text-base leading-relaxed text-ink-soft">{description}</p>
@@ -55,7 +55,7 @@
 	<div class="pt-4 sm:mt-auto">
 		{#if rating && reviews}
 			<div class="mb-2 flex items-center gap-1 text-sm text-ink-soft">
-				<div class="flex text-cloth">
+				<div class="flex text-ink">
 					{#each [0, 1, 2, 3, 4] as i (i)}
 						<Star class="h-4 w-4 {i < Math.floor(rating) ? 'fill-current' : ''}" />
 					{/each}
@@ -63,10 +63,10 @@
 				<span>({reviews})</span>
 			</div>
 		{/if}
-		<p class="text-lg font-semibold">{price}</p>
+		<p class="text-lg font-medium">{price}</p>
 		{#if id && numericPrice !== undefined}
 			<Button
-				variant="outline"
+				variant="secondary"
 				class="mt-3 w-full"
 				onclick={handleAddToCart}
 				aria-label={`Tambah ${title} ke keranjang`}

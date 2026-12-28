@@ -26,11 +26,11 @@
 <header class="sticky top-0 z-40 border-b border-rule bg-paper text-ink">
 	<div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 		<a href={resolve('/')} class="flex min-h-11 items-center gap-2.5">
-			<svg class="h-7 w-7 text-cloth" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+			<svg class="h-6 w-6 text-ink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 				<path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13h-13L12 6.5z" />
 				<path d="M12 9l-4 8h8l-4-8z" />
 			</svg>
-			<span class="font-display text-xl font-semibold">Andika Academy</span>
+			<span class="text-lg font-semibold tracking-tight">Andika Academy</span>
 		</a>
 
 		<div class="flex items-center gap-1 md:gap-6">
@@ -39,8 +39,8 @@
 					<a
 						href={resolve(link.href)}
 						aria-current={isActive(link.href) ? 'page' : undefined}
-						class="inline-flex min-h-11 items-center text-base underline-offset-8 hover:text-cloth hover:underline
-						{isActive(link.href) ? 'font-medium text-cloth underline decoration-2' : ''}"
+						class="inline-flex min-h-11 items-center text-base transition-colors hover:text-ink
+						{isActive(link.href) ? 'font-medium text-ink' : 'text-ink-soft'}"
 					>
 						{link.name}
 					</a>
@@ -53,7 +53,7 @@
 				aria-label={cart.totalItems > 0
 					? `Keranjang Belanja, ${cart.totalItems} item`
 					: 'Keranjang Belanja'}
-				class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 hover:text-cloth"
+				class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 hover:text-blue"
 			>
 				<ShoppingCart class="h-5 w-5" />
 				{#if cart.totalItems > 0}
@@ -63,7 +63,7 @@
 
 			<button
 				type="button"
-				class="flex h-11 w-11 items-center justify-center hover:text-cloth md:hidden"
+				class="flex h-11 w-11 items-center justify-center hover:text-blue md:hidden"
 				onclick={() => (isMenuOpen = !isMenuOpen)}
 				aria-expanded={isMenuOpen}
 				aria-controls="menu-seluler"
@@ -91,7 +91,7 @@
 					onclick={() => (isMenuOpen = false)}
 					aria-current={isActive(link.href) ? 'page' : undefined}
 					class="flex min-h-12 items-center text-lg
-					{isActive(link.href) ? 'font-medium text-cloth underline underline-offset-4' : ''}"
+					{isActive(link.href) ? 'font-medium text-ink' : 'text-ink-soft'}"
 				>
 					{link.name}
 				</a>

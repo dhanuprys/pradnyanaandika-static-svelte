@@ -28,7 +28,7 @@
 	<button
 		onclick={scrollToTop}
 		transition:fade={{ duration: 200 }}
-		class="fixed right-6 bottom-6 z-40 flex h-12 w-12 items-center justify-center rounded-xs border border-ink-soft bg-paper text-ink transition-colors hover:border-cloth hover:text-cloth"
+		class="fixed right-6 bottom-6 z-40 flex h-12 w-12 items-center justify-center rounded-lg bg-mist text-ink transition-colors hover:bg-rule"
 		aria-label="Kembali ke atas"
 	>
 		<ArrowUp class="h-6 w-6" />

@@ -11,22 +11,19 @@
 	}: {
 		href?: string;
 		type?: 'button' | 'submit' | 'reset';
-		/** The foil variants are for use on cloth-colored surfaces only */
-		variant?: 'primary' | 'outline' | 'foil' | 'foil-outline';
+		variant?: 'primary' | 'secondary' | 'text';
 		class?: string;
 		children: Snippet;
 		[key: string]: unknown;
 	} = $props();
 
 	const baseClasses =
-		'inline-flex min-h-11 items-center justify-center gap-2 rounded-xs border px-5 py-2.5 text-base font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50';
+		'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg text-base font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50';
 
 	const variantClasses = {
-		primary: 'border-cloth bg-cloth text-white hover:border-cloth-dark hover:bg-cloth-dark',
-		outline: 'border-ink-soft bg-paper text-ink hover:border-cloth hover:bg-board',
-		foil: 'border-foil bg-foil text-ink hover:border-white hover:bg-white focus-visible:outline-foil',
-		'foil-outline':
-			'border-foil text-foil hover:border-white hover:text-white focus-visible:outline-foil'
+		primary: 'bg-blue px-6 text-white hover:bg-blue-dark',
+		secondary: 'bg-mist px-6 text-ink hover:bg-rule',
+		text: 'px-2 text-ink hover:text-blue'
 	};
 
 	let classes = $derived(`${baseClasses} ${variantClasses[variant]} ${className}`);

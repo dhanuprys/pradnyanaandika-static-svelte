@@ -8,14 +8,14 @@
 		{ name: 'ORCID', url: ACADEMIC_PROFILES.orcid }
 	];
 	const linkClass =
-		'inline-flex min-h-11 items-center underline-offset-4 hover:text-cloth hover:underline sm:min-h-9';
+		'inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink sm:min-h-9';
 </script>
 
-<footer class="border-t border-rule bg-board text-ink">
+<footer class="border-t border-rule bg-paper text-ink">
 	<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
 		<div class="grid gap-10 lg:grid-cols-[2fr_3fr]">
 			<div class="max-w-md">
-				<p class="font-display text-2xl font-semibold">Andika Academy</p>
+				<p class="text-lg font-semibold tracking-tight">Andika Academy</p>
 				<p class="mt-3 leading-relaxed text-ink-soft">{siteConfig.brand.description}</p>
 				<address class="mt-5 not-italic">
 					<a href="mailto:{siteConfig.contact.email}" class={linkClass}>
@@ -33,7 +33,7 @@
 
 			<div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
 				<nav aria-label="Navigasi footer">
-					<h2 class="mb-2 text-lg font-semibold">Halaman</h2>
+					<h2 class="mb-2 text-base font-medium tracking-normal">Halaman</h2>
 					<ul>
 						{#each siteConfig.navigation as link (link.href)}
 							<li><a href={resolve(link.href as '/')} class={linkClass}>{link.name}</a></li>
@@ -42,7 +42,7 @@
 				</nav>
 				{#each [{ title: 'Profil akademik', links: profiles }, { title: 'Media sosial', links: socialsConfig }] as group (group.title)}
 					<div>
-						<h2 class="mb-2 text-lg font-semibold">{group.title}</h2>
+						<h2 class="mb-2 text-base font-medium tracking-normal">{group.title}</h2>
 						<ul>
 							{#each group.links as link (link.url)}
 								<li>

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { Download } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import { getFeaturedResearch } from '$cms';
 	import { ACADEMIC_PROFILES, SITE_CONFIG } from '$cms/site';
@@ -41,9 +40,6 @@
 		}
 	];
 
-	const leadPost = $derived(data.posts[0]);
-	const otherPosts = $derived(data.posts.slice(1));
-
 	function formatDate(date: string) {
 		return new Date(date).toLocaleDateString('id-ID', {
 			day: 'numeric',
@@ -60,8 +56,9 @@
 		}).format(price);
 	}
 
+	const headingClass = 'text-3xl leading-tight font-medium sm:text-[2.75rem]';
 	const moreLinkClass =
-		'inline-flex min-h-11 items-center font-medium text-cloth underline underline-offset-4 hover:decoration-2';
+		'inline-flex min-h-11 items-center font-medium transition-colors hover:text-blue';
 </script>
 
 <SEO
@@ -70,90 +67,76 @@
 	canonical="{SITE_CONFIG.url}/"
 />
 
-<!-- Title page: the site opens like a bound thesis -->
-<section class="grid lg:grid-cols-[5fr_7fr]">
-	<div
-		class="relative order-1 h-80 overflow-hidden bg-board sm:h-[28rem] lg:order-none lg:h-auto lg:min-h-[42rem]"
-	>
-		<img
-			src={poseImg}
-			alt="I Ketut Andika Pradnyana"
-			width="1021"
-			height="1540"
-			fetchpriority="high"
-			class="absolute top-8 left-1/2 h-auto w-72 max-w-none -translate-x-1/2 sm:w-96 lg:top-14 lg:w-[30rem]"
-		/>
-	</div>
-
-	<div class="title-page bg-cloth p-4 pl-8 text-foil sm:p-6 sm:pl-14 lg:p-8 lg:pl-16">
-		<div
-			class="flex h-full flex-col items-center justify-between gap-12 border border-foil px-5 py-12 text-center sm:px-10 lg:py-16"
-		>
-			<p class="font-display text-xl">Andika Academy</p>
-			<div class="max-w-2xl">
-				<h1 class="text-4xl leading-[1.1] font-semibold sm:text-5xl xl:text-6xl">
-					I Ketut Andika Pradnyana, <span class="whitespace-nowrap">S.Pd., M.Pd.</span>
-				</h1>
-				<p class="mt-6 font-display text-xl leading-snug sm:text-2xl">{SITE_CONFIG.author.role}</p>
-				<p class="mx-auto mt-6 max-w-lg text-base leading-relaxed text-white sm:text-lg">
-					Meneliti AI dan virtual reality untuk pembelajaran, serta membimbing metodologi
-					penelitian, analisis data, dan publikasi ilmiah.
-				</p>
-				<div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-					<Button variant="foil" href={resolve('/portofolio')}>Lihat riset</Button>
-					<Button variant="foil-outline" href={SITE_CONFIG.author.cvUrl} target="_blank">
-						<Download class="h-4 w-4" /> Unduh CV
-					</Button>
-				</div>
+<div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+	<section class="grid items-center gap-12 pt-14 lg:grid-cols-2 lg:gap-16 lg:pt-8">
+		<div>
+			<h1
+				class="text-5xl leading-[1.02] font-medium tracking-[-0.04em] sm:text-7xl lg:text-[4.25rem] xl:text-[5rem]"
+			>
+				I Ketut Andika Pradnyana
+			</h1>
+			<p class="mt-7 max-w-lg text-xl leading-relaxed text-ink-soft">
+				Dosen dan peneliti yang mengembangkan AI dan virtual reality untuk pembelajaran.
+			</p>
+			<div class="mt-9 flex flex-wrap items-center gap-4">
+				<Button href={resolve('/portofolio')}>Lihat riset</Button>
+				<Button variant="text" href={SITE_CONFIG.author.cvUrl} target="_blank">Unduh CV</Button>
 			</div>
-			<p class="font-display text-lg leading-snug">
-				Universitas Pendidikan Ganesha<br />Singaraja, Bali
+			<p class="mt-12 leading-relaxed text-ink-soft">
+				S.Pd., M.Pd.<br />Universitas Pendidikan Ganesha, Bali
 			</p>
 		</div>
-	</div>
-</section>
 
-<div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-	<section class="grid gap-8 py-16 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-24">
-		<h2 class="text-3xl leading-tight font-semibold sm:text-4xl">Bidang riset</h2>
-		<dl class="grid gap-x-12 gap-y-9 sm:grid-cols-2">
+		<div class="relative h-[26rem] overflow-hidden rounded-xl bg-mist sm:h-[36rem] lg:h-[42rem]">
+			<img
+				src={poseImg}
+				alt="I Ketut Andika Pradnyana"
+				width="1021"
+				height="1540"
+				fetchpriority="high"
+				class="absolute top-8 left-1/2 h-auto w-80 max-w-none -translate-x-1/2 sm:top-12 sm:w-[29rem] lg:w-[32rem]"
+			/>
+		</div>
+	</section>
+
+	<section class="grid gap-10 pt-28 lg:grid-cols-2 lg:gap-16 lg:pt-40">
+		<h2 class={headingClass}>Bidang riset</h2>
+		<dl class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
 			{#each fields as field (field.name)}
 				<div>
-					<dt class="font-display text-xl font-semibold sm:text-2xl">{field.name}</dt>
+					<dt class="text-xl leading-snug font-medium tracking-tight">{field.name}</dt>
 					<dd class="mt-2 leading-relaxed text-ink-soft">{field.description}</dd>
 				</div>
 			{/each}
 		</dl>
 	</section>
 
-	<section class="pb-16 lg:pb-24">
-		<h2 class="mb-8 text-3xl leading-tight font-semibold sm:text-4xl">Riset pilihan</h2>
+	<section class="pt-28 lg:pt-40">
+		<h2 class="{headingClass} mb-10">Riset pilihan</h2>
 		<WorkList items={research} />
-		<div class="mt-5 flex flex-wrap gap-x-8 gap-y-1">
-			<a href={resolve('/portofolio')} class={moreLinkClass}>Semua riset dan publikasi</a>
+		<div class="mt-5 flex flex-wrap gap-x-8">
+			<a href={resolve('/portofolio')} class={moreLinkClass}>Semua riset</a>
 			<a
 				href={ACADEMIC_PROFILES.scholar}
 				target="_blank"
 				rel="noopener noreferrer external"
-				class={moreLinkClass}>Profil Google Scholar</a
+				class={moreLinkClass}>Google Scholar</a
 			>
 			<a
 				href={ACADEMIC_PROFILES.sinta}
 				target="_blank"
 				rel="noopener noreferrer external"
-				class={moreLinkClass}>Profil SINTA</a
+				class={moreLinkClass}>SINTA</a
 			>
 		</div>
 	</section>
-</div>
 
-<section class="bg-board py-16 lg:py-24">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+	<section class="pt-28 lg:pt-40">
 		<div class="mb-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-			<h2 class="text-3xl leading-tight font-semibold sm:text-4xl">Modul dan kursus</h2>
+			<h2 class={headingClass}>Modul dan kursus</h2>
 			<a href={resolve('/store')} class={moreLinkClass}>Buka store</a>
 		</div>
-		<div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+		<div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
 			{#each data.products as product (product.id)}
 				<ProductCard
 					id={product.id}
@@ -169,56 +152,29 @@
 				/>
 			{/each}
 		</div>
-	</div>
-</section>
+	</section>
 
-{#if leadPost}
-	<section class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+	<section class="py-28 lg:py-40">
 		<div class="mb-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-			<h2 class="text-3xl leading-tight font-semibold sm:text-4xl">Tulisan terbaru</h2>
+			<h2 class={headingClass}>Tulisan terbaru</h2>
 			<a href={resolve('/blogs')} class={moreLinkClass}>Semua tulisan</a>
 		</div>
-		<div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
-			<article>
-				<p class="text-ink-soft">{formatDate(leadPost.metadata.date)}</p>
-				<h3 class="mt-2 text-3xl leading-tight font-semibold sm:text-4xl">
+		<ul class="border-t border-rule">
+			{#each data.posts as post (post.slug)}
+				<li>
 					<a
-						href={resolve(`/blogs/${leadPost.slug}`)}
-						class="underline-offset-4 hover:text-cloth hover:underline"
+						href={resolve(`/blogs/${post.slug}`)}
+						class="group grid gap-x-8 gap-y-2 border-b border-rule py-7 md:grid-cols-[minmax(0,1fr)_12rem]"
 					>
-						{leadPost.metadata.title}
-					</a>
-				</h3>
-				<p class="mt-4 max-w-xl text-lg leading-relaxed">{leadPost.metadata.description}</p>
-			</article>
-			<ul class="border-t border-rule">
-				{#each otherPosts as post (post.slug)}
-					<li class="border-b border-rule py-6">
-						<p class="text-ink-soft">{formatDate(post.metadata.date)}</p>
-						<h3 class="mt-1 text-xl leading-snug font-semibold sm:text-2xl">
-							<a
-								href={resolve(`/blogs/${post.slug}`)}
-								class="underline-offset-4 hover:text-cloth hover:underline"
-							>
-								{post.metadata.title}
-							</a>
+						<h3
+							class="max-w-3xl text-xl leading-snug font-medium transition-colors group-hover:text-blue sm:text-2xl"
+						>
+							{post.metadata.title}
 						</h3>
-					</li>
-				{/each}
-			</ul>
-		</div>
+						<p class="text-ink-soft md:pt-0.5">{formatDate(post.metadata.date)}</p>
+					</a>
+				</li>
+			{/each}
+		</ul>
 	</section>
-{/if}
-
-<style>
-	/* Spine edge of the bound cover */
-	.title-page {
-		background-image: linear-gradient(to right, var(--color-cloth-dark) 1rem, transparent 1rem);
-	}
-
-	@media (min-width: 40rem) {
-		.title-page {
-			background-image: linear-gradient(to right, var(--color-cloth-dark) 2rem, transparent 2rem);
-		}
-	}
-</style>
+</div>
