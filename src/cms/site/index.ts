@@ -9,6 +9,13 @@ export type { SiteLink, ServiceLink, SocialLink } from './types';
 // GLOBAL SITE METADATA (SEO, author, URLs)
 // ==========================================
 
+/** Verified academic profile pages, shared by structured data and page links */
+export const ACADEMIC_PROFILES = {
+	scholar: 'https://scholar.google.com/citations?user=Vgma1ukAAAAJ&hl=id',
+	sinta: 'https://sinta.kemdiktisaintek.go.id/authors/profile/6942849',
+	orcid: 'https://orcid.org/0000-0002-9132-7871'
+};
+
 export const SITE_CONFIG = {
 	name: 'Andika Academy',
 	shortName: 'Andika Academy',
@@ -39,10 +46,10 @@ export const SITE_CONFIG = {
 		url: 'https://pradnya.com/about',
 		cvUrl: cvPdf,
 		sameAs: [
-			'https://scholar.google.com',
-			'https://scopus.com',
-			'https://linkedin.com',
-			'https://youtube.com'
+			ACADEMIC_PROFILES.scholar,
+			ACADEMIC_PROFILES.sinta,
+			ACADEMIC_PROFILES.orcid,
+			'https://linkedin.com/in/iketutandikapradnyana'
 		]
 	},
 	publisher: {

@@ -257,6 +257,7 @@
 					{#each displayedProducts as product (product.id)}
 						<ProductCard
 							id={product.id}
+							category={product.category}
 							image={product.images[0]}
 							title={product.name}
 							description={product.shortDescription}

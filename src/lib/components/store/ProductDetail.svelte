@@ -403,6 +403,7 @@
 				<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 					{#each relatedProducts.slice(0, 4) as item (item.id)}
 						<ProductCard
+							category={item.category}
 							image={item.images[0]}
 							title={item.name}
 							description={item.shortDescription}

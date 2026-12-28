@@ -4,41 +4,32 @@
 	let {
 		href = undefined,
 		type = 'button',
-		variant = 'primary', // primary, secondary, outline, ghost
-		size = 'md', // sm, md, lg
+		variant = 'primary',
 		class: className = '',
 		children,
 		...rest
 	}: {
 		href?: string;
 		type?: 'button' | 'submit' | 'reset';
-		variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
-		size?: 'sm' | 'md' | 'lg';
+		/** The foil variants are for use on cloth-colored surfaces only */
+		variant?: 'primary' | 'outline' | 'foil' | 'foil-outline';
 		class?: string;
 		children: Snippet;
 		[key: string]: unknown;
 	} = $props();
 
 	const baseClasses =
-		'inline-flex items-center justify-center font-semibold rounded-md transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+		'inline-flex min-h-11 items-center justify-center gap-2 rounded-xs border px-5 py-2.5 text-base font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50';
 
 	const variantClasses = {
-		primary: 'bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-600',
-		secondary: 'bg-accent-500 text-white hover:bg-accent-600 focus:ring-accent-500',
-		outline:
-			'border-2 border-primary-600 text-primary-600 hover:bg-primary-50 focus:ring-primary-600',
-		ghost: 'text-primary-600 hover:bg-primary-50 focus:ring-primary-600'
+		primary: 'border-cloth bg-cloth text-white hover:border-cloth-dark hover:bg-cloth-dark',
+		outline: 'border-ink-soft bg-paper text-ink hover:border-cloth hover:bg-board',
+		foil: 'border-foil bg-foil text-ink hover:border-white hover:bg-white focus-visible:outline-foil',
+		'foil-outline':
+			'border-foil text-foil hover:border-white hover:text-white focus-visible:outline-foil'
 	};
 
-	const sizeClasses = {
-		sm: 'px-3 py-1.5 text-sm',
-		md: 'px-4 py-2 text-sm',
-		lg: 'px-6 py-3 text-base'
-	};
-
-	let classes = $derived(
-		`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`
-	);
+	let classes = $derived(`${baseClasses} ${variantClasses[variant]} ${className}`);
 </script>
 
 {#if href}

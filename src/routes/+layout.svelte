@@ -17,9 +17,7 @@
 <SEO jsonLd={baseSchemas} />
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
-<div
-	class="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-slate-50 font-sans text-slate-800"
->
+<div class="relative flex min-h-screen w-full flex-col bg-paper font-sans text-ink">
 	<Header />
 	<main class="flex w-full grow flex-col">
 		{@render children()}

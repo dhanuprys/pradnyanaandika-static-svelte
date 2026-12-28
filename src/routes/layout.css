@@ -3,8 +3,24 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-	--font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-	--font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+	--font-sans: 'Libre Franklin', system-ui, -apple-system, sans-serif;
+	--font-display: 'STIX Two Text', 'Times New Roman', serif;
+
+	/* Bound-thesis palette: foil is only for text and rules on cloth */
+	--color-paper: #ffffff;
+	--color-board: #edf1ee;
+	--color-rule: #cbd4ce;
+	--color-ink: #17201c;
+	--color-ink-soft: #4a5751;
+	--color-cloth: #12483b;
+	--color-cloth-dark: #0c352b;
+	--color-foil: #e0bd5e;
+	--color-cloth-maroon: #74202f;
+	--color-cloth-navy: #20365f;
+	--color-cloth-slate: #3d4a55;
+	--color-cloth-umber: #5c4322;
+
+	/* Legacy blue palette, removed once every page is migrated */
 
 	--color-primary-50: #eff6ff;
 	--color-primary-100: #dbeafe;
@@ -38,6 +54,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto !important;
+	}
+
 	.animate-fade-in-up {
 		animation: none;
 		opacity: 1;
@@ -51,8 +71,20 @@
 	}
 
 	body {
-		@apply bg-slate-50 font-sans text-slate-800 antialiased selection:bg-blue-600 selection:text-white;
+		@apply bg-paper font-sans text-ink antialiased selection:bg-cloth selection:text-white;
 		overflow-x: hidden;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display);
+		text-wrap: balance;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-cloth);
+		outline-offset: 3px;
 	}
 }
 
