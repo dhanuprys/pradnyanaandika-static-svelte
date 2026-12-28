@@ -16,16 +16,16 @@
 	const shortTitle = $derived(title.replace(/^[^:]+:\s*/, ''));
 </script>
 
-<!-- Decorative: the product name is always printed as text next to the tile -->
-<div class="@container" aria-hidden="true">
-	<div
+<!-- Decorative: the surrounding link carries the full product name -->
+<span class="@container block" aria-hidden="true">
+	<span
 		class="flex aspect-square flex-col justify-end rounded-xl p-3 @min-[11rem]:aspect-[4/5] @min-[11rem]:justify-between @min-[11rem]:p-[8cqw] {tile.colors}"
 	>
 		<span
-			class="hidden text-[11cqw] leading-[1.08] font-medium tracking-[-0.03em] @min-[11rem]:block"
+			class="hidden text-[11.5cqw] leading-[1.08] font-medium tracking-[-0.03em] text-balance @min-[11rem]:block"
 		>
 			{shortTitle}
 		</span>
-		<span class="text-sm @min-[11rem]:text-base">{tile.format}</span>
-	</div>
-</div>
+		<span class="text-sm tracking-normal @min-[11rem]:text-base">{tile.format}</span>
+	</span>
+</span>

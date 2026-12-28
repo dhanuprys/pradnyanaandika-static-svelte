@@ -43,14 +43,17 @@
 
 <article class="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-5 sm:flex sm:flex-col {className}">
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
-	<a {href} tabindex="-1" aria-hidden="true" class="row-span-3 block sm:mb-5">
-		<ProductTile {title} {category} />
-	</a>
-	<h3 class="text-xl leading-snug font-medium">
-		<a {href} class="transition-colors hover:text-blue">{title}</a>
+	<h3 class="row-span-3 sm:mb-4">
+		<a {href} aria-label={title} class="block rounded-xl transition-opacity hover:opacity-85">
+			<ProductTile {title} {category} />
+		</a>
 	</h3>
+	<!-- Small phone tiles have no room for the name, so print it beside them -->
+	<p class="text-xl leading-snug font-medium tracking-tight sm:hidden" aria-hidden="true">
+		<a {href} tabindex="-1">{title}</a>
+	</p>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
-	<p class="mt-2 text-base leading-relaxed text-ink-soft">{description}</p>
+	<p class="mt-2 leading-relaxed text-ink-soft sm:mt-0">{description}</p>
 
 	<div class="pt-4 sm:mt-auto">
 		{#if rating && reviews}
