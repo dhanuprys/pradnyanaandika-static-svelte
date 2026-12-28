@@ -315,8 +315,8 @@
 						currency: product.currency
 					}).format(product.price)}
 					numericPrice={product.price}
-					rating={5}
-					reviews={product.stock}
+					rating={product.rating}
+					reviews={product.reviewsCount}
 					href={resolve(`/store/${product.id}`)}
 				/>
 			{/each}

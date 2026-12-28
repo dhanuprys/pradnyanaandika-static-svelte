@@ -54,12 +54,15 @@
 	});
 
 	function addToCart() {
-		cart.add({
-			id: product.id,
-			name: product.name,
-			price: product.price,
-			image: product.images[0]
-		});
+		cart.add(
+			{
+				id: product.id,
+				name: product.name,
+				price: product.price,
+				image: product.images[0]
+			},
+			quantity
+		);
 		toast.success('Berhasil ditambahkan', {
 			description: `${quantity} ${product.name} telah ditambahkan ke keranjang.`
 		});
@@ -140,18 +143,20 @@
 
 				<!-- Ratings -->
 				<div class="mb-5 flex items-center gap-2 text-sm">
-					<div class="flex items-center gap-0.5 text-slate-900">
-						{#each [0, 1, 2, 3, 4] as i (i)}
-							<Star
-								class="h-3.5 w-3.5 {i < Math.floor(product.rating ?? 5)
-									? 'fill-current'
-									: 'text-gray-300'}"
-							/>
-						{/each}
-					</div>
-					<span class="font-bold text-slate-900">{(product.rating ?? 5.0).toFixed(2)}</span>
-					<span class="text-slate-500">({product.reviewsCount ?? 24})</span>
-					<span class="mx-1 text-slate-300">•</span>
+					{#if product.rating && product.reviewsCount}
+						<div class="flex items-center gap-0.5 text-slate-900">
+							{#each [0, 1, 2, 3, 4] as i (i)}
+								<Star
+									class="h-3.5 w-3.5 {i < Math.floor(product.rating)
+										? 'fill-current'
+										: 'text-gray-300'}"
+								/>
+							{/each}
+						</div>
+						<span class="font-bold text-slate-900">{product.rating.toFixed(2)}</span>
+						<span class="text-slate-500">({product.reviewsCount})</span>
+						<span class="mx-1 text-slate-300">•</span>
+					{/if}
 					<span class="text-slate-500">Digital Product</span>
 				</div>
 
@@ -406,8 +411,8 @@
 								currency: item.currency,
 								maximumFractionDigits: 0
 							}).format(item.price)}
-							rating={5}
-							reviews={item.stock}
+							rating={item.rating}
+							reviews={item.reviewsCount}
 							href={resolve(`/store/${item.id}`)}
 						/>
 					{/each}

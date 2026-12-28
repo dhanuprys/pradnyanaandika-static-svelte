@@ -37,8 +37,6 @@ export const product: Omit<Product, 'id'> = {
 		language: 'Bahasa Indonesia'
 	},
 	stock: 999,
-	rating: 4.9,
-	reviewsCount: 96,
 	isFeatured: true,
 	isPopular: true,
 	tags: ['template', 'skripsi', 'tesis', 'word', 'formatting']

@@ -35,7 +35,7 @@
 
 	let activeCategory = $state('all');
 	let searchQuery = $state('');
-	let sortBy = $state<'latest' | 'price-asc' | 'price-desc' | 'popular'>('latest');
+	let sortBy = $state<'latest' | 'price-asc' | 'price-desc'>('latest');
 	let currentPage = $state(1);
 	const ITEMS_PER_PAGE = 8;
 
@@ -76,8 +76,6 @@
 			result.sort((a, b) => a.price - b.price);
 		} else if (sortBy === 'price-desc') {
 			result.sort((a, b) => b.price - a.price);
-		} else if (sortBy === 'popular') {
-			result.sort((a, b) => (b.reviewsCount ?? 0) - (a.reviewsCount ?? 0));
 		}
 
 		return result;
@@ -183,9 +181,6 @@
 						</div>
 						<div class="flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
 							<span class="font-semibold text-slate-500">Akses Instan Selamanya</span>
-							<span class="flex items-center gap-1 font-bold text-amber-500">
-								<Star class="h-3.5 w-3.5 fill-current" /> 4.9 (500+ Ulasan)
-							</span>
 						</div>
 					</div>
 				</div>
@@ -251,7 +246,6 @@
 						class="rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs focus:border-blue-500 focus:outline-none"
 					>
 						<option value="latest">Terbaru</option>
-						<option value="popular">Paling Populer</option>
 						<option value="price-asc">Harga: Terendah ke Tinggi</option>
 						<option value="price-desc">Harga: Tertinggi ke Rendah</option>
 					</select>
@@ -268,8 +262,8 @@
 							description={product.shortDescription}
 							price={formatPrice(product.price, product.currency)}
 							numericPrice={product.price}
-							rating={5}
-							reviews={product.stock}
+							rating={product.rating}
+							reviews={product.reviewsCount}
 							href={resolve(`/store/${product.id}`)}
 						/>
 					{:else}
@@ -289,10 +283,10 @@
 			</div>
 		</section>
 
-		<!-- Produk Populer Section -->
+		<!-- Produk Pilihan Section -->
 		<section class="mb-12">
 			<div class="mb-6 flex items-center justify-between">
-				<h2 class="text-xl font-bold text-slate-900">Produk Populer</h2>
+				<h2 class="text-xl font-bold text-slate-900">Produk Pilihan</h2>
 				<a
 					href={resolve('/store')}
 					class="flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700"
@@ -329,10 +323,16 @@
 								<div class="text-sm font-extrabold text-blue-600">
 									{formatPrice(product.price, product.currency)}
 								</div>
-								<div class="flex items-center gap-1 text-xs text-amber-500">
-									{#each [0, 1, 2, 3, 4] as i (i)}<Star class="h-3 w-3 fill-current" />{/each}
-									<span class="ml-0.5 text-xs text-slate-400">({product.stock})</span>
-								</div>
+								{#if product.rating && product.reviewsCount}
+									<div class="flex items-center gap-1 text-xs text-amber-500">
+										{#each [0, 1, 2, 3, 4] as i (i)}<Star
+												class="h-3 w-3 {i < Math.floor(product.rating)
+													? 'fill-current'
+													: 'text-gray-300'}"
+											/>{/each}
+										<span class="ml-0.5 text-xs text-slate-400">({product.reviewsCount})</span>
+									</div>
+								{/if}
 							</div>
 						</div>
 					</a>
@@ -390,63 +390,6 @@
 						<p class="text-xs text-slate-500">
 							Materi berkualitas dibuat oleh praktisi & akademisi.
 						</p>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- Testimonials Section -->
-		<section class="mb-12">
-			<h2 class="mb-6 text-xl font-bold text-slate-900">Apa Kata Mereka?</h2>
-			<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-				<div
-					class="flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-xs"
-				>
-					<div>
-						<div class="mb-4 flex text-amber-400">
-							{#each [0, 1, 2, 3, 4] as i (i)}<Star class="h-4 w-4 fill-current" />{/each}
-						</div>
-						<p class="mb-6 text-xs leading-relaxed text-slate-600">
-							"Materi sangat lengkap dan mudah dipahami. Sangat membantu dalam penelitian saya."
-						</p>
-					</div>
-					<div>
-						<div class="text-sm font-bold text-slate-900">Dewi Lestari, M.Pd.</div>
-						<div class="text-xs text-slate-400">Dosen</div>
-					</div>
-				</div>
-
-				<div
-					class="flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-xs"
-				>
-					<div>
-						<div class="mb-4 flex text-amber-400">
-							{#each [0, 1, 2, 3, 4] as i (i)}<Star class="h-4 w-4 fill-current" />{/each}
-						</div>
-						<p class="mb-6 text-xs leading-relaxed text-slate-600">
-							"Template artikelnya luar biasa! Membantu saya publikasi di jurnal Scopus Q2."
-						</p>
-					</div>
-					<div>
-						<div class="text-sm font-bold text-slate-900">Rizky Pratama, S.Pd., Gr.</div>
-						<div class="text-xs text-slate-400">Guru</div>
-					</div>
-				</div>
-
-				<div
-					class="flex flex-col justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-xs"
-				>
-					<div>
-						<div class="mb-4 flex text-amber-400">
-							{#each [0, 1, 2, 3, 4] as i (i)}<Star class="h-4 w-4 fill-current" />{/each}
-						</div>
-						<p class="mb-6 text-xs leading-relaxed text-slate-600">
-							"Video course VR Learning sangat aplikatif dan bisa langsung diimplementasikan."
-						</p>
-					</div>
-					<div>
-						<div class="text-sm font-bold text-slate-900">I Made Budiarta, M.Pd.</div>
-						<div class="text-xs text-slate-400">Dosen</div>
 					</div>
 				</div>
 			</div>

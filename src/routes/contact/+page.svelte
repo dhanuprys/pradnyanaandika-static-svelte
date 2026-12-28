@@ -16,15 +16,12 @@
 	import { faqConfig } from '$cms/pages';
 
 	let formSubmitted = $state(false);
-	let isSubmitting = $state(false);
 
 	let formData = $state({
 		name: '',
 		email: '',
 		phone: '',
 		subject: '',
-		institution: '',
-		category: 'Konsultasi Penelitian',
 		message: ''
 	});
 
@@ -34,13 +31,27 @@
 		openFaq = openFaq === index ? null : index;
 	}
 
+	const whatsappMessageUrl = $derived.by(() => {
+		const subject =
+			contactConfig.form.subjects.find((item) => item.value === formData.subject)?.label ??
+			formData.subject;
+		const lines = [
+			'Halo Andika, saya ingin menghubungi Anda melalui situs web.',
+			'',
+			`Nama: ${formData.name}`,
+			`Email: ${formData.email}`,
+			...(formData.phone ? [`Telepon: ${formData.phone}`] : []),
+			`Perihal: ${subject}`,
+			'',
+			formData.message
+		];
+		return `${SITE_CONFIG.contact.whatsappUrl}?text=${encodeURIComponent(lines.join('\n'))}`;
+	});
+
 	function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
-		isSubmitting = true;
-		setTimeout(() => {
-			isSubmitting = false;
-			formSubmitted = true;
-		}, 1200);
+		window.open(whatsappMessageUrl, '_blank', 'noopener,noreferrer');
+		formSubmitted = true;
 	}
 
 	const faqs = faqConfig.faqs;
@@ -169,12 +180,22 @@
 							<p class="mt-1 text-xs text-emerald-700 sm:text-sm">
 								{contactConfig.form.successMessage}
 							</p>
-							<button
-								onclick={() => (formSubmitted = false)}
-								class="mt-4 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-emerald-700"
-							>
-								Kirim Pesan Lain
-							</button>
+							<div class="mt-4 flex flex-wrap justify-center gap-3">
+								<a
+									href={whatsappMessageUrl}
+									target="_blank"
+									rel="noopener noreferrer external"
+									class="rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-emerald-700"
+								>
+									{contactConfig.form.openWhatsappText}
+								</a>
+								<button
+									onclick={() => (formSubmitted = false)}
+									class="rounded-xl border border-emerald-300 bg-white px-5 py-2.5 text-xs font-bold text-emerald-800 transition-colors hover:bg-emerald-100"
+								>
+									Kembali ke Formulir
+								</button>
+							</div>
 						</div>
 					{:else}
 						<form onsubmit={handleSubmit} class="space-y-5">
@@ -254,17 +275,9 @@
 
 							<button
 								type="submit"
-								disabled={isSubmitting}
-								class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-blue-700 disabled:opacity-50"
+								class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-blue-700"
 							>
-								{#if isSubmitting}
-									<span
-										class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
-									></span>
-									Mengirim...
-								{:else}
-									Kirim Pesan <Send class="h-4 w-4" />
-								{/if}
+								Kirim Pesan <Send class="h-4 w-4" />
 							</button>
 						</form>
 					{/if}

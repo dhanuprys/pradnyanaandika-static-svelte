@@ -3,6 +3,7 @@
 	import { slide, fade } from 'svelte/transition';
 	import { resolve } from '$app/paths';
 	import { cart } from '$lib/stores/cart.svelte';
+	import { SITE_CONFIG } from '$cms/site';
 	import { toast } from 'svelte-sonner';
 
 	interface Props {
@@ -33,9 +34,9 @@
 
 	function checkoutViaWhatsApp() {
 		if (cart.items.length === 0) return;
-		const summary = cart.items.map((item) => `- ${item.name} (${item.quantity}x)`).join('%0A');
-		const message = `Halo Andika, saya berminat untuk membeli produk berikut:%0A%0A${summary}%0A%0ATotal: ${formattedTotal}%0A%0AMohon instruksi pembayarannya.`;
-		const waUrl = `https://wa.me/6281338005074?text=${message}`;
+		const summary = cart.items.map((item) => `- ${item.name} (${item.quantity}x)`).join('\n');
+		const message = `Halo Andika, saya berminat untuk membeli produk berikut:\n\n${summary}\n\nTotal: ${formattedTotal}\n\nMohon instruksi pembayarannya.`;
+		const waUrl = `${SITE_CONFIG.contact.whatsappUrl}?text=${encodeURIComponent(message)}`;
 		if (typeof window !== 'undefined') {
 			window.open(waUrl, '_blank');
 		}

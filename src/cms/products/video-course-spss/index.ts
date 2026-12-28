@@ -36,8 +36,6 @@ export const product: Omit<Product, 'id'> = {
 		language: 'Bahasa Indonesia & English'
 	},
 	stock: 100,
-	rating: 5.0,
-	reviewsCount: 78,
 	isFeatured: true,
 	isPopular: true,
 	tags: ['video', 'course', 'spss', 'smartpls', 'quantitative', 'statistics']

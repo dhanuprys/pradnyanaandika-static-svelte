@@ -21,8 +21,8 @@
 		description: string;
 		price: string;
 		numericPrice?: number;
-		rating: number;
-		reviews: number;
+		rating?: number;
+		reviews?: number;
 		href?: string;
 		class?: string;
 	} = $props();
@@ -71,14 +71,16 @@
 		<div class="mt-auto flex items-end justify-between border-t border-slate-100 pt-3">
 			<div>
 				<div class="font-display text-base font-extrabold text-blue-700 sm:text-lg">{price}</div>
-				<div class="mt-0.5 flex items-center gap-1">
-					<div class="flex text-amber-500">
-						{#each [0, 1, 2, 3, 4] as i (i)}
-							<Star class="h-3 w-3 {i < Math.floor(rating) ? 'fill-current' : 'text-gray-300'}" />
-						{/each}
+				{#if rating && reviews}
+					<div class="mt-0.5 flex items-center gap-1">
+						<div class="flex text-amber-500">
+							{#each [0, 1, 2, 3, 4] as i (i)}
+								<Star class="h-3 w-3 {i < Math.floor(rating) ? 'fill-current' : 'text-gray-300'}" />
+							{/each}
+						</div>
+						<span class="text-xs text-slate-500">({reviews})</span>
 					</div>
-					<span class="text-xs text-slate-500">({reviews})</span>
-				</div>
+				{/if}
 			</div>
 
 			{#if id && numericPrice !== undefined}

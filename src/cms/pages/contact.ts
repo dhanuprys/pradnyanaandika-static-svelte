@@ -27,10 +27,11 @@ export const contactConfig = {
 	form: {
 		title: 'Kirim Pesan',
 		description:
-			'Silakan isi formulir di bawah ini. Kami akan membalas ke email Anda secepat mungkin.',
-		successTitle: 'Pesan Berhasil Terkirim!',
+			'Silakan isi formulir di bawah ini. Pesan Anda akan dibuka di WhatsApp dan siap untuk dikirim.',
+		successTitle: 'Lanjutkan di WhatsApp',
 		successMessage:
-			'Terima kasih telah menghubungi kami. Tim kami akan segera meninjau dan membalas pesan Anda.',
+			'Pesan Anda sudah disiapkan. Tekan tombol kirim di WhatsApp agar pesan sampai kepada kami. Jika WhatsApp tidak terbuka, gunakan tombol di bawah ini.',
+		openWhatsappText: 'Buka WhatsApp',
 		subjects: [
 			{ value: 'kolaborasi', label: 'Kerja Sama / Kolaborasi Penelitian' },
 			{ value: 'narasumber', label: 'Permohonan Narasumber / Pelatihan' },
