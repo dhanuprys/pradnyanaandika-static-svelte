@@ -6,6 +6,7 @@
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import ProductCard from '$lib/components/ui/ProductCard.svelte';
+	import RiceField from '$lib/components/ui/RiceField.svelte';
 	import WorkList from '$lib/components/ui/WorkList.svelte';
 	import type { PageData } from './$types';
 
@@ -99,7 +100,13 @@
 			/>
 		</div>
 	</section>
+</div>
 
+<div class="pt-24 lg:pt-32">
+	<RiceField />
+</div>
+
+<div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 	<section class="grid gap-10 pt-24 lg:grid-cols-2 lg:gap-16 lg:pt-32">
 		<h2 class={headingClass}>Bidang riset</h2>
 		<dl class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
