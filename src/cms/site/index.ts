@@ -1,9 +1,8 @@
-import { BookOpen, PenTool, LayoutDashboard } from '@lucide/svelte';
 import cvPdf from '$lib/assets/docs/CV_Andika_Pradnyana.pdf';
-import type { SiteLink, ServiceLink, SocialLink } from './types';
+import type { SiteLink, SocialLink } from './types';
 
 // Re-export types for convenience
-export type { SiteLink, ServiceLink, SocialLink } from './types';
+export type { SiteLink, SocialLink } from './types';
 
 // ==========================================
 // GLOBAL SITE METADATA (SEO, author, URLs)
@@ -66,7 +65,7 @@ export const SITE_CONFIG = {
 };
 
 // ==========================================
-// NAVIGATION, SERVICES & BRAND
+// NAVIGATION & BRAND
 // ==========================================
 
 export const siteConfig = {
@@ -88,24 +87,7 @@ export const siteConfig = {
 		{ name: 'Academy Store', href: '/store' },
 		{ name: 'Blog', href: '/blogs' },
 		{ name: 'Kontak', href: '/contact' }
-	] as SiteLink[],
-	services: [
-		{
-			name: 'Konsultasi Riset & Publikasi',
-			href: '/contact',
-			icon: BookOpen
-		},
-		{
-			name: 'Pelatihan & Workshop',
-			href: '/contact',
-			icon: PenTool
-		},
-		{
-			name: 'Pengembangan Media Belajar',
-			href: '/contact',
-			icon: LayoutDashboard
-		}
-	] as ServiceLink[]
+	] as SiteLink[]
 };
 
 // ==========================================

@@ -31,7 +31,7 @@ export { getAllPengabdian, getPengabdianById, getPengabdianSchema } from './peng
 export type { PengabdianProgram } from './pengabdian/types';
 
 // 5. EdTech Innovations (Inovasi)
-export { getAllInovasi, getInovasiById, getInovasiSchema } from './inovasi';
+export { getAllInovasi, getInovasiById, getInovasiSchema, INOVASI_STATUS_LABELS } from './inovasi';
 export type {
 	EdtechInnovation,
 	EdtechInnovationWithContent,
@@ -40,7 +40,13 @@ export type {
 } from './inovasi/types';
 
 // 6. Blog Posts
-export { getAllPosts, getPostBySlug, getPostSlugs, getBlogSchema } from './blogs';
+export {
+	getAllPosts,
+	getPostBySlug,
+	getPostSlugs,
+	getBlogSchema,
+	BLOG_CATEGORY_LABELS
+} from './blogs';
 export type {
 	BlogPost,
 	BlogPostWithContent,
@@ -50,5 +56,12 @@ export type {
 } from './blogs/types';
 
 // 7. Store Products
-export { getAllProducts, getProductById, getProductIds, getProductSchema } from './products';
+export {
+	getAllProducts,
+	getProductById,
+	getProductCategory,
+	getProductIds,
+	getProductSchema,
+	PRODUCT_CATEGORY_LABELS
+} from './products';
 export type { Product, ProductSpecification, ProductCategory } from './products/types';

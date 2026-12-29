@@ -1,99 +1,65 @@
 <script lang="ts">
-	import {
-		Search,
-		BookOpen,
-		FileText,
-		MonitorPlay,
-		Video,
-		ShoppingBag,
-		Star,
-		ArrowRight,
-		ShieldCheck,
-		DownloadCloud,
-		Headphones,
-		Award,
-		MessageCircle,
-		FileCode,
-		RotateCcw
-	} from '@lucide/svelte';
 	import { resolve } from '$app/paths';
-	import SEO from '$lib/components/seo/SEO.svelte';
+	import { PRODUCT_CATEGORY_LABELS } from '$cms';
 	import { SITE_CONFIG } from '$cms/site';
+	import SEO from '$lib/components/seo/SEO.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
+	import ContactPanel from '$lib/components/ui/ContactPanel.svelte';
+	import FilterBar from '$lib/components/ui/FilterBar.svelte';
+	import PageIntro from '$lib/components/ui/PageIntro.svelte';
 	import ProductCard from '$lib/components/ui/ProductCard.svelte';
-	import type { PageData } from './$types';
+	import SplitSection from '$lib/components/ui/SplitSection.svelte';
+	import { formatPrice } from '$lib/format';
+	import type { PageProps } from './$types';
 
-	let { data }: { data: PageData } = $props();
+	let { data }: PageProps = $props();
 
-	const categories = [
-		{ id: 'all', label: 'Semua Produk', desc: 'Lihat semua', icon: ShoppingBag },
-		{ id: 'modul', label: 'Modul Pembelajaran', desc: 'Modul PDF & E-Book', icon: BookOpen },
-		{ id: 'video', label: 'Video Course', desc: 'Kursus Video Premium', icon: MonitorPlay },
-		{ id: 'template', label: 'Contoh Proposal', desc: 'Penelitian & Pengabdian', icon: FileText },
-		{ id: 'media', label: 'Media Pembelajaran', desc: 'Media Interaktif', icon: FileCode },
-		{ id: 'webinar', label: 'Webinar Rekaman', desc: 'Rekaman Webinar', icon: Video }
+	let category = $state('all');
+	let query = $state('');
+	let sortBy = $state<'name' | 'price-asc' | 'price-desc'>('name');
+
+	// Only offer categories that contain something
+	const filters = $derived([
+		{ id: 'all', label: 'Semua' },
+		...Object.entries(PRODUCT_CATEGORY_LABELS)
+			.filter(([id]) => data.products.some((product) => product.category === id))
+			.map(([id, label]) => ({ id, label }))
+	]);
+
+	const products = $derived.by(() => {
+		const search = query.trim().toLowerCase();
+		const matches = data.products.filter(
+			(product) =>
+				(category === 'all' || product.category === category) &&
+				[product.name, product.shortDescription, ...(product.tags ?? [])].some((text) =>
+					text.toLowerCase().includes(search)
+				)
+		);
+		if (sortBy === 'price-asc') return matches.toSorted((a, b) => a.price - b.price);
+		if (sortBy === 'price-desc') return matches.toSorted((a, b) => b.price - a.price);
+		return matches;
+	});
+
+	function reset() {
+		category = 'all';
+		query = '';
+	}
+
+	const steps = [
+		{
+			title: 'Pilih produk',
+			description: 'Masukkan modul, template, atau kursus yang Anda butuhkan ke keranjang.'
+		},
+		{
+			title: 'Kirim pesanan lewat WhatsApp',
+			description: 'Daftar produk dan totalnya sudah tertulis di pesan. Anda tinggal mengirimnya.'
+		},
+		{
+			title: 'Bayar, lalu unduh',
+			description:
+				'Anda menerima instruksi pembayaran. Berkas dapat diunduh setelah transaksi berhasil.'
+		}
 	];
-
-	let activeCategory = $state('all');
-	let searchQuery = $state('');
-	let sortBy = $state<'latest' | 'price-asc' | 'price-desc'>('latest');
-	let currentPage = $state(1);
-	const ITEMS_PER_PAGE = 8;
-
-	/** Format currency for display */
-	function formatPrice(price: number, currency: string): string {
-		return new Intl.NumberFormat('id-ID', {
-			style: 'currency',
-			currency,
-			maximumFractionDigits: 0
-		}).format(price);
-	}
-
-	/** Products filtered by active category, search query, and sorting selection */
-	let filteredProducts = $derived.by(() => {
-		let result = [...data.products];
-
-		// Strict Filter by category (match against product.category or tags fallback)
-		if (activeCategory !== 'all') {
-			result = result.filter(
-				(p) => p.category === activeCategory || p.tags?.some((t) => t.includes(activeCategory))
-			);
-		}
-
-		// Filter by search query
-		if (searchQuery.trim()) {
-			const q = searchQuery.trim().toLowerCase();
-			result = result.filter(
-				(p) =>
-					p.name.toLowerCase().includes(q) ||
-					p.shortDescription.toLowerCase().includes(q) ||
-					p.tags?.some((t) => t.toLowerCase().includes(q)) ||
-					p.category.toLowerCase().includes(q)
-			);
-		}
-
-		// Sort products
-		if (sortBy === 'price-asc') {
-			result.sort((a, b) => a.price - b.price);
-		} else if (sortBy === 'price-desc') {
-			result.sort((a, b) => b.price - a.price);
-		}
-
-		return result;
-	});
-
-	let displayedProducts = $derived.by(() => {
-		const start = (currentPage - 1) * ITEMS_PER_PAGE;
-		return filteredProducts.slice(start, start + ITEMS_PER_PAGE);
-	});
-
-	function selectCategory(catId: string) {
-		activeCategory = catId;
-		currentPage = 1;
-	}
-
-	function handleSearchInput() {
-		currentPage = 1;
-	}
 </script>
 
 <SEO
@@ -102,326 +68,73 @@
 	canonical="{SITE_CONFIG.url}/store"
 />
 
-<div class="bg-slate-50/50 py-8 text-slate-800">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<!-- Hero Section -->
-		<section
-			class="relative mb-8 overflow-hidden rounded-3xl border border-gray-100 bg-slate-100/70 p-6 sm:p-10 lg:p-12"
-		>
-			<div class="grid items-center gap-8 lg:grid-cols-12">
-				<!-- Left Text & Search -->
-				<div class="lg:col-span-7">
-					<span
-						class="mb-3 inline-block rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold tracking-wider text-blue-700 uppercase"
-					>
-						ACADEMY STORE
-					</span>
-					<h1
-						class="mb-4 font-display text-3xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
-					>
-						Dapatkan Materi Berkualitas untuk Meningkatkan Kompetensi Anda
-					</h1>
-					<p class="mb-6 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
-						Modul, video course, template, media pembelajaran, dan webinar rekaman pilihan untuk
-						guru, dosen, peneliti, dan praktisi pendidikan.
-					</p>
+<div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+	<PageIntro
+		title="Academy Store"
+		lead="Modul, template, video, dan rekaman webinar untuk guru, dosen, mahasiswa, dan peneliti."
+	/>
 
-					<div class="relative max-w-md">
-						<input
-							type="text"
-							bind:value={searchQuery}
-							oninput={handleSearchInput}
-							placeholder="Cari produk yang Anda butuhkan..."
-							class="w-full rounded-2xl border border-gray-200 bg-white py-3.5 pr-10 pl-4 text-base text-slate-800 placeholder-slate-400 shadow-xs focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:text-sm"
-						/>
-						<Search class="absolute top-3.5 right-3.5 h-4 w-4 text-slate-400" />
-					</div>
-				</div>
-
-				<!-- Right Hero Graphic / Mockup -->
-				<div class="relative hidden justify-center lg:col-span-5 lg:flex">
-					<div
-						class="relative w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xl"
-					>
-						<div class="mb-4 flex items-center justify-between">
-							<span
-								class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700"
-							>
-								<Award class="h-3.5 w-3.5" /> Resmi & Terverifikasi
-							</span>
-							<span class="text-xs font-bold text-slate-400">Andika Academy</span>
-						</div>
-						<div class="mb-4 space-y-2.5">
-							<div class="flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
-								<div
-									class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs"
-								>
-									<BookOpen class="h-4 w-4" />
-								</div>
-								<div class="min-w-0 flex-1">
-									<div class="truncate text-xs font-bold text-slate-800">
-										Modul AI & Prompt Engineering
-									</div>
-									<div class="text-xs text-slate-500">PDF + Dataset Riset</div>
-								</div>
-							</div>
-							<div class="flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
-								<div
-									class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs"
-								>
-									<MonitorPlay class="h-4 w-4" />
-								</div>
-								<div class="min-w-0 flex-1">
-									<div class="truncate text-xs font-bold text-slate-800">
-										Video Course Publikasi Scopus
-									</div>
-									<div class="text-xs text-slate-500">12 Video HD + Template</div>
-								</div>
-							</div>
-						</div>
-						<div class="flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-							<span class="font-semibold text-slate-500">Akses Instan Selamanya</span>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- Category Filter Tabs Bar -->
-		<section class="mb-12">
-			<div
-				class="no-scrollbar flex snap-x items-center gap-3 overflow-x-auto rounded-2xl border border-gray-100 bg-white p-2 whitespace-nowrap shadow-xs"
-			>
-				{#each categories as category (category.id)}
-					<button
-						onclick={() => selectCategory(category.id)}
-						class="flex min-h-[44px] shrink-0 snap-start items-center gap-3 rounded-xl px-4 py-3 transition-all
-						{activeCategory === category.id
-							? 'bg-blue-600 text-white shadow-md'
-							: 'bg-white text-slate-700 hover:bg-slate-50'}"
-					>
-						<div
-							class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg
-							{activeCategory === category.id ? 'bg-white/20 text-white' : 'bg-blue-50 text-blue-600'}"
-						>
-							<category.icon class="h-4 w-4" />
-						</div>
-						<div class="text-left">
-							<div class="text-xs leading-tight font-bold whitespace-nowrap">{category.label}</div>
-							<div
-								class="text-xs font-medium whitespace-nowrap
-								{activeCategory === category.id ? 'text-blue-100' : 'text-slate-500'}"
-							>
-								{category.desc}
-							</div>
-						</div>
-					</button>
-				{/each}
-			</div>
-		</section>
-
-		<!-- Produk Katalog Section -->
-		<section class="mb-12">
-			<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-				<div>
-					<h2 class="text-xl font-bold text-slate-900">Katalog Produk</h2>
-					<p class="text-xs text-slate-500">
-						Menampilkan {displayedProducts.length} dari {filteredProducts.length} produk
-					</p>
-				</div>
-
-				<div class="flex items-center gap-3">
-					{#if activeCategory !== 'all' || searchQuery.trim()}
-						<button
-							onclick={() => { activeCategory = 'all'; searchQuery = ''; }}
-							class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-600 transition-colors hover:bg-rose-100 active:scale-95"
-						>
-							<RotateCcw class="h-3 w-3" /> Reset Filter
-						</button>
-					{/if}
-					<label for="sort-select" class="text-xs font-semibold text-slate-500">Urutkan:</label>
-					<select
-						id="sort-select"
-						bind:value={sortBy}
-						class="rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs focus:border-blue-500 focus:outline-none"
-					>
-						<option value="latest">Terbaru</option>
-						<option value="price-asc">Harga: Terendah ke Tinggi</option>
-						<option value="price-desc">Harga: Tertinggi ke Rendah</option>
+	<section class="pt-12 lg:pt-16" aria-label="Katalog produk">
+		<div class="flex flex-wrap items-end justify-between gap-6">
+			<FilterBar label="Saring kategori" options={filters} bind:value={category} />
+			<div class="flex w-full flex-wrap gap-4 sm:w-auto">
+				<label class="grow">
+					<span class="mb-1.5 block font-medium">Cari produk</span>
+					<input type="search" bind:value={query} class="field" />
+				</label>
+				<label class="grow">
+					<span class="mb-1.5 block font-medium">Urutkan</span>
+					<select bind:value={sortBy} class="field">
+						<option value="name">Nama</option>
+						<option value="price-asc">Harga terendah</option>
+						<option value="price-desc">Harga tertinggi</option>
 					</select>
-				</div>
+				</label>
 			</div>
+		</div>
 
-			<div class="relative">
-				<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-					{#each displayedProducts as product (product.id)}
-						<ProductCard
-							id={product.id}
-							category={product.category}
-							image={product.images[0]}
-							title={product.name}
-							description={product.shortDescription}
-							price={formatPrice(product.price, product.currency)}
-							numericPrice={product.price}
-							rating={product.rating}
-							reviews={product.reviewsCount}
-							href={resolve(`/store/${product.id}`)}
-						/>
-					{:else}
-						<div class="col-span-full py-12 text-center text-slate-500">
-							Produk tidak ditemukan.
-						</div>
-					{/each}
-				</div>
+		<p class="sr-only" role="status">{products.length} produk ditampilkan</p>
 
-				<!-- Carousel Dots -->
-				<div class="mt-6 flex items-center justify-center gap-1.5">
-					<span class="h-2 w-5 rounded-full bg-blue-600"></span>
-					<span class="h-2 w-2 rounded-full bg-slate-300"></span>
-					<span class="h-2 w-2 rounded-full bg-slate-300"></span>
-					<span class="h-2 w-2 rounded-full bg-slate-300"></span>
-				</div>
-			</div>
-		</section>
-
-		<!-- Produk Pilihan Section -->
-		<section class="mb-12">
-			<div class="mb-6 flex items-center justify-between">
-				<h2 class="text-xl font-bold text-slate-900">Produk Pilihan</h2>
-				<a
-					href={resolve('/store')}
-					class="flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700"
-				>
-					Lihat Semua Produk <ArrowRight class="h-4 w-4" />
-				</a>
-			</div>
-
-			<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				{#each data.products.slice(0, 4) as product (product.id)}
-					<a
+		{#if products.length > 0}
+			<h2 class="sr-only">Produk</h2>
+			<div class="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+				{#each products as product (product.id)}
+					<ProductCard
+						id={product.id}
+						category={product.category}
+						image={product.images[0]}
+						title={product.name}
+						description={product.shortDescription}
+						price={formatPrice(product.price, product.currency)}
+						numericPrice={product.price}
+						rating={product.rating}
+						reviews={product.reviewsCount}
 						href={resolve(`/store/${product.id}`)}
-						class="group flex gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-xs transition-all hover:border-blue-100 hover:shadow-md"
-					>
-						<div class="flex w-24 shrink-0 overflow-hidden rounded-xl bg-slate-100">
-							<img
-								src={product.images[0]}
-								alt={product.name}
-								class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-							/>
-						</div>
-						<div class="flex flex-1 flex-col justify-between">
-							<div>
-								<h3
-									class="mb-1 line-clamp-2 text-xs leading-snug font-bold text-slate-900 transition-colors group-hover:text-blue-600"
-								>
-									{product.name}
-								</h3>
-								<p class="line-clamp-2 text-xs leading-relaxed text-slate-500">
-									{product.shortDescription}
-								</p>
-							</div>
-							<div class="pt-2">
-								<div class="text-sm font-extrabold text-blue-600">
-									{formatPrice(product.price, product.currency)}
-								</div>
-								{#if product.rating && product.reviewsCount}
-									<div class="flex items-center gap-1 text-xs text-amber-500">
-										{#each [0, 1, 2, 3, 4] as i (i)}<Star
-												class="h-3 w-3 {i < Math.floor(product.rating)
-													? 'fill-current'
-													: 'text-gray-300'}"
-											/>{/each}
-										<span class="ml-0.5 text-xs text-slate-400">({product.reviewsCount})</span>
-									</div>
-								{/if}
-							</div>
-						</div>
-					</a>
+					/>
 				{/each}
 			</div>
-		</section>
-
-		<!-- Features Row Bar -->
-		<section class="mb-12 rounded-2xl border border-gray-100 bg-white p-6 shadow-xs">
-			<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				<div class="flex items-center gap-4">
-					<div
-						class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-					>
-						<ShieldCheck class="h-6 w-6" />
-					</div>
-					<div>
-						<h4 class="text-sm font-bold text-slate-900">Aman & Terpercaya</h4>
-						<p class="text-xs text-slate-500">Pembayaran aman melalui sistem terpercaya.</p>
-					</div>
-				</div>
-
-				<div class="flex items-center gap-4">
-					<div
-						class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-					>
-						<DownloadCloud class="h-6 w-6" />
-					</div>
-					<div>
-						<h4 class="text-sm font-bold text-slate-900">Akses Instan</h4>
-						<p class="text-xs text-slate-500">Langsung akses & download setelah pembayaran.</p>
-					</div>
-				</div>
-
-				<div class="flex items-center gap-4">
-					<div
-						class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-					>
-						<Headphones class="h-6 w-6" />
-					</div>
-					<div>
-						<h4 class="text-sm font-bold text-slate-900">Dukungan 24/7</h4>
-						<p class="text-xs text-slate-500">Tim kami siap membantu kapan saja.</p>
-					</div>
-				</div>
-
-				<div class="flex items-center gap-4">
-					<div
-						class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-					>
-						<Award class="h-6 w-6" />
-					</div>
-					<div>
-						<h4 class="text-sm font-bold text-slate-900">Kualitas Terjamin</h4>
-						<p class="text-xs text-slate-500">
-							Materi berkualitas dibuat oleh praktisi & akademisi.
-						</p>
-					</div>
-				</div>
+		{:else}
+			<div class="py-20">
+				<p class="text-2xl font-medium tracking-tight">Tidak ada produk yang cocok.</p>
+				<p class="mt-2 text-ink-soft">Coba kata lain, atau tampilkan semua produk.</p>
+				<Button variant="secondary" class="mt-6" onclick={reset}>Tampilkan semua</Button>
 			</div>
-		</section>
+		{/if}
+	</section>
 
-		<!-- CTA Banner Section -->
-		<section>
-			<div
-				class="flex flex-col items-center justify-between gap-6 rounded-2xl bg-blue-600 p-6 text-white shadow-md sm:flex-row sm:p-8"
-			>
-				<div class="flex items-center gap-4">
-					<div
-						class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white"
-					>
-						<ShoppingBag class="h-6 w-6" />
-					</div>
+	<SplitSection title="Cara membeli">
+		<ol class="border-t border-rule">
+			{#each steps as step, index (step.title)}
+				<li class="grid grid-cols-[2.5rem_minmax(0,1fr)] border-b border-rule py-7">
+					<span class="text-xl text-ink-soft sm:text-2xl" aria-hidden="true">{index + 1}</span>
 					<div>
-						<h3 class="text-lg font-bold text-white sm:text-xl">Belum menemukan yang Anda cari?</h3>
-						<p class="text-xs text-blue-100 sm:text-sm">
-							Hubungi kami untuk rekomendasi produk terbaik sesuai kebutuhan Anda.
-						</p>
+						<h3 class="text-xl leading-snug font-medium sm:text-2xl">{step.title}</h3>
+						<p class="mt-2 leading-relaxed text-ink-soft">{step.description}</p>
 					</div>
-				</div>
+				</li>
+			{/each}
+		</ol>
+	</SplitSection>
 
-				<a
-					href={resolve('/contact')}
-					class="flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-blue-600 shadow-xs transition-colors hover:bg-blue-50"
-				>
-					Hubungi Kami <MessageCircle class="h-4 w-4" />
-				</a>
-			</div>
-		</section>
-	</div>
+	<ContactPanel title="Belum menemukan yang Anda cari?" label="Tanya Andika" />
 </div>

@@ -11,9 +11,9 @@ export const faqConfig = {
 				'Ya, seluruh sesi bimbingan dan konsultasi dapat dijadwalkan secara daring melalui Zoom atau Google Meet.'
 		},
 		{
-			question: 'Bagaimana cara mengundang Andika sebagai narasumber/speker webinar?',
+			question: 'Bagaimana cara mengundang Andika sebagai narasumber atau pembicara webinar?',
 			answer:
-				'Anda dapat mengisi formulir kontak di samping dengan memilih kategori "Undangan Narasumber / Speaker" dan mencantumkan detail acara.'
+				'Anda dapat mengisi formulir kontak di halaman ini dengan memilih perihal "Permohonan Narasumber / Pelatihan" dan mencantumkan detail acara.'
 		},
 		{
 			question: 'Apakah modul dan e-book yang dibeli di store bisa langsung diakses?',

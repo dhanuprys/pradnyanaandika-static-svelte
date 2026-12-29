@@ -30,9 +30,9 @@
 		toastOptions={{
 			classes: {
 				toast:
-					'group flex w-full items-start gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-[0_8px_30px_rgb(0,0,0,0.08)] font-sans text-slate-800',
-				title: 'text-sm font-bold text-slate-900',
-				description: 'text-xs text-slate-500 mt-0.5'
+					'flex w-full items-start gap-3 rounded-xl border border-rule bg-paper p-4 font-sans text-ink',
+				title: 'text-base font-medium',
+				description: 'mt-0.5 text-sm text-ink-soft'
 			}
 		}}
 	/>

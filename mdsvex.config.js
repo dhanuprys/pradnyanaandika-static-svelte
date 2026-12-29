@@ -3,7 +3,6 @@ import { createHighlighter } from 'shiki';
 import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import { resolve } from 'node:path';
 
 // Initialize Shiki highlighter once for build performance
 const highlighter = await createHighlighter({
@@ -38,9 +37,6 @@ const config = defineMDSveXConfig({
 			);
 			return `{@html \`${html}\`}`;
 		}
-	},
-	layout: {
-		_: resolve(import.meta.dirname, './src/lib/components/blog/BlogLayout.svelte')
 	}
 });
 

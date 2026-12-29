@@ -13,14 +13,15 @@
 </script>
 
 <script lang="ts">
-	let { items }: { items: WorkItem[] } = $props();
+	let { items, wideDates = false }: { items: WorkItem[]; wideDates?: boolean } = $props();
 </script>
 
 <div class="@container">
 	<ol class="border-t border-rule">
 		{#each items as item (item.id)}
 			<li
-				class="grid gap-x-8 gap-y-2 border-b border-rule py-7 @lg:grid-cols-[4.5rem_minmax(0,1fr)] @4xl:grid-cols-[5rem_minmax(0,1fr)_12rem]"
+				class="grid gap-x-8 gap-y-2 border-b border-rule py-7
+				{wideDates ? '@lg:grid-cols-[7.5rem_minmax(0,1fr)]' : '@lg:grid-cols-[5rem_minmax(0,1fr)]'}"
 			>
 				<div class="text-ink-soft tabular-nums @lg:pt-0.5">{item.date}</div>
 				<div class="max-w-2xl">
@@ -28,6 +29,7 @@
 					{#if item.description}
 						<p class="mt-2 leading-relaxed text-ink-soft">{item.description}</p>
 					{/if}
+					<p class="mt-2 text-ink-soft">{item.source}</p>
 					{#if item.href}
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->
 						<a
@@ -42,7 +44,6 @@
 						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					{/if}
 				</div>
-				<p class="text-ink-soft @lg:col-start-2 @4xl:col-start-3 @4xl:pt-0.5">{item.source}</p>
 			</li>
 		{/each}
 	</ol>

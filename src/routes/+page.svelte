@@ -3,11 +3,15 @@
 	import { getFeaturedResearch } from '$cms';
 	import { ACADEMIC_PROFILES, SITE_CONFIG } from '$cms/site';
 	import poseImg from '$lib/assets/images/pose.png';
+	import PostList from '$lib/components/blog/PostList.svelte';
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import ContactPanel from '$lib/components/ui/ContactPanel.svelte';
 	import ProductCard from '$lib/components/ui/ProductCard.svelte';
 	import RiceField from '$lib/components/ui/RiceField.svelte';
+	import SplitSection from '$lib/components/ui/SplitSection.svelte';
 	import WorkList from '$lib/components/ui/WorkList.svelte';
+	import { formatPrice, splitYear } from '$lib/format';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -17,7 +21,7 @@
 		date: String(item.year),
 		title: item.title,
 		// The year already has its own column
-		source: item.funding.replace(/\s*\(\d{4}\)$/, ''),
+		source: splitYear(item.funding).text,
 		description: item.shortDescription ?? item.description
 	}));
 
@@ -41,23 +45,6 @@
 		}
 	];
 
-	function formatDate(date: string) {
-		return new Date(date).toLocaleDateString('id-ID', {
-			day: 'numeric',
-			month: 'long',
-			year: 'numeric'
-		});
-	}
-
-	function formatPrice(price: number, currency: string) {
-		return new Intl.NumberFormat('id-ID', {
-			style: 'currency',
-			currency,
-			maximumFractionDigits: 0
-		}).format(price);
-	}
-
-	const headingClass = 'text-4xl leading-tight font-medium tracking-[-0.03em] sm:text-5xl';
 	const moreLinkClass =
 		'inline-flex min-h-11 items-center font-medium transition-colors hover:text-blue';
 </script>
@@ -107,8 +94,7 @@
 </div>
 
 <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-	<section class="grid gap-10 pt-24 lg:grid-cols-2 lg:gap-16 lg:pt-32">
-		<h2 class={headingClass}>Bidang riset</h2>
+	<SplitSection title="Bidang riset">
 		<dl class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
 			{#each fields as field (field.name)}
 				<div>
@@ -119,12 +105,11 @@
 				</div>
 			{/each}
 		</dl>
-	</section>
+	</SplitSection>
 
-	<section class="grid gap-10 pt-24 lg:grid-cols-2 lg:gap-16 lg:pt-32">
-		<div class="lg:sticky lg:top-28 lg:self-start">
-			<h2 class={headingClass}>Riset pilihan</h2>
-			<ul class="mt-4 flex flex-wrap gap-x-8 lg:mt-6 lg:flex-col">
+	<SplitSection title="Riset pilihan">
+		{#snippet aside()}
+			<ul class="flex flex-wrap gap-x-8 lg:flex-col">
 				<li><a href={resolve('/portofolio')} class={moreLinkClass}>Semua riset</a></li>
 				<li>
 					<a
@@ -143,13 +128,15 @@
 					>
 				</li>
 			</ul>
-		</div>
+		{/snippet}
 		<WorkList items={research} />
-	</section>
+	</SplitSection>
 
 	<section class="pt-24 lg:pt-32">
 		<div class="mb-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-			<h2 class={headingClass}>Modul dan kursus</h2>
+			<h2 class="text-4xl leading-tight font-medium tracking-[-0.03em] sm:text-5xl">
+				Modul dan kursus
+			</h2>
 			<a href={resolve('/store')} class={moreLinkClass}>Buka store</a>
 		</div>
 		<div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -170,40 +157,12 @@
 		</div>
 	</section>
 
-	<section class="grid gap-10 pt-24 lg:grid-cols-2 lg:gap-16 lg:pt-32">
-		<div>
-			<h2 class={headingClass}>Tulisan terbaru</h2>
-			<a href={resolve('/blogs')} class="{moreLinkClass} mt-4 lg:mt-6">Semua tulisan</a>
-		</div>
-		<ul class="border-t border-rule">
-			{#each data.posts as post (post.slug)}
-				<li>
-					<a href={resolve(`/blogs/${post.slug}`)} class="group block border-b border-rule py-7">
-						<h3
-							class="text-xl leading-snug font-medium text-pretty transition-colors group-hover:text-blue sm:text-2xl"
-						>
-							{post.metadata.title}
-						</h3>
-						<p class="mt-2 text-ink-soft">{formatDate(post.metadata.date)}</p>
-					</a>
-				</li>
-			{/each}
-		</ul>
-	</section>
+	<SplitSection title="Tulisan terbaru">
+		{#snippet aside()}
+			<a href={resolve('/blogs')} class={moreLinkClass}>Semua tulisan</a>
+		{/snippet}
+		<PostList posts={data.posts} />
+	</SplitSection>
 
-	<section class="py-24 lg:py-32">
-		<div class="rounded-xl bg-ink px-6 py-14 text-white sm:px-12 lg:px-16 lg:py-24">
-			<h2
-				class="max-w-4xl text-4xl leading-[1.08] font-medium tracking-[-0.03em] sm:text-5xl lg:text-6xl"
-			>
-				Punya rencana riset, pelatihan, atau kolaborasi?
-			</h2>
-			<a
-				href={resolve('/contact')}
-				class="mt-10 inline-flex min-h-12 items-center rounded-lg bg-white px-6 font-medium text-ink transition-colors hover:bg-blue-pale focus-visible:outline-white"
-			>
-				Hubungi Andika
-			</a>
-		</div>
-	</section>
+	<ContactPanel title="Punya rencana riset, pelatihan, atau kolaborasi?" />
 </div>

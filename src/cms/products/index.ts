@@ -1,8 +1,22 @@
-import type { Product } from './types';
+import type { Product, ProductCategory } from './types';
 import { extractSlug } from '../utils';
 import { SITE_CONFIG } from '$cms/site';
 
 type ProductModule = { product: Omit<Product, 'id'> };
+
+export const PRODUCT_CATEGORY_LABELS: Record<ProductCategory, string> = {
+	modul: 'Modul',
+	template: 'Template',
+	video: 'Video',
+	webinar: 'Webinar',
+	media: 'Media'
+};
+
+/** Look up a category by product ID, for carts saved with only the ID */
+export function getProductCategory(id: string): ProductCategory | undefined {
+	const modules = import.meta.glob<ProductModule>('/src/cms/products/*/index.ts', { eager: true });
+	return Object.entries(modules).find(([path]) => extractSlug(path) === id)?.[1].product.category;
+}
 
 /** Get all products. */
 export async function getAllProducts(): Promise<Product[]> {

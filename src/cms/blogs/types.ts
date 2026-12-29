@@ -61,7 +61,7 @@ export interface BlogPost {
 	slug: string;
 	/** Parsed frontmatter metadata */
 	metadata: BlogFrontmatter;
-	/** Estimated reading time (e.g., "5 min read") */
+	/** Estimated reading time (e.g., "5 menit baca") */
 	readingTime: string;
 	/** Imported URL to the cover image */
 	image?: string;

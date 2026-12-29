@@ -1,7 +1,18 @@
 import { dev } from '$app/environment';
 import { extractSlug, calculateReadingTime } from '../utils';
 import { SITE_CONFIG } from '$cms/site';
-import type { BlogPost, BlogPostWithContent, MdsvexModule } from './types';
+import type { BlogCategory, BlogPost, BlogPostWithContent, MdsvexModule } from './types';
+
+export const BLOG_CATEGORY_LABELS: Record<BlogCategory, string> = {
+	pendidikan: 'Pendidikan',
+	'tips-trick': 'Tips dan trik',
+	'karya-ilmiah': 'Karya ilmiah',
+	'analisis-data': 'Analisis data',
+	metodologi: 'Metodologi',
+	'publikasi-scopus': 'Publikasi Scopus',
+	'ai-education': 'AI dalam pendidikan',
+	'vr-learning': 'Pembelajaran VR'
+};
 
 /**
  * Blog post file structure:
