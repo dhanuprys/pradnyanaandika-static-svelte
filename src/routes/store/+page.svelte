@@ -11,6 +11,7 @@
 	import SplitSection from '$lib/components/ui/SplitSection.svelte';
 	import { formatPrice } from '$lib/format';
 	import type { PageProps } from './$types';
+	import { reveal } from '$lib/motion';
 
 	let { data }: PageProps = $props();
 
@@ -75,7 +76,7 @@
 	/>
 
 	<section class="pt-12 lg:pt-16" aria-label="Katalog produk">
-		<div class="flex flex-wrap items-end justify-between gap-6">
+		<div {@attach reveal} data-motion class="flex flex-wrap items-end justify-between gap-6">
 			<FilterBar label="Saring kategori" options={filters} bind:value={category} />
 			<div class="flex w-full flex-wrap gap-4 sm:w-auto">
 				<label class="grow">
@@ -97,22 +98,25 @@
 
 		{#if products.length > 0}
 			<h2 class="sr-only">Produk</h2>
-			<div class="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-				{#each products as product (product.id)}
-					<ProductCard
-						id={product.id}
-						category={product.category}
-						image={product.images[0]}
-						title={product.name}
-						description={product.shortDescription}
-						price={formatPrice(product.price, product.currency)}
-						numericPrice={product.price}
-						rating={product.rating}
-						reviews={product.reviewsCount}
-						href={resolve(`/store/${product.id}`)}
-					/>
-				{/each}
-			</div>
+			<!-- A new category brings its products in together -->
+			{#key category}
+				<div class="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+					{#each products as product (product.id)}
+						<ProductCard
+							id={product.id}
+							category={product.category}
+							image={product.images[0]}
+							title={product.name}
+							description={product.shortDescription}
+							price={formatPrice(product.price, product.currency)}
+							numericPrice={product.price}
+							rating={product.rating}
+							reviews={product.reviewsCount}
+							href={resolve(`/store/${product.id}`)}
+						/>
+					{/each}
+				</div>
+			{/key}
 		{:else}
 			<div class="py-20">
 				<p class="text-2xl font-medium tracking-tight">Tidak ada produk yang cocok.</p>
@@ -125,7 +129,11 @@
 	<SplitSection title="Cara membeli">
 		<ol class="border-t border-rule">
 			{#each steps as step, index (step.title)}
-				<li class="grid grid-cols-[2.5rem_minmax(0,1fr)] border-b border-rule py-7">
+				<li
+					{@attach reveal}
+					data-motion
+					class="grid grid-cols-[2.5rem_minmax(0,1fr)] border-b border-rule py-7"
+				>
 					<span class="text-xl text-ink-soft sm:text-2xl" aria-hidden="true">{index + 1}</span>
 					<div>
 						<h3 class="text-xl leading-snug font-medium sm:text-2xl">{step.title}</h3>

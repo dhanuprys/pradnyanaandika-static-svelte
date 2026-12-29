@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { draw } from '$lib/motion';
+
 	let { class: className = '' }: { class?: string } = $props();
 
 	// Contour lines of a terraced hillside, closer together near the top
@@ -10,6 +12,8 @@
 </script>
 
 <svg
+	{@attach draw}
+	data-motion
 	viewBox="0 0 600 400"
 	preserveAspectRatio="xMaxYMid slice"
 	fill="none"

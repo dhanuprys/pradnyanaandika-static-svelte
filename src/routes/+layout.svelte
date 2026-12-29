@@ -1,5 +1,8 @@
 <script lang="ts">
 	import './layout.css';
+	import { onNavigate, afterNavigate } from '$app/navigation';
+	import { page } from '$app/state';
+	import { enterPage, leavePage, pagePart } from '$lib/motion';
 	import favicon from '$lib/assets/favicon.svg';
 	import Header from '$lib/components/layout/Header.svelte';
 	import Footer from '$lib/components/layout/Footer.svelte';
@@ -12,6 +15,19 @@
 
 	let { children } = $props();
 	const baseSchemas = [getPersonSchema(), getOrganizationSchema()];
+
+	onNavigate(async ({ from, to }) => {
+		if (from?.url.pathname === to?.url.pathname) return;
+		await leavePage();
+		// The new page starts at its top instead of gliding there from the old position
+		document.documentElement.style.scrollBehavior = 'auto';
+	});
+
+	afterNavigate(({ type }) => {
+		if (type === 'enter') return;
+		enterPage();
+		requestAnimationFrame(() => (document.documentElement.style.scrollBehavior = ''));
+	});
 </script>
 
 <SEO jsonLd={baseSchemas} />
@@ -19,10 +35,13 @@
 
 <div class="relative flex min-h-screen w-full flex-col bg-paper font-sans text-ink">
 	<Header />
-	<main class="flex w-full grow flex-col">
-		{@render children()}
+	<main {@attach pagePart} class="flex w-full grow flex-col">
+		<!-- A fresh start for every address, also between two products or two articles -->
+		{#key page.url.pathname}
+			{@render children()}
+		{/key}
 	</main>
-	<Footer />
+	<div {@attach pagePart}><Footer /></div>
 	<ScrollToTop />
 	<Toaster
 		position="bottom-right"

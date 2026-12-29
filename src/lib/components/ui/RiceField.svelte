@@ -2,6 +2,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { createRiceField, type RiceField } from '$lib/canvas/rice-field';
 	import Button from '$lib/components/ui/Button.svelte';
+	import { reveal } from '$lib/motion';
 
 	let field: RiceField | undefined;
 	let isFull = $state(false);
@@ -23,12 +24,14 @@
 	<div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="grid gap-8 lg:grid-cols-2 lg:gap-16">
 			<h2
+				{@attach reveal}
+				data-motion
 				id="filosofi"
 				class="max-w-lg text-4xl leading-tight font-medium tracking-[-0.03em] sm:text-5xl"
 			>
 				Mendidik seperti menumbuhkan padi
 			</h2>
-			<div class="max-w-xl">
+			<div {@attach reveal} data-motion class="max-w-xl">
 				<p class="text-xl leading-relaxed">
 					Ki Hajar Dewantara mengibaratkan pendidik sebagai petani. Petani tidak bisa mengubah padi
 					menjadi jagung, tetapi bisa merawatnya agar tumbuh sebaik mungkin.

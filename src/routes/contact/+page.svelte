@@ -6,6 +6,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import PageIntro from '$lib/components/ui/PageIntro.svelte';
 	import SplitSection from '$lib/components/ui/SplitSection.svelte';
+	import { accordion, reveal } from '$lib/motion';
 
 	let formSubmitted = $state(false);
 
@@ -60,7 +61,7 @@
 	<div class="grid gap-14 lg:grid-cols-2 lg:gap-16">
 		<div>
 			<PageIntro title={contactConfig.hero.title} lead={contactConfig.hero.description} />
-			<dl class="mt-12 space-y-7">
+			<dl {@attach reveal} data-motion class="mt-12 space-y-7">
 				{#each contacts as contact (contact.label)}
 					<div>
 						<dt class="text-ink-soft">{contact.label}</dt>
@@ -87,7 +88,7 @@
 			</dl>
 		</div>
 
-		<section aria-labelledby="judul-formulir" class="lg:pt-20">
+		<section {@attach reveal} data-motion aria-labelledby="judul-formulir" class="lg:pt-20">
 			{#if formSubmitted}
 				<div role="status">
 					<h2 id="judul-formulir" class="text-3xl font-medium sm:text-4xl">
@@ -170,7 +171,12 @@
 	<SplitSection title="Pertanyaan umum" stage="sprout">
 		<div class="border-t border-rule">
 			{#each faqConfig.faqs as faq (faq.question)}
-				<details class="group border-b border-rule">
+				<details
+					{@attach reveal}
+					{@attach accordion}
+					data-motion
+					class="group border-b border-rule"
+				>
 					<summary
 						class="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-xl leading-snug font-medium transition-colors hover:text-blue [&::-webkit-details-marker]:hidden"
 					>
@@ -180,7 +186,9 @@
 							aria-hidden="true"
 						/>
 					</summary>
-					<p class="max-w-xl pb-7 leading-relaxed text-ink-soft">{faq.answer}</p>
+					<div data-panel class="overflow-hidden">
+						<p class="max-w-xl pb-7 leading-relaxed text-ink-soft">{faq.answer}</p>
+					</div>
 				</details>
 			{/each}
 		</div>

@@ -9,6 +9,7 @@
 	import FilterBar from '$lib/components/ui/FilterBar.svelte';
 	import PageIntro from '$lib/components/ui/PageIntro.svelte';
 	import type { PageProps } from './$types';
+	import { reveal } from '$lib/motion';
 
 	let { data }: PageProps = $props();
 
@@ -60,7 +61,7 @@
 	</PageIntro>
 
 	<section class="pt-12 lg:pt-16" aria-label="Daftar tulisan">
-		<div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+		<div {@attach reveal} data-motion class="mb-10 flex flex-wrap items-end justify-between gap-6">
 			<FilterBar label="Saring topik" options={filters} bind:value={category} />
 			<label class="w-full sm:w-72">
 				<span class="mb-1.5 block font-medium">Cari tulisan</span>
@@ -71,7 +72,9 @@
 		<p class="sr-only" role="status">{posts.length} tulisan ditemukan</p>
 
 		{#if posts.length > 0}
-			<PostList posts={posts.slice(0, limit)} detailed />
+			{#key category}
+				<PostList posts={posts.slice(0, limit)} detailed />
+			{/key}
 			{#if posts.length > limit}
 				<Button variant="secondary" class="mt-10" onclick={() => (limit += POSTS_PER_PAGE)}>
 					Tampilkan lebih banyak

@@ -3,6 +3,8 @@
 </script>
 
 <script lang="ts">
+	import { draw } from '$lib/motion';
+
 	let { field, class: className = '' }: { field: ResearchField; class?: string } = $props();
 
 	// Where each drawing starts, so they all line up with the text below
@@ -13,6 +15,8 @@
 </script>
 
 <svg
+	{@attach draw}
+	data-motion
 	viewBox="{leftEdge[field]} 0 200 120"
 	fill="none"
 	stroke-width="2"

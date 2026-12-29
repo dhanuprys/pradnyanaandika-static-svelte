@@ -13,6 +13,8 @@
 </script>
 
 <script lang="ts">
+	import { reveal } from '$lib/motion';
+
 	let { items, wideDates = false }: { items: WorkItem[]; wideDates?: boolean } = $props();
 </script>
 
@@ -20,6 +22,8 @@
 	<ol class="border-t border-rule">
 		{#each items as item (item.id)}
 			<li
+				{@attach reveal}
+				data-motion
 				class="grid gap-x-8 gap-y-2 border-b border-rule py-7
 				{wideDates ? '@lg:grid-cols-[7.5rem_minmax(0,1fr)]' : '@lg:grid-cols-[5rem_minmax(0,1fr)]'}"
 			>

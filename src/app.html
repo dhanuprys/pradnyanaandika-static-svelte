@@ -21,6 +21,10 @@
 			href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap"
 			rel="stylesheet"
 		/>
+		<!-- Lets the stylesheet hide animated content only when scripts can show it again -->
+		<script>
+			document.documentElement.classList.add('js');
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

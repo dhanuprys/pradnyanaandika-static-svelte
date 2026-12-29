@@ -8,6 +8,7 @@
 	import { scrollY } from 'svelte/reactivity/window';
 	import { SITE_CONFIG } from '$cms/site';
 	import { cart } from '$lib/stores/cart.svelte';
+	import { cascade, pop } from '$lib/motion';
 
 	const navLinks = [
 		{ name: 'Tentang', href: '/about' },
@@ -22,6 +23,11 @@
 
 	function isActive(href: string) {
 		return page.url.pathname === href || page.url.pathname.startsWith(href + '/');
+	}
+
+	// Reads the count, so it runs again whenever the cart changes
+	function announceChange(badge: HTMLElement) {
+		if (cart.totalItems > 0) pop(badge);
 	}
 
 	function closeOnEscape(event: KeyboardEvent) {
@@ -89,6 +95,7 @@
 					<ShoppingCart class="h-5.5 w-5.5" />
 					{#if cart.totalItems > 0}
 						<span
+							{@attach announceChange}
 							class="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue px-1 text-xs font-medium text-white tabular-nums"
 						>
 							{cart.totalItems}
@@ -121,7 +128,7 @@
 			class="absolute inset-x-0 top-full flex h-[calc(100dvh-4.5rem)] flex-col justify-between gap-10 overflow-y-auto bg-paper px-4 pt-6 pb-8 sm:px-6 md:hidden"
 			transition:fade={{ duration: prefersReducedMotion.current ? 0 : 150 }}
 		>
-			<ul>
+			<ul {@attach cascade}>
 				{#each navLinks as link (link.href)}
 					<li>
 						<a

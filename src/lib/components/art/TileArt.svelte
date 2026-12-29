@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { draw } from '$lib/motion';
 	import type { ProductCategory } from '$cms';
 
 	let { category, class: className = '' }: { category: ProductCategory; class?: string } = $props();
@@ -8,6 +9,8 @@
 </script>
 
 <svg
+	{@attach draw}
+	data-motion
 	viewBox="0 0 200 200"
 	fill="none"
 	stroke="currentColor"

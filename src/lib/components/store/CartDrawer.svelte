@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { Minus, Plus, X } from '@lucide/svelte';
-	import { prefersReducedMotion } from 'svelte/motion';
-	import { fly } from 'svelte/transition';
 	import { resolve } from '$app/paths';
 	import { getProductCategory } from '$cms';
 	import { SITE_CONFIG } from '$cms/site';
@@ -9,6 +7,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { formatPrice } from '$lib/format';
 	import { cart } from '$lib/stores/cart.svelte';
+	import { closeDrawer, openDrawer } from '$lib/motion';
 
 	let { isOpen, onClose }: { isOpen: boolean; onClose: () => void } = $props();
 
@@ -17,15 +16,28 @@
 	// A native modal keeps focus inside, closes with Escape and restores focus after
 	function openAsModal(dialog: HTMLDialogElement) {
 		dialog.showModal();
+		openDrawer(dialog);
 		const closeFromBackdrop = (event: MouseEvent) => {
-			if (event.target === dialog) dialog.close();
+			if (event.target === dialog) dismiss(dialog);
 		};
 		dialog.addEventListener('click', closeFromBackdrop);
 		return () => dialog.removeEventListener('click', closeFromBackdrop);
 	}
 
-	function closeDrawer(event: Event) {
-		(event.currentTarget as HTMLElement).closest('dialog')?.close();
+	async function dismiss(dialog: HTMLDialogElement) {
+		await closeDrawer(dialog);
+		dialog.close();
+	}
+
+	function dismissFromButton(event: Event) {
+		const dialog = (event.currentTarget as HTMLElement).closest('dialog');
+		if (dialog) dismiss(dialog);
+	}
+
+	// Escape asks to close; let the drawer slide out first
+	function dismissOnEscape(event: Event & { currentTarget: HTMLDialogElement }) {
+		event.preventDefault();
+		dismiss(event.currentTarget);
 	}
 
 	function checkoutViaWhatsApp() {
@@ -41,17 +53,18 @@
 {#if isOpen}
 	<dialog
 		{@attach openAsModal}
+		oncancel={dismissOnEscape}
 		onclose={onClose}
 		aria-labelledby="judul-keranjang"
-		in:fly={{ x: 320, duration: prefersReducedMotion.current ? 0 : 200 }}
-		class="fixed inset-y-0 right-0 left-auto h-dvh max-h-none w-full max-w-md bg-paper text-ink shadow-xl backdrop:bg-ink/40"
+		class="fixed inset-y-0 right-0 left-auto h-dvh max-h-none w-full max-w-md bg-paper text-ink shadow-xl backdrop:bg-[rgb(14_17_22/var(--shade,0.4))]"
 	>
-		<div class="flex h-full flex-col">
+		<!-- On a phone held sideways there is no room for a fixed total, so everything scrolls -->
+		<div class="flex h-full flex-col [@media(height<30rem)]:overflow-y-auto">
 			<div class="flex items-center justify-between py-4 pr-4 pl-6">
 				<h2 id="judul-keranjang" class="text-2xl font-medium">Keranjang</h2>
 				<button
 					type="button"
-					onclick={closeDrawer}
+					onclick={dismissFromButton}
 					aria-label="Tutup keranjang"
 					class="flex h-11 w-11 items-center justify-center transition-colors hover:text-blue"
 				>
@@ -63,10 +76,14 @@
 				<div class="px-6 pt-10">
 					<p class="text-xl font-medium">Keranjang Anda masih kosong.</p>
 					<p class="mt-2 text-ink-soft">Pilih modul, template, atau kursus dari store.</p>
-					<Button href={resolve('/store')} onclick={closeDrawer} class="mt-6">Buka store</Button>
+					<Button href={resolve('/store')} onclick={dismissFromButton} class="mt-6"
+						>Buka store</Button
+					>
 				</div>
 			{:else}
-				<ul class="flex-1 overflow-y-auto px-6">
+				<ul
+					class="flex-1 overflow-y-auto px-6 [@media(height<30rem)]:flex-none [@media(height<30rem)]:overflow-visible"
+				>
 					{#each cart.items as item (item.id)}
 						<li class="grid grid-cols-[6rem_minmax(0,1fr)] gap-5 border-t border-rule py-6">
 							<ProductTile title={item.name} category={getProductCategory(item.id)} />

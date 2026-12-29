@@ -5,6 +5,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { cart } from '$lib/stores/cart.svelte';
 	import { toast } from 'svelte-sonner';
+	import { reveal } from '$lib/motion';
 
 	let {
 		id,
@@ -41,7 +42,11 @@
 	}
 </script>
 
-<article class="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-5 sm:flex sm:flex-col {className}">
+<article
+	{@attach reveal}
+	data-motion
+	class="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-4 min-[22.5rem]:grid-cols-[6rem_minmax(0,1fr)] min-[22.5rem]:gap-x-5 sm:flex sm:flex-col {className}"
+>
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<h3 class="row-span-3 sm:mb-4">
 		<a {href} aria-label={title} class="block rounded-xl transition-opacity hover:opacity-85">
@@ -70,7 +75,7 @@
 		{#if id && numericPrice !== undefined}
 			<Button
 				variant="secondary"
-				class="mt-3 w-full"
+				class="mt-3 w-full px-3!"
 				onclick={handleAddToCart}
 				aria-label={`Tambah ${title} ke keranjang`}
 			>

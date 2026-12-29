@@ -4,6 +4,8 @@
 </script>
 
 <script lang="ts">
+	import { grow } from '$lib/motion';
+
 	let { stage, class: className = '' }: { stage: RiceStage; class?: string } = $props();
 
 	const GROUND = 230;
@@ -148,6 +150,8 @@
 </script>
 
 <svg
+	{@attach grow}
+	data-motion
 	viewBox="0 {plant.top} 260 {312 - plant.top}"
 	fill="none"
 	stroke-linecap="round"
@@ -155,23 +159,29 @@
 	aria-hidden="true"
 	class={className}
 >
-	<path d="M0 {GROUND} H260" class="stroke-ink" stroke-width="1.5" />
+	<path data-part="ground" d="M0 {GROUND} H260" class="stroke-ink" stroke-width="1.5" />
 	<g class="stroke-blue" stroke-width="1.5" opacity="0.55">
 		{#each roots as root (root)}
 			<path
+				data-part="root"
 				d="M{X} {GROUND} {root}"
 				transform="translate({X} {GROUND}) scale({plant.rootDepth}) translate({-X} {-GROUND})"
 			/>
 		{/each}
 	</g>
 	<g class="stroke-blue" stroke-width="2.5">
-		{#each plant.stalks as stalk (stalk)}<path d={stalk} />{/each}
+		{#each plant.stalks as stalk (stalk)}<path data-part="stalk" d={stalk} />{/each}
 	</g>
 	<g class="fill-blue">
-		{#each plant.leaves as leaf (leaf)}<path d={leafPath(leaf)} />{/each}
+		{#each plant.leaves as leaf (leaf)}<path
+				data-part="leaf"
+				data-origin={leaf.from.join(' ')}
+				d={leafPath(leaf)}
+			/>{/each}
 	</g>
 	{#each plant.heads as head (head)}
 		<path
+			data-part="head"
 			d="M{head.from[0]} {head.from[1]} Q {head.control[0]} {head.control[1]} {head.to[0]} {head
 				.to[1]}"
 			class="stroke-blue"
@@ -179,6 +189,7 @@
 		/>
 		{#each grains(head) as grain (grain)}
 			<ellipse
+				data-part="grain"
 				rx="6"
 				ry={stage === 'ripe' ? 3.2 : 2}
 				transform="translate({grain.x} {grain.y}) rotate({grain.rotate})"
@@ -188,6 +199,6 @@
 		{/each}
 	{/each}
 	{#if stage === 'root'}
-		<ellipse cx={X} cy={GROUND + 1} rx="9" ry="5" class="fill-blue" />
+		<ellipse data-part="seed" cx={X} cy={GROUND + 1} rx="9" ry="5" class="fill-blue" />
 	{/if}
 </svg>

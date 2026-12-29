@@ -8,6 +8,7 @@
 	import ProductCard from '$lib/components/ui/ProductCard.svelte';
 	import { formatDate, formatPrice } from '$lib/format';
 	import type { PageProps } from './$types';
+	import { intro, reveal } from '$lib/motion';
 
 	let { data }: PageProps = $props();
 
@@ -70,7 +71,7 @@
 <div class="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 lg:px-8 lg:pb-32">
 	<BackLink href={resolve('/blogs')}>Semua tulisan</BackLink>
 
-	<article class="mx-auto max-w-[44rem] pt-14 lg:pt-20">
+	<article {@attach intro} data-motion data-hero class="mx-auto max-w-[44rem] pt-14 lg:pt-20">
 		<header>
 			{#if data.metadata.draft}
 				<p class="mb-6 rounded-lg bg-mist px-4 py-3">Draf. Belum tampil di situs publik.</p>
@@ -78,7 +79,9 @@
 			<h1 class="text-4xl leading-[1.08] font-medium tracking-[-0.035em] sm:text-6xl">
 				{data.metadata.title}
 			</h1>
-			<p class="mt-6 text-xl leading-relaxed text-ink-soft">{data.metadata.description}</p>
+			<p class="mt-6 text-xl leading-relaxed text-ink-soft">
+				{data.metadata.description}
+			</p>
 			<p class="mt-6 flex flex-wrap gap-x-6 text-ink-soft">
 				<time datetime={data.metadata.date}>{formatDate(data.metadata.date)}</time>
 				<span>{data.readingTime}</span>
@@ -107,7 +110,13 @@
 
 	{#if data.relatedProducts.length > 0}
 		<section class="mx-auto max-w-[44rem] pt-24">
-			<h2 class="mb-8 text-3xl font-medium tracking-[-0.03em] sm:text-4xl">Materi terkait</h2>
+			<h2
+				{@attach reveal}
+				data-motion
+				class="mb-8 text-3xl font-medium tracking-[-0.03em] sm:text-4xl"
+			>
+				Materi terkait
+			</h2>
 			<div class="grid gap-x-6 gap-y-12 sm:grid-cols-2">
 				{#each data.relatedProducts as item (item.id)}
 					<ProductCard

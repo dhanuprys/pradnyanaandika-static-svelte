@@ -15,6 +15,7 @@
 	import WorkList from '$lib/components/ui/WorkList.svelte';
 	import { formatPrice, splitYear } from '$lib/format';
 	import type { PageData } from './$types';
+	import { intro, reveal } from '$lib/motion';
 
 	let { data }: { data: PageData } = $props();
 
@@ -62,7 +63,12 @@
 />
 
 <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-	<section class="grid items-center gap-12 pt-14 lg:grid-cols-2 lg:gap-16 lg:pt-8">
+	<section
+		{@attach intro}
+		data-motion
+		data-hero
+		class="grid items-center gap-12 pt-14 lg:grid-cols-2 lg:gap-16 lg:pt-8"
+	>
 		<div>
 			<h1
 				class="text-5xl leading-[1.02] font-medium tracking-[-0.04em] sm:text-7xl lg:text-[4.25rem] xl:text-[5rem]"
@@ -104,7 +110,7 @@
 	<SplitSection title="Bidang riset">
 		<dl class="grid gap-x-10 gap-y-14 sm:grid-cols-2">
 			{#each fields as field (field.name)}
-				<div>
+				<div {@attach reveal} data-motion>
 					<dt class="text-2xl leading-snug font-medium tracking-tight text-balance">
 						<FieldArt field={field.art} class="mb-5 w-44" />
 						{field.name}
@@ -141,7 +147,11 @@
 	</SplitSection>
 
 	<section class="pt-24 lg:pt-32">
-		<div class="mb-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+		<div
+			{@attach reveal}
+			data-motion
+			class="mb-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2"
+		>
 			<h2 class="text-4xl leading-tight font-medium tracking-[-0.03em] sm:text-5xl">
 				Modul dan kursus
 			</h2>

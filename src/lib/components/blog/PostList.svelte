@@ -2,13 +2,14 @@
 	import { resolve } from '$app/paths';
 	import type { BlogPost } from '$cms';
 	import { formatDate } from '$lib/format';
+	import { reveal } from '$lib/motion';
 
 	let { posts, detailed = false }: { posts: BlogPost[]; detailed?: boolean } = $props();
 </script>
 
 <ul class="border-t border-rule">
 	{#each posts as post (post.slug)}
-		<li>
+		<li {@attach reveal} data-motion>
 			<a
 				href={resolve(`/blogs/${post.slug}`)}
 				class="group grid gap-x-16 gap-y-2 border-b border-rule py-7

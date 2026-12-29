@@ -10,6 +10,7 @@
 	import PageIntro from '$lib/components/ui/PageIntro.svelte';
 	import SplitSection from '$lib/components/ui/SplitSection.svelte';
 	import type { PageProps } from './$types';
+	import { reveal } from '$lib/motion';
 
 	let { data }: PageProps = $props();
 
@@ -55,13 +56,15 @@
 				</div>
 			</dl>
 		{/snippet}
-		<div class="prose prose-lg max-w-none"><Content /></div>
+		<div {@attach reveal} data-motion class="prose prose-lg max-w-none"><Content /></div>
 	</SplitSection>
 
 	<SplitSection title="Fitur utama" stage="growing">
 		<ul class="border-t border-rule">
 			{#each inovasi.features as feature (feature)}
-				<li class="border-b border-rule py-5 text-xl leading-snug">{feature}</li>
+				<li {@attach reveal} data-motion class="border-b border-rule py-5 text-xl leading-snug">
+					{feature}
+				</li>
 			{/each}
 		</ul>
 	</SplitSection>

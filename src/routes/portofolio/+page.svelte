@@ -23,6 +23,7 @@
 	import SplitSection from '$lib/components/ui/SplitSection.svelte';
 	import WorkList, { type WorkItem } from '$lib/components/ui/WorkList.svelte';
 	import { splitYear } from '$lib/format';
+	import { reveal } from '$lib/motion';
 
 	const newestFirst = (a: { year: number }, b: { year: number }) => b.year - a.year;
 
@@ -168,7 +169,7 @@
 
 	{#if isVisible('buku')}
 		<SplitSection title="Buku dan modul">
-			<p class="max-w-xl text-xl leading-relaxed">
+			<p {@attach reveal} data-motion class="max-w-xl text-xl leading-relaxed">
 				Modul penelitian, template skripsi, dan kursus analisis data tersedia di Academy Store.
 			</p>
 			<Button variant="secondary" href={resolve('/store')} class="mt-7">Buka store</Button>

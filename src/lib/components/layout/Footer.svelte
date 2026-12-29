@@ -8,7 +8,7 @@
 		{ name: 'ORCID', url: ACADEMIC_PROFILES.orcid }
 	];
 	const linkClass =
-		'inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink sm:min-h-9';
+		'inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink sm:pointer-fine:min-h-9';
 </script>
 
 <footer class="border-t border-rule bg-paper text-ink">

@@ -9,6 +9,7 @@
 	import SplitSection from '$lib/components/ui/SplitSection.svelte';
 	import WorkList from '$lib/components/ui/WorkList.svelte';
 	import { splitYear } from '$lib/format';
+	import { intro, reveal } from '$lib/motion';
 
 	const sections = [
 		{ title: 'Pendidikan', stage: 'root', items: aboutConfig.education.map(fromTimeline) },
@@ -54,7 +55,12 @@
 />
 
 <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-	<section class="grid items-center gap-12 pt-14 lg:grid-cols-2 lg:gap-16 lg:pt-8">
+	<section
+		{@attach intro}
+		data-motion
+		data-hero
+		class="grid items-center gap-12 pt-14 lg:grid-cols-2 lg:gap-16 lg:pt-8"
+	>
 		<div>
 			<h1
 				class="text-5xl leading-[1.02] font-medium tracking-[-0.04em] sm:text-7xl lg:text-[4.25rem] xl:text-[5rem]"
@@ -92,7 +98,7 @@
 	<SplitSection title="Profil akademik">
 		<ul class="border-t border-rule">
 			{#each [{ name: 'Google Scholar', url: ACADEMIC_PROFILES.scholar }, { name: 'SINTA', url: ACADEMIC_PROFILES.sinta }, { name: 'ORCID', url: ACADEMIC_PROFILES.orcid }] as profile (profile.url)}
-				<li class="border-b border-rule">
+				<li {@attach reveal} data-motion class="border-b border-rule">
 					<a
 						href={profile.url}
 						target="_blank"
