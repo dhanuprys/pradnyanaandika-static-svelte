@@ -6,11 +6,6 @@ export const contactConfig = {
 		description: 'Untuk kolaborasi penelitian, undangan pelatihan, atau pertanyaan tentang produk.'
 	},
 	cards: {
-		email: {
-			label: 'Email',
-			value: SITE_CONFIG.contact.email,
-			note: 'Respons dalam 1x24 jam'
-		},
 		whatsapp: {
 			label: 'WhatsApp / Telp',
 			value: SITE_CONFIG.contact.phone,

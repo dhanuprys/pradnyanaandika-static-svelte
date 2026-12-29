@@ -21,7 +21,7 @@ export const faqConfig = {
 				'Ya, seluruh modul, e-book, dan template digital di Academy Store dapat diunduh secara langsung setelah transaksi berhasil.'
 		},
 		{
-			question: 'Berapa lama waktu respon untuk balasan email atau pesan?',
+			question: 'Berapa lama waktu respon untuk balasan pesan?',
 			answer:
 				'Tim kami berusaha membalas seluruh pesan masuk dalam waktu 1x24 jam kerja (Senin - Jumat).'
 		}

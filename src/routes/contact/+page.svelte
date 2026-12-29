@@ -41,14 +41,7 @@
 		formSubmitted = true;
 	}
 
-	const contacts = [
-		{ ...contactConfig.cards.whatsapp, isExternal: true },
-		{
-			...contactConfig.cards.email,
-			url: `mailto:${contactConfig.cards.email.value}`,
-			isExternal: false
-		}
-	];
+	const { whatsapp, location } = contactConfig.cards;
 </script>
 
 <SEO
@@ -62,28 +55,24 @@
 		<div>
 			<PageIntro title={contactConfig.hero.title} lead={contactConfig.hero.description} />
 			<dl {@attach reveal} data-motion class="mt-12 space-y-7">
-				{#each contacts as contact (contact.label)}
-					<div>
-						<dt class="text-ink-soft">{contact.label}</dt>
-						<dd>
-							<!-- eslint-disable svelte/no-navigation-without-resolve -->
-							<a
-								href={contact.url}
-								target={contact.isExternal ? '_blank' : undefined}
-								rel={contact.isExternal ? 'noopener noreferrer external' : undefined}
-								class="inline-flex min-h-11 items-center text-xl font-medium break-all transition-colors hover:text-blue sm:text-2xl"
-							>
-								{contact.value}
-							</a>
-							<!-- eslint-enable svelte/no-navigation-without-resolve -->
-							<p class="text-ink-soft">{contact.note}</p>
-						</dd>
-					</div>
-				{/each}
 				<div>
-					<dt class="text-ink-soft">{contactConfig.cards.location.label}</dt>
-					<dd class="mt-2 text-xl font-medium sm:text-2xl">{contactConfig.cards.location.value}</dd>
-					<dd class="mt-1 text-ink-soft">{contactConfig.cards.location.note}</dd>
+					<dt class="text-ink-soft">{whatsapp.label}</dt>
+					<dd>
+						<a
+							href={whatsapp.url}
+							target="_blank"
+							rel="noopener noreferrer external"
+							class="inline-flex min-h-11 items-center text-xl font-medium transition-colors hover:text-blue sm:text-2xl"
+						>
+							{whatsapp.value}
+						</a>
+						<p class="text-ink-soft">{whatsapp.note}</p>
+					</dd>
+				</div>
+				<div>
+					<dt class="text-ink-soft">{location.label}</dt>
+					<dd class="mt-2 text-xl font-medium sm:text-2xl">{location.value}</dd>
+					<dd class="mt-1 text-ink-soft">{location.note}</dd>
 				</div>
 			</dl>
 		</div>

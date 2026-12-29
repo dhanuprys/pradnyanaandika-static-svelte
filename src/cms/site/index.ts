@@ -20,7 +20,7 @@ export const ACADEMIC_PROFILES = {
  * Change it here only: page addresses, the sitemap, robots.txt, llms.txt and
  * structured data all follow it.
  */
-const SITE_URL = 'https://pradnya.com';
+const SITE_URL = 'https://pradnyanaandika.com';
 
 /** Turns a path into a full address, which search engines and social apps need */
 export function absoluteUrl(path: string) {
@@ -46,8 +46,7 @@ export const SITE_CONFIG = {
 	contact: {
 		phone: '+62 813-3800-5074',
 		whatsapp: '6281338005074',
-		whatsappUrl: 'https://wa.me/6281338005074',
-		email: 'info@andikaacademy.id'
+		whatsappUrl: 'https://wa.me/6281338005074'
 	},
 	shareImage: {
 		path: '/images/share.jpg',
@@ -68,8 +67,7 @@ export const siteConfig = {
 	},
 	contact: {
 		address: 'Singaraja & Denpasar, Bali, Indonesia',
-		phone: '+62 813-3800-5074',
-		email: 'info@andikaacademy.id'
+		phone: '+62 813-3800-5074'
 	},
 	navigation: [
 		{ name: 'Home', href: '/' },

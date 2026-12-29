@@ -18,9 +18,6 @@
 				<p class="text-lg font-semibold tracking-tight">Andika Academy</p>
 				<p class="mt-3 leading-relaxed text-ink-soft">{siteConfig.brand.description}</p>
 				<address class="mt-5 not-italic">
-					<a href="mailto:{siteConfig.contact.email}" class={linkClass}>
-						{siteConfig.contact.email}
-					</a><br />
 					<a
 						href={SITE_CONFIG.contact.whatsappUrl}
 						target="_blank"
