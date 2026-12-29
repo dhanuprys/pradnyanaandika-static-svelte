@@ -55,6 +55,13 @@
 	html:has(dialog[open]) {
 		overflow: hidden;
 	}
+
+	/* Same for the phone menu, which only exists below the md breakpoint */
+	@media (width < 48rem) {
+		html:has(#menu-seluler) {
+			overflow: hidden;
+		}
+	}
 }
 
 /* Outside any layer so it wins over the typography plugin's defaults */
