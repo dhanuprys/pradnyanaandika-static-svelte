@@ -14,6 +14,7 @@
 		INOVASI_STATUS_LABELS
 	} from '$cms';
 	import { ACADEMIC_PROFILES, SITE_CONFIG } from '$cms/site';
+	import type { RiceStage } from '$lib/components/art/RicePlant.svelte';
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import ContactPanel from '$lib/components/ui/ContactPanel.svelte';
@@ -31,10 +32,12 @@
 	const pengabdian = getAllPengabdian().toSorted(newestFirst);
 	const inovasi = getAllInovasi();
 
-	const sections: { id: string; title: string; items: WorkItem[] }[] = [
+	// The plant grows from root to ripe grain down the page
+	const sections: { id: string; title: string; stage: RiceStage; items: WorkItem[] }[] = [
 		{
 			id: 'penelitian',
 			title: 'Penelitian',
+			stage: 'root',
 			items: research.map((item) => ({
 				id: item.id,
 				date: String(item.year),
@@ -46,6 +49,7 @@
 		{
 			id: 'publikasi',
 			title: 'Publikasi',
+			stage: 'sprout',
 			items: publications.map((item) => ({
 				id: item.id,
 				date: String(item.year),
@@ -56,6 +60,7 @@
 		{
 			id: 'inovasi',
 			title: 'Inovasi',
+			stage: 'growing',
 			items: inovasi.map((item) => ({
 				id: item.id,
 				date: INOVASI_STATUS_LABELS[item.status],
@@ -69,6 +74,7 @@
 		{
 			id: 'hki',
 			title: 'Hak kekayaan intelektual',
+			stage: 'flowering',
 			items: hki
 				.map((item) => ({
 					id: item.id,
@@ -82,6 +88,7 @@
 		{
 			id: 'pengabdian',
 			title: 'Pengabdian',
+			stage: 'ripe',
 			items: pengabdian.map((item) => ({
 				id: item.id,
 				date: String(item.year),
@@ -137,7 +144,7 @@
 
 	{#each sections as section (section.id)}
 		{#if isVisible(section.id)}
-			<SplitSection title={section.title}>
+			<SplitSection title={section.title} stage={section.stage}>
 				{#snippet aside()}
 					{#if section.id === 'publikasi'}
 						<ul class="flex flex-wrap gap-x-8 lg:flex-col">

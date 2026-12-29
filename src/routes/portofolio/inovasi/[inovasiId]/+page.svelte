@@ -58,7 +58,7 @@
 		<div class="prose prose-lg max-w-none"><Content /></div>
 	</SplitSection>
 
-	<SplitSection title="Fitur utama">
+	<SplitSection title="Fitur utama" stage="growing">
 		<ul class="border-t border-rule">
 			{#each inovasi.features as feature (feature)}
 				<li class="border-b border-rule py-5 text-xl leading-snug">{feature}</li>

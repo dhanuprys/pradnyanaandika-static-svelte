@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { getFeaturedResearch } from '$cms';
 	import { ACADEMIC_PROFILES, SITE_CONFIG } from '$cms/site';
+	import FieldArt from '$lib/components/art/FieldArt.svelte';
 	import poseImg from '$lib/assets/images/pose.png';
 	import PostList from '$lib/components/blog/PostList.svelte';
 	import SEO from '$lib/components/seo/SEO.svelte';
@@ -27,23 +28,27 @@
 
 	const fields = [
 		{
+			art: 'ai',
 			name: 'AI dalam pendidikan',
 			description:
 				'Pembelajaran adaptif, asisten belajar, dan penilaian esai otomatis untuk mahasiswa dan guru.'
 		},
 		{
+			art: 'vr',
 			name: 'Pembelajaran virtual reality',
 			description: 'Simulasi praktikum dan lingkungan belajar 3D, seperti laboratorium biologi.'
 		},
 		{
+			art: 'analytics',
 			name: 'Teknologi pendidikan',
 			description: 'Learning analytics, evaluasi instrumen, dan metodologi pembelajaran.'
 		},
 		{
+			art: 'media',
 			name: 'Pengembangan media belajar',
 			description: 'Modul ajar, aplikasi pembelajaran berbasis web, dan materi pelatihan.'
 		}
-	];
+	] as const;
 
 	const moreLinkClass =
 		'inline-flex min-h-11 items-center font-medium transition-colors hover:text-blue';
@@ -95,10 +100,11 @@
 
 <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 	<SplitSection title="Bidang riset">
-		<dl class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+		<dl class="grid gap-x-10 gap-y-14 sm:grid-cols-2">
 			{#each fields as field (field.name)}
 				<div>
 					<dt class="text-2xl leading-snug font-medium tracking-tight text-balance">
+						<FieldArt field={field.art} class="mb-5 w-44" />
 						{field.name}
 					</dt>
 					<dd class="mt-2 leading-relaxed text-ink-soft">{field.description}</dd>
@@ -107,7 +113,7 @@
 		</dl>
 	</SplitSection>
 
-	<SplitSection title="Riset pilihan">
+	<SplitSection title="Riset pilihan" stage="ripe">
 		{#snippet aside()}
 			<ul class="flex flex-wrap gap-x-8 lg:flex-col">
 				<li><a href={resolve('/portofolio')} class={moreLinkClass}>Semua riset</a></li>

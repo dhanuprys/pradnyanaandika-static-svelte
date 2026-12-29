@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { BLOG_CATEGORY_LABELS } from '$cms';
 	import { SITE_CONFIG } from '$cms/site';
+	import FieldArt from '$lib/components/art/FieldArt.svelte';
 	import PostList from '$lib/components/blog/PostList.svelte';
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
@@ -52,7 +53,11 @@
 	<PageIntro
 		title="Tulisan"
 		lead="Panduan praktis tentang penelitian, analisis data, penulisan ilmiah, dan teknologi pembelajaran."
-	/>
+	>
+		{#snippet art()}
+			<FieldArt field="media" class="w-56 sm:w-72 lg:w-[26rem]" />
+		{/snippet}
+	</PageIntro>
 
 	<section class="pt-12 lg:pt-16" aria-label="Daftar tulisan">
 		<div class="mb-10 flex flex-wrap items-end justify-between gap-6">

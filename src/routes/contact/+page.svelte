@@ -167,7 +167,7 @@
 		</section>
 	</div>
 
-	<SplitSection title="Pertanyaan umum">
+	<SplitSection title="Pertanyaan umum" stage="sprout">
 		<div class="border-t border-rule">
 			{#each faqConfig.faqs as faq (faq.question)}
 				<details class="group border-b border-rule">

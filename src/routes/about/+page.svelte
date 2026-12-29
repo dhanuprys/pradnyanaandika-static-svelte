@@ -11,11 +11,15 @@
 	import { splitYear } from '$lib/format';
 
 	const sections = [
-		{ title: 'Pendidikan', items: aboutConfig.education.map(fromTimeline) },
-		{ title: 'Pengalaman mengajar', items: aboutConfig.experience.map(fromTimeline) },
-		{ title: 'Sertifikasi', items: aboutConfig.certifications.map(fromList) },
-		{ title: 'Penghargaan dan hibah', items: aboutConfig.achievements.map(fromList) }
-	];
+		{ title: 'Pendidikan', stage: 'root', items: aboutConfig.education.map(fromTimeline) },
+		{
+			title: 'Pengalaman mengajar',
+			stage: 'growing',
+			items: aboutConfig.experience.map(fromTimeline)
+		},
+		{ title: 'Sertifikasi', stage: 'flowering', items: aboutConfig.certifications.map(fromList) },
+		{ title: 'Penghargaan dan hibah', stage: 'ripe', items: aboutConfig.achievements.map(fromList) }
+	] as const;
 
 	function fromTimeline(item: { year: string; title: string; subtitle: string }) {
 		return {
@@ -80,7 +84,7 @@
 	</section>
 
 	{#each sections as section (section.title)}
-		<SplitSection title={section.title}>
+		<SplitSection title={section.title} stage={section.stage}>
 			<WorkList items={section.items} wideDates />
 		</SplitSection>
 	{/each}
