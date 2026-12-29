@@ -107,7 +107,6 @@ export function getPublicationById(id: string): AcademicPublication | undefined 
 /** Generate JSON-LD ScholarlyArticle Schema for SEO */
 export function getPublicationSchema(item: AcademicPublication) {
 	return {
-		'@context': 'https://schema.org',
 		'@type': 'ScholarlyArticle',
 		'@id': `${SITE_CONFIG.url}/portofolio#pub-${item.id}`,
 		headline: item.title,

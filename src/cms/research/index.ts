@@ -121,7 +121,6 @@ export function getResearchById(id: string): ResearchProject | undefined {
 /** Generate JSON-LD ResearchProject Schema for SEO */
 export function getResearchSchema(item: ResearchProject) {
 	return {
-		'@context': 'https://schema.org',
 		'@type': 'ResearchProject',
 		'@id': `${SITE_CONFIG.url}/portofolio#${item.id}`,
 		name: item.title,

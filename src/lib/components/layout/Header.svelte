@@ -1,13 +1,16 @@
 <script lang="ts">
 	import CartDrawer from '$lib/components/store/CartDrawer.svelte';
 	import { resolve } from '$app/paths';
-	import { page } from '$app/stores';
-	import { ShoppingCart, Search, Menu, X } from '@lucide/svelte';
-	import { slide } from 'svelte/transition';
+	import { page } from '$app/state';
+	import { ShoppingCart, Menu, X } from '@lucide/svelte';
+	import { fade } from 'svelte/transition';
+	import { prefersReducedMotion } from 'svelte/motion';
+	import { scrollY } from 'svelte/reactivity/window';
+	import { SITE_CONFIG } from '$cms/site';
 	import { cart } from '$lib/stores/cart.svelte';
+	import { cascade, pop } from '$lib/motion';
 
 	const navLinks = [
-		{ name: 'Home', href: '/' },
 		{ name: 'Tentang', href: '/about' },
 		{ name: 'Portofolio', href: '/portofolio' },
 		{ name: 'Store', href: '/store' },
@@ -18,113 +21,96 @@
 	let isMenuOpen = $state(false);
 	let isCartOpen = $state(false);
 
-	function toggleMenu() {
-		isMenuOpen = !isMenuOpen;
+	function isActive(href: string) {
+		return page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 	}
 
-	function isActive(href: string, pathname: string) {
-		if (href === '/') {
-			return pathname === '/';
-		}
-		return pathname === href || pathname.startsWith(href + '/');
+	// Reads the count, so it runs again whenever the cart changes
+	function announceChange(badge: HTMLElement) {
+		if (cart.totalItems > 0) pop(badge);
 	}
 
-	let isDarkTheme = $derived(
-		$page.url.pathname === '/about' ||
-			$page.url.pathname === '/' ||
-			$page.url.pathname.startsWith('/portofolio') ||
-			$page.url.pathname.startsWith('/blogs') ||
-			$page.url.pathname === '/contact'
-	);
+	function closeOnEscape(event: KeyboardEvent) {
+		if (event.key === 'Escape') isMenuOpen = false;
+	}
+
+	// The open menu covers the page, so close it when focus moves past the header
+	function closeOnFocusLeave(event: FocusEvent & { currentTarget: HTMLElement }) {
+		const next = event.relatedTarget;
+		if (next instanceof Node && !event.currentTarget.contains(next)) isMenuOpen = false;
+	}
 </script>
 
-<header
-	class="inset-x-0 top-0 z-50 transition-all duration-300
-	{isDarkTheme ? 'absolute bg-transparent text-white' : 'sticky bg-white text-slate-800 shadow-sm'}"
->
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="flex h-20 items-center justify-between">
-			<!-- Logo -->
-			<div class="flex shrink-0 items-center">
-				<a href={resolve('/')} class="flex items-center gap-2">
-					<svg
-						class="h-8 w-8 {isDarkTheme ? 'text-blue-400' : 'text-primary-800'}"
-						viewBox="0 0 24 24"
-						fill="currentColor"
-					>
-						<path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13h-13L12 6.5z" />
-						<path
-							d="M12 9l-4 8h8l-4-8z"
-							class={isDarkTheme ? 'text-blue-300' : 'text-primary-500'}
-						/>
-					</svg>
-					<span
-						class="text-xl font-bold tracking-tight {isDarkTheme
-							? 'text-white'
-							: 'text-primary-900'}"
-					>
-						ANDIKA <span
-							class={isDarkTheme ? 'font-normal text-blue-300' : 'font-normal text-slate-600'}
-							>ACADEMY</span
-						>
-					</span>
-				</a>
-			</div>
+<svelte:window onkeydown={closeOnEscape} />
 
-			<!-- Desktop Nav -->
-			<nav class="hidden space-x-8 md:flex">
+<header
+	onfocusout={closeOnFocusLeave}
+	class="sticky top-0 z-40 border-b bg-paper text-ink transition-colors
+	{(scrollY.current ?? 0) > 8 || isMenuOpen ? 'border-rule' : 'border-transparent'}"
+>
+	<!-- Same two columns as the page, so the navigation starts where the content does -->
+	<div
+		class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-2 lg:gap-16 lg:px-8"
+	>
+		<a
+			href={resolve('/')}
+			onclick={() => (isMenuOpen = false)}
+			class="flex min-h-11 items-center gap-2.5 justify-self-start"
+		>
+			<svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+				<path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13h-13L12 6.5z" />
+				<path d="M12 9l-4 8h8l-4-8z" />
+			</svg>
+			<span class="text-xl font-medium tracking-tight">Andika Academy</span>
+		</a>
+
+		<div class="flex items-center gap-1 md:gap-6 lg:justify-between">
+			<nav class="hidden gap-6 md:flex xl:gap-8" aria-label="Navigasi utama">
 				{#each navLinks as link (link.href)}
 					<a
 						href={resolve(link.href)}
-						class="inline-flex items-center border-b-4 px-1 pt-1 pb-2 text-sm font-medium transition-colors
-						{isActive(link.href, $page.url.pathname)
-							? isDarkTheme
-								? 'border-blue-400 font-bold text-blue-400'
-								: 'border-primary-600 font-bold text-primary-700'
-							: isDarkTheme
-								? 'border-transparent text-slate-300 hover:border-slate-400 hover:text-white'
-								: 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'}"
+						aria-current={isActive(link.href) ? 'page' : undefined}
+						class="inline-flex min-h-11 items-center underline decoration-2 underline-offset-8 transition-colors
+						{isActive(link.href)
+							? 'text-ink decoration-blue'
+							: 'text-ink-soft decoration-transparent hover:text-ink'}"
 					>
 						{link.name}
 					</a>
 				{/each}
 			</nav>
 
-			<!-- Right Icons (Desktop & Mobile) -->
-			<div class="flex items-center gap-4">
-				<button
-					onclick={() => (isCartOpen = true)}
-					aria-label="Keranjang Belanja"
-					class="relative rounded-xl p-2 transition-all hover:bg-white/10 active:scale-95 {isDarkTheme
-						? 'text-slate-300 hover:text-white'
-						: 'text-gray-600 hover:text-blue-600'}"
-				>
-					<ShoppingCart class="h-5 w-5" />
-					{#if cart.totalItems > 0}
-						<span
-							class="absolute top-0 right-0 inline-flex translate-x-1/4 -translate-y-1/4 transform items-center justify-center rounded-full bg-blue-600 px-1.5 py-0.5 text-xs leading-none font-bold text-white shadow-xs"
-							>{cart.totalItems}</span
-						>
-					{/if}
-				</button>
-				<button
-					class="hidden p-2 transition-colors sm:block {isDarkTheme
-						? 'text-slate-300 hover:text-white'
-						: 'text-gray-500 hover:text-primary-600'}"
-				>
-					<Search class="h-5 w-5" />
-				</button>
-
-				<!-- Mobile menu button -->
+			<div class="flex items-center gap-1">
 				<button
 					type="button"
-					class="rounded-xl p-2.5 transition-colors md:hidden {isDarkTheme
-						? 'text-slate-300 hover:bg-white/10 hover:text-white'
-						: 'text-slate-600 hover:bg-slate-100 hover:text-primary-600'}"
-					onclick={toggleMenu}
-					aria-expanded={isMenuOpen}
+					onclick={() => {
+						isMenuOpen = false;
+						isCartOpen = true;
+					}}
+					aria-label={cart.totalItems > 0
+						? `Keranjang Belanja, ${cart.totalItems} item`
+						: 'Keranjang Belanja'}
+					class="relative -mr-2.5 flex h-11 w-11 items-center justify-center transition-colors hover:text-blue max-md:mr-0"
 				>
-					<span class="sr-only">Open main menu</span>
+					<ShoppingCart class="h-5.5 w-5.5" />
+					{#if cart.totalItems > 0}
+						<span
+							{@attach announceChange}
+							class="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue px-1 text-xs font-medium text-white tabular-nums"
+						>
+							{cart.totalItems}
+						</span>
+					{/if}
+				</button>
+
+				<button
+					type="button"
+					class="-mr-2.5 flex h-11 w-11 items-center justify-center transition-colors hover:text-blue md:hidden"
+					onclick={() => (isMenuOpen = !isMenuOpen)}
+					aria-expanded={isMenuOpen}
+					aria-controls="menu-seluler"
+					aria-label={isMenuOpen ? 'Tutup menu' : 'Buka menu'}
+				>
 					{#if isMenuOpen}
 						<X class="h-6 w-6" />
 					{:else}
@@ -135,36 +121,38 @@
 		</div>
 	</div>
 
-	<!-- Mobile Nav Drawer -->
 	{#if isMenuOpen}
-		<div
-			class="overflow-hidden rounded-b-3xl border-t border-b shadow-2xl backdrop-blur-xl transition-all duration-300 md:hidden
-			{isDarkTheme
-				? 'border-white/10 bg-slate-950/95 text-white'
-				: 'border-slate-200/80 bg-white/95 text-slate-800'}"
-			transition:slide={{ duration: 250 }}
+		<nav
+			id="menu-seluler"
+			aria-label="Navigasi utama"
+			class="absolute inset-x-0 top-full flex h-[calc(100dvh-4.5rem)] flex-col justify-between gap-10 overflow-y-auto bg-paper px-4 pt-6 pb-8 sm:px-6 md:hidden"
+			transition:fade={{ duration: prefersReducedMotion.current ? 0 : 150 }}
 		>
-			<div class="space-y-1.5 px-4 pt-3 pb-4">
+			<ul {@attach cascade}>
 				{#each navLinks as link (link.href)}
-					<a
-						href={resolve(link.href)}
-						onclick={() => (isMenuOpen = false)}
-						class="flex min-h-[44px] items-center rounded-xl border-l-4 py-2.5 pr-4 pl-4 text-base font-semibold transition-all
-						{isActive(link.href, $page.url.pathname)
-							? isDarkTheme
-								? 'border-blue-400 bg-blue-500/15 font-bold text-blue-300'
-								: 'border-primary-600 bg-primary-50 font-bold text-primary-700'
-							: isDarkTheme
-								? 'border-transparent text-slate-300 hover:bg-white/10 hover:text-white'
-								: 'border-transparent text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'}"
-					>
-						{link.name}
-					</a>
+					<li>
+						<a
+							href={resolve(link.href)}
+							onclick={() => (isMenuOpen = false)}
+							aria-current={isActive(link.href) ? 'page' : undefined}
+							class="flex min-h-16 items-center text-4xl font-medium tracking-[-0.03em]
+							{isActive(link.href) ? 'text-blue' : ''}"
+						>
+							{link.name}
+						</a>
+					</li>
 				{/each}
-			</div>
-		</div>
+			</ul>
+			<a
+				href={SITE_CONFIG.contact.whatsappUrl}
+				target="_blank"
+				rel="noopener noreferrer external"
+				class="inline-flex min-h-11 items-center text-ink-soft"
+			>
+				WhatsApp {SITE_CONFIG.contact.phone}
+			</a>
+		</nav>
 	{/if}
 </header>
 
-<!-- Interactive Cart Drawer -->
 <CartDrawer isOpen={isCartOpen} onClose={() => (isCartOpen = false)} />

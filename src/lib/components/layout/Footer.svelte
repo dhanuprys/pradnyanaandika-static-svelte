@@ -1,107 +1,61 @@
 <script lang="ts">
-	import { MapPin, Phone, Mail } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
-	import { socialsConfig, siteConfig } from '$cms/site';
+	import { ACADEMIC_PROFILES, SITE_CONFIG, siteConfig, socialsConfig } from '$cms/site';
+
+	const profiles = [
+		{ name: 'Google Scholar', url: ACADEMIC_PROFILES.scholar },
+		{ name: 'SINTA', url: ACADEMIC_PROFILES.sinta },
+		{ name: 'ORCID', url: ACADEMIC_PROFILES.orcid }
+	];
+	const linkClass =
+		'inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink sm:pointer-fine:min-h-9';
 </script>
 
-<footer class="bg-primary-950 text-gray-300">
-	<div class="mx-auto max-w-7xl px-4 pt-16 pb-8 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 gap-10 lg:grid-cols-5">
-			<!-- Brand Info -->
-			<div class="lg:col-span-2">
-				<div class="mb-6 flex items-center gap-2">
-					<svg class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-						<path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13h-13L12 6.5z" />
-						<path d="M12 9l-4 8h8l-4-8z" class="text-primary-400" />
-					</svg>
-					<span class="text-xl font-bold tracking-tight text-white"
-						>{siteConfig.brand.name}
-						<span class="font-normal">{siteConfig.brand.subName}</span></span
-					>
-				</div>
-				<p class="mb-6 text-sm text-gray-400">
-					{siteConfig.brand.description}
-				</p>
-				<div class="flex flex-wrap gap-2.5">
-					{#each socialsConfig as social (social.id)}
-						<a
-							href={social.url}
-							target="_blank"
-							rel="noopener noreferrer external"
-							class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-all hover:bg-white/10 hover:text-white active:scale-95"
-							aria-label={social.name}
-						>
-							<div class="h-4.5 w-4.5 fill-current [&>svg]:h-full [&>svg]:w-full">
-								<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-								{@html social.svg}
-							</div>
-						</a>
-					{/each}
-				</div>
+<footer class="border-t border-rule bg-paper text-ink">
+	<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+		<div class="grid gap-10 lg:grid-cols-[2fr_3fr]">
+			<div class="max-w-md">
+				<p class="text-lg font-semibold tracking-tight">Andika Academy</p>
+				<p class="mt-3 leading-relaxed text-ink-soft">{siteConfig.brand.description}</p>
+				<address class="mt-5 not-italic">
+					<a
+						href={SITE_CONFIG.contact.whatsappUrl}
+						target="_blank"
+						rel="noopener noreferrer external"
+						class={linkClass}>WhatsApp {siteConfig.contact.phone}</a
+					><br />
+					<span class="text-ink-soft">{siteConfig.contact.address}</span>
+				</address>
 			</div>
 
-			<!-- Links Grid -->
-			<div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-3">
-				<div>
-					<h3 class="mb-4 font-semibold text-white">Navigasi</h3>
-					<ul class="space-y-3 text-sm">
+			<div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+				<nav aria-label="Navigasi footer">
+					<h2 class="mb-2 text-base font-medium tracking-normal">Halaman</h2>
+					<ul>
 						{#each siteConfig.navigation as link (link.href)}
-							<li>
-								<a
-									href={resolve(link.href as '/')}
-									class="text-sm text-gray-400 transition-colors hover:text-white">{link.name}</a
-								>
-							</li>
+							<li><a href={resolve(link.href as '/')} class={linkClass}>{link.name}</a></li>
 						{/each}
 					</ul>
-				</div>
-
-				<div>
-					<h3 class="mb-4 font-semibold text-white">Kategori</h3>
-					<ul class="space-y-3 text-sm">
-						{#each siteConfig.services as service (service.name)}
-							<li>
-								<a
-									href={resolve(service.href as '/')}
-									class="flex items-center gap-2 transition-colors hover:text-white"
-								>
-									<service.icon class="h-4 w-4 shrink-0 text-primary-400" />
-									{service.name}
-								</a>
-							</li>
-						{/each}
-					</ul>
-				</div>
-
-				<div>
-					<h3 class="mb-4 font-semibold text-white">Kontak Kami</h3>
-					<ul class="space-y-4 text-sm">
-						<li class="flex items-start gap-3">
-							<Mail class="h-5 w-5 shrink-0 text-primary-400" />
-							<span>{siteConfig.contact.email}</span>
-						</li>
-						<li class="flex items-start gap-3">
-							<Phone class="h-5 w-5 shrink-0 text-primary-400" />
-							<span>{siteConfig.contact.phone}</span>
-						</li>
-						<li class="flex items-start gap-3">
-							<MapPin class="h-5 w-5 shrink-0 text-primary-400" />
-							<span>{siteConfig.contact.address}</span>
-						</li>
-					</ul>
-				</div>
+				</nav>
+				{#each [{ title: 'Profil akademik', links: profiles }, { title: 'Media sosial', links: socialsConfig }] as group (group.title)}
+					<div>
+						<h2 class="mb-2 text-base font-medium tracking-normal">{group.title}</h2>
+						<ul>
+							{#each group.links as link (link.url)}
+								<li>
+									<a
+										href={link.url}
+										target="_blank"
+										rel="noopener noreferrer external"
+										class={linkClass}>{link.name}</a
+									>
+								</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
 			</div>
 		</div>
-
-		<!-- Bottom Footer -->
-		<div
-			class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-8 md:flex-row"
-		>
-			<p class="text-xs text-gray-400">
-				&copy; {new Date().getFullYear()}
-				{siteConfig.brand.name}
-				{siteConfig.brand.subName}. All rights reserved.
-			</p>
-		</div>
+		<p class="mt-12 text-sm text-ink-soft">&copy; {new Date().getFullYear()} Andika Academy</p>
 	</div>
 </footer>

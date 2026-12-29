@@ -1,7 +1,18 @@
 import { dev } from '$app/environment';
 import { extractSlug, calculateReadingTime } from '../utils';
-import { SITE_CONFIG } from '$cms/site';
-import type { BlogPost, BlogPostWithContent, MdsvexModule } from './types';
+import { absoluteUrl, ORGANIZATION_REF, PERSON_REF, SITE_CONFIG } from '$cms/site';
+import type { BlogCategory, BlogPost, BlogPostWithContent, MdsvexModule } from './types';
+
+export const BLOG_CATEGORY_LABELS: Record<BlogCategory, string> = {
+	pendidikan: 'Pendidikan',
+	'tips-trick': 'Tips dan trik',
+	'karya-ilmiah': 'Karya ilmiah',
+	'analisis-data': 'Analisis data',
+	metodologi: 'Metodologi',
+	'publikasi-scopus': 'Publikasi Scopus',
+	'ai-education': 'AI dalam pendidikan',
+	'vr-learning': 'Pembelajaran VR'
+};
 
 /**
  * Blog post file structure:
@@ -36,7 +47,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 	});
 
 	// Import cover images
-	const coverImages = import.meta.glob('/src/cms/blogs/**/cover.png', {
+	const coverImages = import.meta.glob('/src/cms/blogs/**/cover.jpg', {
 		eager: true,
 		query: '?url',
 		import: 'default'
@@ -55,7 +66,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 		const readingTime = calculateReadingTime(raw);
 
 		// Find the matching cover image
-		const imagePath = path.replace('page.svx', 'cover.png');
+		const imagePath = path.replace('page.svx', 'cover.jpg');
 		const image = (coverImages[imagePath] as string) ?? '';
 
 		posts.push({ slug, metadata, readingTime, image });
@@ -93,11 +104,11 @@ export async function getPostBySlug(slug: string): Promise<BlogPostWithContent> 
 	const raw = rawLoader ? ((await rawLoader()) as string) : '';
 	const readingTime = calculateReadingTime(raw);
 
-	const coverImages = import.meta.glob('/src/cms/blogs/**/cover.png', {
+	const coverImages = import.meta.glob('/src/cms/blogs/**/cover.jpg', {
 		query: '?url',
 		import: 'default'
 	});
-	const imagePath = path.replace('page.svx', 'cover.png');
+	const imagePath = path.replace('page.svx', 'cover.jpg');
 	const imageLoader = coverImages[imagePath];
 	const image = imageLoader ? ((await imageLoader()) as string) : '';
 
@@ -119,30 +130,20 @@ export async function getPostSlugs(): Promise<string[]> {
 	return posts.map((post) => post.slug);
 }
 
-/**
- * Generate JSON-LD Article Schema for SEO.
- */
+/** Generate JSON-LD BlogPosting Schema for SEO. */
 export function getBlogSchema(post: BlogPost) {
-	const authorName =
-		typeof post.metadata.author === 'string' ? post.metadata.author : post.metadata.author.name;
-
+	const url = absoluteUrl(`/blogs/${post.slug}`);
 	return {
-		'@context': 'https://schema.org',
-		'@type': 'Article',
-		'@id': `${SITE_CONFIG.url}/blogs/${post.slug}`,
+		'@type': 'BlogPosting',
+		'@id': `${url}#article`,
+		mainEntityOfPage: url,
 		headline: post.metadata.title,
 		description: post.metadata.description,
 		datePublished: post.metadata.date,
 		dateModified: post.metadata.updated ?? post.metadata.date,
-		image: post.image || undefined,
-		author: {
-			'@type': 'Person',
-			name: authorName
-		},
-		publisher: {
-			'@type': 'Organization',
-			name: SITE_CONFIG.name,
-			logo: SITE_CONFIG.publisher.logo
-		}
+		image: absoluteUrl(post.image || SITE_CONFIG.shareImage.path),
+		inLanguage: 'id',
+		author: PERSON_REF,
+		publisher: ORGANIZATION_REF
 	};
 }

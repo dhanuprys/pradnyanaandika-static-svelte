@@ -52,7 +52,6 @@ export function getHkiById(id: string): HkiRecord | undefined {
 /** Generate JSON-LD CreativeWork Schema for SEO */
 export function getHkiSchema(item: HkiRecord) {
 	return {
-		'@context': 'https://schema.org',
 		'@type': 'CreativeWork',
 		'@id': `${SITE_CONFIG.url}/portofolio#hki-${item.id}`,
 		name: item.title,

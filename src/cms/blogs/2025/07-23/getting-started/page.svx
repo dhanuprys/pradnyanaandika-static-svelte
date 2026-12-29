@@ -7,6 +7,7 @@ tags:
   - tutorial
   - getting-started
 draft: false
+noindex: true
 ---
 
 Welcome to the Pradnya blog! This post demonstrates all the markdown features available for writing blog posts.

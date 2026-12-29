@@ -1,6 +1,17 @@
-import type { EdtechInnovation, EdtechInnovationWithContent, InovasiMdsvexModule } from './types';
+import type {
+	EdtechInnovation,
+	EdtechInnovationWithContent,
+	InovasiMdsvexModule,
+	InovasiStatus
+} from './types';
 import { extractSlug, createSchemaAuthor } from '../utils';
 import { SITE_CONFIG } from '$cms/site';
+
+export const INOVASI_STATUS_LABELS: Record<InovasiStatus, string> = {
+	Production: 'Rilis',
+	Beta: 'Beta',
+	Prototype: 'Prototipe'
+};
 
 /** Get all EdTech innovations. */
 export function getAllInovasi(): EdtechInnovation[] {
@@ -46,7 +57,6 @@ export async function getInovasiById(id: string): Promise<EdtechInnovationWithCo
 /** Generate JSON-LD SoftwareApplication Schema for SEO. */
 export function getInovasiSchema(item: EdtechInnovation) {
 	return {
-		'@context': 'https://schema.org',
 		'@type': 'SoftwareApplication',
 		'@id': `${SITE_CONFIG.url}/portofolio#inovasi-${item.id}`,
 		name: item.title,

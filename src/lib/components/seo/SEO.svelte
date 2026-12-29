@@ -1,69 +1,68 @@
 <script lang="ts">
-	import { SITE_CONFIG } from '$cms/site';
+	import { absoluteUrl, SITE_CONFIG } from '$cms/site';
+	import JsonLd from './JsonLd.svelte';
 
 	interface Props {
-		title?: string;
-		description?: string;
-		canonical?: string;
-		type?: 'website' | 'article' | 'profile' | 'product';
+		title: string;
+		description: string;
+		/** Path of this page, such as `/about` */
+		path: string;
+		type?: 'website' | 'article' | 'profile';
+		/** Path or address of the sharing image */
 		image?: string;
-		author?: string;
 		publishedTime?: string;
 		modifiedTime?: string;
-		keywords?: string[];
-		jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+		/** Keeps the page out of search results */
+		noindex?: boolean;
+		jsonLd?: object[];
 	}
 
 	let {
-		title = SITE_CONFIG.defaultTitle,
-		description = SITE_CONFIG.description,
-		canonical,
+		title,
+		description,
+		path,
 		type = 'website',
-		image = SITE_CONFIG.defaultOgImage,
-		author = SITE_CONFIG.author.name,
+		image,
 		publishedTime,
 		modifiedTime,
-		keywords = SITE_CONFIG.keywords,
-		jsonLd
+		noindex = false,
+		jsonLd = []
 	}: Props = $props();
 
-	let fullTitle = $derived(
-		title.includes('Andika Academy') || title.includes('Pradnyana')
-			? title
-			: `${title} | ${SITE_CONFIG.name}`
+	// Search results cut titles off at about 60 characters, so the site name is
+	// only added when the whole title still fits
+	const suffix = ` | ${SITE_CONFIG.name}`;
+	const fullTitle = $derived(
+		title.includes(SITE_CONFIG.name) || title.length + suffix.length > 60 ? title : title + suffix
 	);
-
-	let formattedKeywords = $derived(keywords.join(', '));
-	let jsonLdScript = $derived(
-		jsonLd ? JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : null
-	);
+	const url = $derived(absoluteUrl(path));
 </script>
 
+<!-- Every page uses this once. The layout must not, or the tags would appear twice. -->
 <svelte:head>
-	<!-- Standard Title & Meta -->
 	<title>{fullTitle}</title>
 	<meta name="description" content={description} />
-	<meta name="keywords" content={formattedKeywords} />
-	<meta name="author" content={author} />
-	<meta name="robots" content="index, follow" />
-
-	<!-- Canonical Link -->
-	{#if canonical}
-		<link rel="canonical" href={canonical} />
+	{#if noindex}
+		<meta name="robots" content="noindex" />
+	{:else}
+		<meta name="robots" content="max-image-preview:large" />
 	{/if}
+	<link rel="canonical" href={url} />
 
-	<!-- Open Graph Meta Tags -->
 	<meta property="og:site_name" content={SITE_CONFIG.name} />
-	<meta property="og:type" content={type} />
-	<meta property="og:title" content={fullTitle} />
-	<meta property="og:description" content={description} />
-	<meta property="og:image" content={image} />
-	{#if canonical}
-		<meta property="og:url" content={canonical} />
-	{/if}
 	<meta property="og:locale" content="id_ID" />
-
-	<!-- Article specific Open Graph properties -->
+	<meta property="og:type" content={type} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={url} />
+	<meta property="og:image" content={absoluteUrl(image ?? SITE_CONFIG.shareImage.path)} />
+	{#if image}
+		<meta property="og:image:alt" content={title} />
+	{:else}
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={SITE_CONFIG.shareImage.alt} />
+	{/if}
 	{#if type === 'article'}
 		{#if publishedTime}
 			<meta property="article:published_time" content={publishedTime} />
@@ -71,18 +70,11 @@
 		{#if modifiedTime}
 			<meta property="article:modified_time" content={modifiedTime} />
 		{/if}
-		<meta property="article:author" content={author} />
 	{/if}
-
-	<!-- Twitter Card Meta Tags -->
+	<!-- X reads the rest from the og: tags above -->
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={fullTitle} />
-	<meta name="twitter:description" content={description} />
-	<meta name="twitter:image" content={image} />
-
-	<!-- JSON-LD Structured Data Injection -->
-	{#if jsonLdScript}
-		<!-- eslint-disable-next-line svelte/no-at-html-tags, @typescript-eslint/no-unused-expressions -->
-		{@html '<script type="application/ld+json">' + jsonLdScript + '</script>'}
-	{/if}
 </svelte:head>
+
+{#if jsonLd.length > 0}
+	<JsonLd items={jsonLd} />
+{/if}

@@ -1,80 +1,39 @@
-import { getAllPosts } from '$cms';
-import { getAllProducts } from '$cms';
-import { getAllInovasi } from '$cms/inovasi';
-import { SITE_CONFIG } from '$cms/site';
+import { getAllInovasi, getAllPosts, getAllProducts } from '$cms';
+import { absoluteUrl } from '$cms/site';
 
 export const prerender = true;
 
-const SITE_URL = SITE_CONFIG.url;
-
-/** Known static routes to include in the sitemap */
-const STATIC_ROUTES = ['/', '/about', '/blogs', '/contact', '/portofolio', '/store'];
+const PAGES = ['/', '/about', '/portofolio', '/store', '/blogs', '/contact'];
 
 export async function GET() {
-	const posts = await getAllPosts();
-	const products = await getAllProducts();
-	const inovasiList = getAllInovasi();
+	const [posts, products] = await Promise.all([getAllPosts(), getAllProducts()]);
 
-	const staticUrls = STATIC_ROUTES.map(
-		(route) => `
-	<url>
-		<loc>${SITE_URL}${route}</loc>
-		<changefreq>${route === '/' ? 'weekly' : 'monthly'}</changefreq>
-		<priority>${route === '/' ? '1.0' : '0.8'}</priority>
-	</url>`
-	).join('');
+	const entries: { path: string; updated?: string }[] = [
+		...PAGES.map((path) => ({ path })),
+		...posts
+			.filter((post) => !post.metadata.noindex)
+			.map((post) => ({
+				path: `/blogs/${post.slug}`,
+				updated: post.metadata.updated ?? post.metadata.date
+			})),
+		...products.map((product) => ({ path: `/store/${product.id}` })),
+		...getAllInovasi().map((item) => ({ path: `/portofolio/inovasi/${item.id}` }))
+	];
 
-	const postUrls = posts
+	// Google ignores priority and changefreq, so only real dates are listed
+	const urls = entries
 		.map(
-			(post) => `
-	<url>
-		<loc>${SITE_URL}/blogs/${post.slug}</loc>
-		<lastmod>${post.metadata.updated ?? post.metadata.date}</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.8</priority>
-	</url>`
+			({ path, updated }) =>
+				`\t<url><loc>${absoluteUrl(path)}</loc>${updated ? `<lastmod>${updated}</lastmod>` : ''}</url>`
 		)
-		.join('');
+		.join('\n');
 
-	const productUrls = products
-		.map(
-			(product) => `
-	<url>
-		<loc>${SITE_URL}/store/${product.id}</loc>
-		<changefreq>monthly</changefreq>
-		<priority>0.7</priority>
-	</url>`
-		)
-		.join('');
-
-	const inovasiUrls = inovasiList
-		.map(
-			(item) => `
-	<url>
-		<loc>${SITE_URL}/portofolio/inovasi/${item.id}</loc>
-		<changefreq>monthly</changefreq>
-		<priority>0.7</priority>
-	</url>`
-		)
-		.join('');
-
-	const sitemap = `<?xml version="1.0" encoding="UTF-8" ?>
-<urlset
-	xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-		http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"
->
-	${staticUrls}
-	${postUrls}
-	${productUrls}
-	${inovasiUrls}
-</urlset>`;
-
-	return new Response(sitemap.trim(), {
-		headers: {
-			'Content-Type': 'application/xml',
-			'Cache-Control': 'max-age=0, s-maxage=3600'
-		}
-	});
+	return new Response(
+		`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`,
+		{ headers: { 'Content-Type': 'application/xml' } }
+	);
 }

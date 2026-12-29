@@ -1,5 +1,5 @@
 import type { Product } from '../types';
-import coverImg from './cover.png';
+import coverImg from './cover.jpg';
 
 export const product: Omit<Product, 'id'> = {
 	name: 'Video Course: SPSS & SmartPLS Masterclass',
@@ -36,8 +36,6 @@ export const product: Omit<Product, 'id'> = {
 		language: 'Bahasa Indonesia & English'
 	},
 	stock: 100,
-	rating: 5.0,
-	reviewsCount: 78,
 	isFeatured: true,
 	isPopular: true,
 	tags: ['video', 'course', 'spss', 'smartpls', 'quantitative', 'statistics']

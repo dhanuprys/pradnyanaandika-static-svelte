@@ -1,5 +1,5 @@
 import type { Product } from '../types';
-import coverImg from './cover.png';
+import coverImg from './cover.jpg';
 
 export const product: Omit<Product, 'id'> = {
 	name: 'E-Modul: Panduan Penelitian Kualitatif',
@@ -37,8 +37,6 @@ export const product: Omit<Product, 'id'> = {
 		language: 'Bahasa Indonesia'
 	},
 	stock: 999,
-	rating: 5.0,
-	reviewsCount: 128,
 	isFeatured: true,
 	isPopular: true,
 	tags: ['modul', 'kualitatif', 'wawancara', 'analisis-tematik', 'buku']

@@ -30,12 +30,12 @@ class Cart {
 		}
 	}
 
-	add(item: Omit<CartItem, 'quantity'>) {
+	add(item: Omit<CartItem, 'quantity'>, quantity = 1) {
 		const existing = this.items.find((i) => i.id === item.id);
 		if (existing) {
-			existing.quantity += 1;
+			existing.quantity += quantity;
 		} else {
-			this.items.push({ ...item, quantity: 1 });
+			this.items.push({ ...item, quantity });
 		}
 		this.save();
 	}

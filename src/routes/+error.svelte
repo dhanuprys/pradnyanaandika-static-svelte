@@ -1,38 +1,28 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
+	import Button from '$lib/components/ui/Button.svelte';
+	import PageIntro from '$lib/components/ui/PageIntro.svelte';
+
+	const isMissing = $derived(page.status === 404);
+	const title = $derived(isMissing ? 'Halaman tidak ditemukan' : 'Terjadi kesalahan');
 </script>
 
 <svelte:head>
-	<title>{$page.status} | Pradnya</title>
+	<title>{title} | Andika Academy</title>
+	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<main class="grid h-screen min-h-full place-items-center bg-gray-900 px-6 py-24 sm:py-32 lg:px-8">
-	<div class="text-center">
-		<p class="text-base font-semibold text-primary-500">{$page.status}</p>
-		<h1 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-			{#if $page.status === 404}
-				Page not found
-			{:else}
-				Something went wrong
-			{/if}
-		</h1>
-		<p class="mt-6 text-base leading-7 text-gray-400">
-			{$page.error?.message || "Sorry, we couldn't find the page you're looking for."}
-		</p>
-		<div class="mt-10 flex items-center justify-center gap-x-6">
-			<a
-				href={resolve('/')}
-				class="rounded-md bg-primary-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-500 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-			>
-				Go back home
-			</a>
-			<a
-				href={resolve('/store')}
-				class="text-sm font-semibold text-white transition-colors hover:text-gray-300"
-			>
-				Browse store <span aria-hidden="true">&rarr;</span>
-			</a>
+<div class="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 lg:px-8 lg:pb-32">
+	<PageIntro
+		{title}
+		lead={isMissing
+			? 'Alamatnya mungkin salah ketik, atau halamannya sudah dipindahkan.'
+			: 'Halaman ini gagal dimuat. Coba muat ulang beberapa saat lagi.'}
+	>
+		<div class="mt-9 flex flex-wrap items-center gap-4">
+			<Button href={resolve('/')}>Kembali ke beranda</Button>
+			<Button variant="text" href={resolve('/contact')}>Hubungi Andika</Button>
 		</div>
-	</div>
-</main>
+	</PageIntro>
+</div>

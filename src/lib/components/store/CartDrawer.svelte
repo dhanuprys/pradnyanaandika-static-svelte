@@ -1,169 +1,141 @@
 <script lang="ts">
-	import { X, Trash2, ShoppingBag, ArrowRight } from '@lucide/svelte';
-	import { slide, fade } from 'svelte/transition';
+	import { Minus, Plus, X } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
+	import { getProductCategory } from '$cms';
+	import { SITE_CONFIG } from '$cms/site';
+	import ProductTile from '$lib/components/store/ProductTile.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
+	import { formatPrice } from '$lib/format';
 	import { cart } from '$lib/stores/cart.svelte';
-	import { toast } from 'svelte-sonner';
+	import { closeDrawer, openDrawer } from '$lib/motion';
 
-	interface Props {
-		isOpen: boolean;
-		onClose: () => void;
+	let { isOpen, onClose }: { isOpen: boolean; onClose: () => void } = $props();
+
+	const total = $derived(formatPrice(cart.totalPrice));
+
+	// A native modal keeps focus inside, closes with Escape and restores focus after
+	function openAsModal(dialog: HTMLDialogElement) {
+		dialog.showModal();
+		openDrawer(dialog);
+		const closeFromBackdrop = (event: MouseEvent) => {
+			if (event.target === dialog) dismiss(dialog);
+		};
+		dialog.addEventListener('click', closeFromBackdrop);
+		return () => dialog.removeEventListener('click', closeFromBackdrop);
 	}
 
-	let { isOpen, onClose }: Props = $props();
-
-	function removeItem(id: string, name: string) {
-		cart.remove(id);
-		toast.info('Item dihapus', {
-			description: `${name} telah dihapus dari keranjang.`
-		});
+	async function dismiss(dialog: HTMLDialogElement) {
+		await closeDrawer(dialog);
+		dialog.close();
 	}
 
-	function updateQuantity(id: string, delta: number) {
-		cart.updateQuantity(id, delta);
+	function dismissFromButton(event: Event) {
+		const dialog = (event.currentTarget as HTMLElement).closest('dialog');
+		if (dialog) dismiss(dialog);
 	}
 
-	let formattedTotal = $derived(
-		new Intl.NumberFormat('id-ID', {
-			style: 'currency',
-			currency: 'IDR',
-			maximumFractionDigits: 0
-		}).format(cart.totalPrice)
-	);
+	// Escape asks to close; let the drawer slide out first
+	function dismissOnEscape(event: Event & { currentTarget: HTMLDialogElement }) {
+		event.preventDefault();
+		dismiss(event.currentTarget);
+	}
 
 	function checkoutViaWhatsApp() {
-		if (cart.items.length === 0) return;
-		const summary = cart.items.map((item) => `- ${item.name} (${item.quantity}x)`).join('%0A');
-		const message = `Halo Andika, saya berminat untuk membeli produk berikut:%0A%0A${summary}%0A%0ATotal: ${formattedTotal}%0A%0AMohon instruksi pembayarannya.`;
-		const waUrl = `https://wa.me/6281338005074?text=${message}`;
-		if (typeof window !== 'undefined') {
-			window.open(waUrl, '_blank');
-		}
+		const summary = cart.items.map((item) => `- ${item.name} (${item.quantity}x)`).join('\n');
+		const message = `Halo Andika, saya berminat untuk membeli produk berikut:\n\n${summary}\n\nTotal: ${total}\n\nMohon instruksi pembayarannya.`;
+		window.open(`${SITE_CONFIG.contact.whatsappUrl}?text=${encodeURIComponent(message)}`, '_blank');
 	}
+
+	const stepperClass =
+		'flex h-11 w-11 items-center justify-center transition-colors hover:text-blue disabled:opacity-40';
 </script>
 
 {#if isOpen}
-	<!-- Backdrop -->
-	<!-- svelte-ignore a11y_click_events_have_key_events -->
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div
-		transition:fade={{ duration: 200 }}
-		onclick={onClose}
-		class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs"
-	></div>
-
-	<!-- Slide Panel -->
-	<div
-		transition:slide={{ duration: 300, axis: 'x' }}
-		class="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white shadow-2xl"
+	<dialog
+		{@attach openAsModal}
+		oncancel={dismissOnEscape}
+		onclose={onClose}
+		aria-labelledby="judul-keranjang"
+		class="fixed inset-y-0 right-0 left-auto h-dvh max-h-none w-full max-w-md bg-paper text-ink shadow-xl backdrop:bg-[rgb(14_17_22/var(--shade,0.4))]"
 	>
-		<!-- Header -->
-		<div class="flex items-center justify-between border-b border-gray-100 p-5">
-			<div class="flex items-center gap-2">
-				<ShoppingBag class="h-5 w-5 text-blue-600" />
-				<h2 class="text-lg font-bold text-slate-900">Keranjang Belanja</h2>
-				<span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold text-blue-700">
-					{cart.totalItems}
-				</span>
+		<!-- On a phone held sideways there is no room for a fixed total, so everything scrolls -->
+		<div class="flex h-full flex-col [@media(height<30rem)]:overflow-y-auto">
+			<div class="flex items-center justify-between py-4 pr-4 pl-6">
+				<h2 id="judul-keranjang" class="text-2xl font-medium">Keranjang</h2>
+				<button
+					type="button"
+					onclick={dismissFromButton}
+					aria-label="Tutup keranjang"
+					class="flex h-11 w-11 items-center justify-center transition-colors hover:text-blue"
+				>
+					<X class="h-6 w-6" />
+				</button>
 			</div>
-			<button
-				onclick={onClose}
-				aria-label="Tutup keranjang"
-				class="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 active:scale-95"
-			>
-				<X class="h-5 w-5" />
-			</button>
-		</div>
 
-		<!-- Body Items List -->
-		<div class="flex-1 space-y-4 overflow-y-auto p-5">
 			{#if cart.items.length === 0}
-				<div class="flex h-64 flex-col items-center justify-center text-center">
-					<ShoppingBag class="mb-3 h-16 w-16 text-slate-300" />
-					<p class="text-sm font-bold text-slate-700">Keranjang Anda Kosong</p>
-					<p class="mt-1 mb-4 text-xs text-slate-500">
-						Jelajahi Academy Store untuk menemukan modul & produk pilihan.
-					</p>
-					<a
-						href={resolve('/store')}
-						onclick={onClose}
-						class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-700 active:scale-95"
+				<div class="px-6 pt-10">
+					<p class="text-xl font-medium">Keranjang Anda masih kosong.</p>
+					<p class="mt-2 text-ink-soft">Pilih modul, template, atau kursus dari store.</p>
+					<Button href={resolve('/store')} onclick={dismissFromButton} class="mt-6"
+						>Buka store</Button
 					>
-						Lihat Produk Store
-					</a>
 				</div>
 			{:else}
-				{#each cart.items as item (item.id)}
-					<div class="flex gap-4 rounded-2xl border border-gray-100 bg-slate-50/50 p-3.5 shadow-xs">
-						<img
-							src={item.image}
-							alt={item.name}
-							class="h-20 w-20 shrink-0 rounded-xl border border-gray-100 object-cover"
-						/>
-						<div class="flex flex-1 flex-col justify-between">
-							<div class="flex items-start justify-between gap-2">
-								<h3 class="line-clamp-2 text-xs leading-tight font-bold text-slate-900">
-									{item.name}
-								</h3>
-								<button
-									onclick={() => removeItem(item.id, item.name)}
-									aria-label={`Hapus ${item.name} dari keranjang`}
-									class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 active:scale-95"
-								>
-									<Trash2 class="h-4 w-4" />
-								</button>
-							</div>
-
-							<div class="mt-2 flex items-center justify-between">
-								<span class="text-xs font-bold text-blue-600">
-									{new Intl.NumberFormat('id-ID', {
-										style: 'currency',
-										currency: 'IDR',
-										maximumFractionDigits: 0
-									}).format(item.price)}
-								</span>
-
-								<div class="flex items-center rounded-lg border border-gray-200 bg-white shadow-2xs">
+				<ul
+					class="flex-1 overflow-y-auto px-6 [@media(height<30rem)]:flex-none [@media(height<30rem)]:overflow-visible"
+				>
+					{#each cart.items as item (item.id)}
+						<li class="grid grid-cols-[6rem_minmax(0,1fr)] gap-5 border-t border-rule py-6">
+							<ProductTile title={item.name} category={getProductCategory(item.id)} />
+							<div>
+								<h3 class="leading-snug font-medium">{item.name}</h3>
+								<p class="mt-1 text-ink-soft">{formatPrice(item.price)}</p>
+								<div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+									<div class="flex items-center rounded-lg bg-mist">
+										<button
+											type="button"
+											onclick={() => cart.updateQuantity(item.id, -1)}
+											disabled={item.quantity === 1}
+											aria-label={`Kurangi jumlah ${item.name}`}
+											class={stepperClass}
+										>
+											<Minus class="h-4 w-4" />
+										</button>
+										<span class="min-w-6 text-center font-medium tabular-nums">{item.quantity}</span
+										>
+										<button
+											type="button"
+											onclick={() => cart.updateQuantity(item.id, 1)}
+											aria-label={`Tambah jumlah ${item.name}`}
+											class={stepperClass}
+										>
+											<Plus class="h-4 w-4" />
+										</button>
+									</div>
 									<button
-										onclick={() => updateQuantity(item.id, -1)}
-										aria-label="Kurangi jumlah"
-										class="flex h-8 w-8 items-center justify-center rounded-l-lg text-xs font-bold text-slate-600 hover:bg-slate-100 active:scale-90"
+										type="button"
+										onclick={() => cart.remove(item.id)}
+										aria-label={`Hapus ${item.name} dari keranjang`}
+										class="min-h-11 text-ink-soft transition-colors hover:text-ink"
 									>
-										-
-									</button>
-									<span class="min-w-[28px] text-center text-xs font-bold text-slate-800">{item.quantity}</span>
-									<button
-										onclick={() => updateQuantity(item.id, 1)}
-										aria-label="Tambah jumlah"
-										class="flex h-8 w-8 items-center justify-center rounded-r-lg text-xs font-bold text-slate-600 hover:bg-slate-100 active:scale-90"
-									>
-										+
+										Hapus
 									</button>
 								</div>
 							</div>
-						</div>
-					</div>
-				{/each}
+						</li>
+					{/each}
+				</ul>
+				<div class="border-t border-rule px-6 py-6">
+					<p class="flex items-baseline justify-between">
+						<span>Total</span>
+						<span class="text-2xl font-medium tracking-tight">{total}</span>
+					</p>
+					<Button onclick={checkoutViaWhatsApp} class="mt-5 w-full">Checkout via WhatsApp</Button>
+					<p class="mt-3 text-sm text-ink-soft">
+						Instruksi pembayaran dikirim lewat WhatsApp setelah pesanan diterima.
+					</p>
+				</div>
 			{/if}
 		</div>
-
-		<!-- Footer Total & Checkout Button -->
-		{#if cart.items.length > 0}
-			<div class="space-y-4 border-t border-gray-100 bg-slate-50/50 p-5">
-				<div class="flex items-center justify-between">
-					<span class="text-xs font-bold tracking-wider text-slate-500 uppercase"
-						>Total Pembayaran</span
-					>
-					<span class="text-lg font-extrabold text-slate-900">{formattedTotal}</span>
-				</div>
-
-				<button
-					onclick={checkoutViaWhatsApp}
-					class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-emerald-700 active:scale-95"
-				>
-					Checkout via WhatsApp <ArrowRight class="h-4 w-4" />
-				</button>
-			</div>
-		{/if}
-	</div>
+	</dialog>
 {/if}
