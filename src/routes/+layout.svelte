@@ -3,18 +3,17 @@
 	import { onNavigate, afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { enterPage, leavePage, pagePart } from '$lib/motion';
-	import favicon from '$lib/assets/favicon.svg';
+	import fontUrl from '$lib/assets/fonts/hanken-grotesk-latin.woff2';
 	import Header from '$lib/components/layout/Header.svelte';
 	import Footer from '$lib/components/layout/Footer.svelte';
 	import { Toaster } from 'svelte-sonner';
 
-	import SEO from '$lib/components/seo/SEO.svelte';
+	import JsonLd from '$lib/components/seo/JsonLd.svelte';
 	import { getPersonSchema, getOrganizationSchema } from '$cms/site';
 
 	import ScrollToTop from '$lib/components/ui/ScrollToTop.svelte';
 
 	let { children } = $props();
-	const baseSchemas = [getPersonSchema(), getOrganizationSchema()];
 
 	onNavigate(async ({ from, to }) => {
 		if (from?.url.pathname === to?.url.pathname) return;
@@ -30,8 +29,10 @@
 	});
 </script>
 
-<SEO jsonLd={baseSchemas} />
-<svelte:head><link rel="icon" href={favicon} /></svelte:head>
+<svelte:head>
+	<link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+</svelte:head>
+<JsonLd items={[getPersonSchema(), getOrganizationSchema()]} />
 
 <div class="relative flex min-h-screen w-full flex-col bg-paper font-sans text-ink">
 	<Header />

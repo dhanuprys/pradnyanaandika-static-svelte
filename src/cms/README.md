@@ -48,7 +48,7 @@ These collections use `mdsvex` to render markdown and parse YAML frontmatter.
 2. Create a `page.svx` file inside that folder
 3. Define the YAML frontmatter at the top (title, date, description, etc.)
 4. Write your content in Markdown below the frontmatter
-5. Add a `cover.png` image inside the same folder (it will be automatically imported)
+5. Add a `cover.jpg` image inside the same folder (it will be automatically imported)
 
 ### Pattern C: Module Collections (Products)
 
@@ -56,7 +56,7 @@ Products are complex TS objects grouped in folders (for colocation of assets).
 
 1. Create a new folder in `src/cms/products/` (the folder name becomes the `slug`/`id`)
 2. Add an `index.ts` file inside the new folder exporting a `product` object
-3. Add any assets (like `cover.png`) in the same folder and import them into `index.ts`
+3. Add any assets (like `cover.jpg`) in the same folder and import them into `index.ts`
 
 ---
 

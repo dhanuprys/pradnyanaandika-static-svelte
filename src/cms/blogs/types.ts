@@ -42,6 +42,8 @@ export interface BlogFrontmatter {
 	relatedProductIds?: string[];
 	/** Whether this is a draft (hidden in production, visible in dev) */
 	draft?: boolean;
+	/** Keeps the post out of search results, the sitemap and the feed */
+	noindex?: boolean;
 	/** Override the default <title> tag for SEO */
 	seoTitle?: string;
 	/** Override the default meta description for SEO */

@@ -1,14 +1,15 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { SITE_CONFIG } from '$cms/site';
+	import { getBlogSchema } from '$cms';
+	import { getBreadcrumbSchema, SITE_CONFIG } from '$cms/site';
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import BackLink from '$lib/components/ui/BackLink.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import ProductCard from '$lib/components/ui/ProductCard.svelte';
 	import { formatDate, formatPrice } from '$lib/format';
 	import type { PageProps } from './$types';
-	import { intro, reveal } from '$lib/motion';
+	import { reveal } from '$lib/motion';
 
 	let { data }: PageProps = $props();
 
@@ -25,53 +26,30 @@
 		}
 		setTimeout(() => (copyLabel = 'Salin tautan'), 2000);
 	}
-
-	const articleSchema = $derived({
-		'@context': 'https://schema.org',
-		'@type': 'BlogPosting',
-		'@id': `${SITE_CONFIG.url}/blogs/${data.slug}#article`,
-		headline: data.metadata.title,
-		description: data.metadata.description,
-		datePublished: data.metadata.date,
-		dateModified: data.metadata.updated ?? data.metadata.date,
-		image: data.image || data.metadata.ogImage || SITE_CONFIG.defaultOgImage,
-		author: {
-			'@type': 'Person',
-			name: SITE_CONFIG.author.name,
-			url: `${SITE_CONFIG.url}/about`
-		},
-		publisher: {
-			'@type': 'Organization',
-			name: SITE_CONFIG.name,
-			url: SITE_CONFIG.url,
-			logo: {
-				'@type': 'ImageObject',
-				url: SITE_CONFIG.publisher.logo
-			}
-		},
-		mainEntityOfPage: {
-			'@type': 'WebPage',
-			'@id': `${SITE_CONFIG.url}/blogs/${data.slug}`
-		}
-	});
 </script>
 
 <SEO
-	title="{data.metadata.title} | I Ketut Andika Pradnyana"
-	description={data.metadata.description}
-	canonical="{SITE_CONFIG.url}/blogs/{data.slug}"
+	title={data.metadata.seoTitle ?? data.metadata.title}
+	description={data.metadata.seoDescription ?? data.metadata.description}
+	path="/blogs/{data.slug}"
 	type="article"
-	image={data.image || data.metadata.ogImage || SITE_CONFIG.defaultOgImage}
+	image={data.metadata.ogImage ?? (data.image || undefined)}
 	publishedTime={data.metadata.date}
 	modifiedTime={data.metadata.updated}
-	keywords={[...SITE_CONFIG.keywords, ...(data.metadata.tags ?? [])]}
-	jsonLd={articleSchema}
+	noindex={data.metadata.noindex}
+	jsonLd={[
+		getBlogSchema(data),
+		getBreadcrumbSchema([
+			{ name: 'Blog', path: '/blogs' },
+			{ name: data.metadata.title, path: `/blogs/${data.slug}` }
+		])
+	]}
 />
 
 <div class="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 lg:px-8 lg:pb-32">
 	<BackLink href={resolve('/blogs')}>Semua tulisan</BackLink>
 
-	<article {@attach intro} data-motion data-hero class="mx-auto max-w-[44rem] pt-14 lg:pt-20">
+	<article data-hero class="mx-auto max-w-[44rem] pt-14 lg:pt-20">
 		<header>
 			{#if data.metadata.draft}
 				<p class="mb-6 rounded-lg bg-mist px-4 py-3">Draf. Belum tampil di situs publik.</p>

@@ -10,6 +10,7 @@
 
 <svelte:head>
 	<title>{title} | Andika Academy</title>
+	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <div class="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 lg:px-8 lg:pb-32">

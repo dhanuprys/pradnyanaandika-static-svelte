@@ -52,9 +52,9 @@
 </script>
 
 <SEO
-	title="Hubungi I Ketut Andika Pradnyana | Andika Academy"
-	description="Layanan konsultasi & kontak resmi I Ketut Andika Pradnyana, S.Pd., M.Pd. Bimbingan riset, konsultasi instansi, pelatihan AI Education, & pengajuan kerjasama."
-	canonical="{SITE_CONFIG.url}/contact"
+	title="Hubungi Andika Pradnyana"
+	description="Hubungi I Ketut Andika Pradnyana lewat WhatsApp untuk kolaborasi penelitian, undangan pelatihan atau webinar, dan pertanyaan tentang produk."
+	path="/contact"
 />
 
 <div class="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 lg:px-8 lg:pb-32">

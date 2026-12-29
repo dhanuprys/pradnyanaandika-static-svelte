@@ -1,6 +1,10 @@
 import { error } from '@sveltejs/kit';
-import { getInovasiById } from '$cms';
-import type { PageLoad } from './$types';
+import { getAllInovasi, getInovasiById } from '$cms';
+import type { EntryGenerator, PageLoad } from './$types';
+
+export const prerender = true;
+
+export const entries: EntryGenerator = () => getAllInovasi().map(({ id }) => ({ inovasiId: id }));
 
 export const load: PageLoad = async ({ params }) => {
 	try {

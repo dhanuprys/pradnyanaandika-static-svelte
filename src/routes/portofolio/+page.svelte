@@ -13,7 +13,7 @@
 		getResearchSchema,
 		INOVASI_STATUS_LABELS
 	} from '$cms';
-	import { ACADEMIC_PROFILES, SITE_CONFIG } from '$cms/site';
+	import { ACADEMIC_PROFILES } from '$cms/site';
 	import type { RiceStage } from '$lib/components/art/RicePlant.svelte';
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
@@ -127,9 +127,9 @@
 </script>
 
 <SEO
-	title="Portofolio Karya & Inovasi | I Ketut Andika Pradnyana"
-	description="Portofolio lengkap karya penelitian, publikasi Scopus, HKI, pengabdian masyarakat, & inovasi AI/VR I Ketut Andika Pradnyana."
-	canonical="{SITE_CONFIG.url}/portofolio"
+	title="Portofolio Penelitian dan Inovasi"
+	description="Penelitian, publikasi, inovasi, hak kekayaan intelektual, dan pengabdian I Ketut Andika Pradnyana tentang AI, virtual reality, dan teknologi pembelajaran."
+	path="/portofolio"
 	jsonLd={pageSchemas}
 />
 

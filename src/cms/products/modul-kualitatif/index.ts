@@ -1,5 +1,5 @@
 import type { Product } from '../types';
-import coverImg from './cover.png';
+import coverImg from './cover.jpg';
 
 export const product: Omit<Product, 'id'> = {
 	name: 'E-Modul: Panduan Penelitian Kualitatif',

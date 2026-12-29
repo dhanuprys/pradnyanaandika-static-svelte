@@ -81,7 +81,7 @@ export const reveal: Attachment<HTMLElement> = (node) => {
 /** Draws an illustration: lines are traced, then filled shapes appear */
 export const draw: Attachment<SVGSVGElement> = (svg) => {
 	takeOver(svg);
-	// Cart tiles and page openings stay calm
+	// Cart tiles and page openings (faded in by the stylesheet) stay calm
 	if (prefersStillness() || svg.closest('dialog, [data-hero]')) return;
 
 	const timeline = gsap.timeline({ paused: true });
@@ -137,23 +137,6 @@ export const grow: Attachment<SVGSVGElement> = (svg) => {
 		stop();
 		timeline.kill();
 	};
-};
-
-// --- Page openings ---------------------------------------------------------------------
-
-/**
- * The top of a page only fades in, as one piece. Mark it with `data-hero` as well, so the
- * illustrations inside it stay still.
- */
-export const intro: Attachment<HTMLElement> = (node) => {
-	takeOver(node);
-	if (prefersStillness()) return;
-	const tween = gsap.fromTo(
-		node,
-		{ opacity: 0 },
-		{ opacity: 1, duration: 0.6, ease: 'power1.out', clearProps: 'opacity' }
-	);
-	return () => tween.kill();
 };
 
 // --- Moving between pages --------------------------------------------------------------

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { BLOG_CATEGORY_LABELS } from '$cms';
-	import { SITE_CONFIG } from '$cms/site';
 	import FieldArt from '$lib/components/art/FieldArt.svelte';
 	import PostList from '$lib/components/blog/PostList.svelte';
 	import SEO from '$lib/components/seo/SEO.svelte';
@@ -45,9 +44,9 @@
 </script>
 
 <SEO
-	title="Blog & Artikel Edukasi | I Ketut Andika Pradnyana"
-	description="Kumpulan artikel edukator & panduan praktis I Ketut Andika Pradnyana seputar AI Education, VR Learning, Strategi Publikasi Scopus, dan Analisis Data."
-	canonical="{SITE_CONFIG.url}/blogs"
+	title="Panduan Skripsi dan Analisis Data"
+	description="Tulisan praktis I Ketut Andika Pradnyana tentang skripsi, uji statistik, research gap, penulisan ilmiah, dan teknologi pembelajaran."
+	path="/blogs"
 />
 
 <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -61,13 +60,17 @@
 	</PageIntro>
 
 	<section class="pt-12 lg:pt-16" aria-label="Daftar tulisan">
-		<div {@attach reveal} data-motion class="mb-10 flex flex-wrap items-end justify-between gap-6">
+		<search
+			{@attach reveal}
+			data-motion
+			class="mb-10 flex flex-wrap items-end justify-between gap-6"
+		>
 			<FilterBar label="Saring topik" options={filters} bind:value={category} />
 			<label class="w-full sm:w-72">
 				<span class="mb-1.5 block font-medium">Cari tulisan</span>
 				<input type="search" bind:value={query} class="field" />
 			</label>
-		</div>
+		</search>
 
 		<p class="sr-only" role="status">{posts.length} tulisan ditemukan</p>
 

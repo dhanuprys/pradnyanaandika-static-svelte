@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { aboutConfig } from '$cms/pages';
-	import { ACADEMIC_PROFILES, getPersonSchema, SITE_CONFIG } from '$cms/site';
-	import poseImg from '$lib/assets/images/pose.png';
+	import { absoluteUrl, ACADEMIC_PROFILES, PERSON_REF, SITE_CONFIG } from '$cms/site';
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import ContactPanel from '$lib/components/ui/ContactPanel.svelte';
+	import Portrait from '$lib/components/ui/Portrait.svelte';
 	import SplitSection from '$lib/components/ui/SplitSection.svelte';
 	import WorkList from '$lib/components/ui/WorkList.svelte';
 	import { splitYear } from '$lib/format';
-	import { intro, reveal } from '$lib/motion';
+	import { reveal } from '$lib/motion';
 
 	const sections = [
 		{ title: 'Pendidikan', stage: 'root', items: aboutConfig.education.map(fromTimeline) },
@@ -37,30 +37,24 @@
 	}
 
 	const profileSchema = {
-		'@context': 'https://schema.org',
 		'@type': 'ProfilePage',
-		'@id': `${SITE_CONFIG.url}/about`,
-		name: 'Profil & Biografi I Ketut Andika Pradnyana, S.Pd., M.Pd.',
-		url: `${SITE_CONFIG.url}/about`,
-		mainEntity: getPersonSchema()
+		'@id': absoluteUrl('/about'),
+		url: absoluteUrl('/about'),
+		inLanguage: 'id',
+		mainEntity: PERSON_REF
 	};
 </script>
 
 <SEO
-	title="Profil I Ketut Andika Pradnyana, S.Pd., M.Pd. | Andika Academy"
-	description="Biografi lengkap, riwayat pendidikan, publikasi ilmiah Scopus, sertifikasi, & prestasi I Ketut Andika Pradnyana, S.Pd., M.Pd. Pakar Teknopedagogi & AI Education."
-	canonical="{SITE_CONFIG.url}/about"
+	title="Tentang I Ketut Andika Pradnyana"
+	description="Profil I Ketut Andika Pradnyana, S.Pd., M.Pd.: pendidikan, pengalaman mengajar di Universitas Pendidikan Ganesha, sertifikasi, dan penghargaan."
+	path="/about"
 	type="profile"
-	jsonLd={profileSchema}
+	jsonLd={[profileSchema]}
 />
 
 <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-	<section
-		{@attach intro}
-		data-motion
-		data-hero
-		class="grid items-center gap-12 pt-14 lg:grid-cols-2 lg:gap-16 lg:pt-8"
-	>
+	<section data-hero class="grid items-center gap-12 pt-14 lg:grid-cols-2 lg:gap-16 lg:pt-8">
 		<div>
 			<h1
 				class="text-5xl leading-[1.02] font-medium tracking-[-0.04em] sm:text-7xl lg:text-[4.25rem] xl:text-[5rem]"
@@ -78,12 +72,8 @@
 			</div>
 		</div>
 		<div class="relative h-[26rem] overflow-hidden rounded-xl bg-mist sm:h-[36rem] lg:h-[42rem]">
-			<img
-				src={poseImg}
-				alt={SITE_CONFIG.author.shortName}
-				width="1021"
-				height="1540"
-				fetchpriority="high"
+			<Portrait
+				sizes="(min-width: 64rem) 50rem, (min-width: 40rem) 46rem, 30rem"
 				class="absolute top-8 left-1/2 h-auto w-[30rem] max-w-none -translate-x-1/2 sm:top-12 sm:w-[46rem] lg:w-[50rem]"
 			/>
 		</div>

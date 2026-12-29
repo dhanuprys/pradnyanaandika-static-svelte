@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { intro } from '$lib/motion';
 
 	let {
 		title,
@@ -11,8 +10,6 @@
 </script>
 
 <header
-	{@attach intro}
-	data-motion
 	data-hero
 	class={['pt-14 lg:pt-20', art && 'grid items-end gap-10 lg:grid-cols-2 lg:gap-16']}
 >

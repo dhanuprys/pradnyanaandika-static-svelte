@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { PRODUCT_CATEGORY_LABELS } from '$cms';
-	import { SITE_CONFIG } from '$cms/site';
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import ContactPanel from '$lib/components/ui/ContactPanel.svelte';
@@ -64,9 +63,9 @@
 </script>
 
 <SEO
-	title="Academy Store - Modul, E-Book & Tools | I Ketut Andika Pradnyana"
-	description="Toko resmi Andika Academy oleh I Ketut Andika Pradnyana. Modul pelatihan AI, e-book metodologi penelitian, template data analisis, & instrumen publikasi Scopus."
-	canonical="{SITE_CONFIG.url}/store"
+	title="Modul, Template, dan Kursus Penelitian"
+	description="Modul penelitian kualitatif, template skripsi dan tesis, kursus SPSS dan SmartPLS, serta rekaman webinar penulisan ilmiah dari Andika Academy."
+	path="/store"
 />
 
 <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -76,7 +75,7 @@
 	/>
 
 	<section class="pt-12 lg:pt-16" aria-label="Katalog produk">
-		<div {@attach reveal} data-motion class="flex flex-wrap items-end justify-between gap-6">
+		<search {@attach reveal} data-motion class="flex flex-wrap items-end justify-between gap-6">
 			<FilterBar label="Saring kategori" options={filters} bind:value={category} />
 			<div class="flex w-full flex-wrap gap-4 sm:w-auto">
 				<label class="grow">
@@ -92,7 +91,7 @@
 					</select>
 				</label>
 			</div>
-		</div>
+		</search>
 
 		<p class="sr-only" role="status">{products.length} produk ditampilkan</p>
 

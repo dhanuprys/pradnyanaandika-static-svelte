@@ -1,9 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { getFeaturedResearch } from '$cms';
-	import { ACADEMIC_PROFILES, SITE_CONFIG } from '$cms/site';
+	import { ACADEMIC_PROFILES, getWebsiteSchema, SITE_CONFIG } from '$cms/site';
 	import FieldArt from '$lib/components/art/FieldArt.svelte';
-	import poseImg from '$lib/assets/images/pose.png';
 	import PostList from '$lib/components/blog/PostList.svelte';
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import AcademicProfiles from '$lib/components/ui/AcademicProfiles.svelte';
@@ -11,11 +10,12 @@
 	import ContactPanel from '$lib/components/ui/ContactPanel.svelte';
 	import ProductCard from '$lib/components/ui/ProductCard.svelte';
 	import RiceField from '$lib/components/ui/RiceField.svelte';
+	import Portrait from '$lib/components/ui/Portrait.svelte';
 	import SplitSection from '$lib/components/ui/SplitSection.svelte';
 	import WorkList from '$lib/components/ui/WorkList.svelte';
 	import { formatPrice, splitYear } from '$lib/format';
 	import type { PageData } from './$types';
-	import { intro, reveal } from '$lib/motion';
+	import { reveal } from '$lib/motion';
 
 	let { data }: { data: PageData } = $props();
 
@@ -57,18 +57,14 @@
 </script>
 
 <SEO
-	title="I Ketut Andika Pradnyana | Andika Academy - AI Education, VR & Scopus"
-	description="Situs resmi I Ketut Andika Pradnyana, S.Pd., M.Pd. & Andika Academy. Center of Excellence dalam AI Education, VR Learning, Publikasi Jurnal Scopus, & Metodologi Penelitian."
-	canonical="{SITE_CONFIG.url}/"
+	title="I Ketut Andika Pradnyana | Dosen dan Peneliti AI Pendidikan"
+	description={SITE_CONFIG.description}
+	path="/"
+	jsonLd={[getWebsiteSchema()]}
 />
 
 <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-	<section
-		{@attach intro}
-		data-motion
-		data-hero
-		class="grid items-center gap-12 pt-14 lg:grid-cols-2 lg:gap-16 lg:pt-8"
-	>
+	<section data-hero class="grid items-center gap-12 pt-14 lg:grid-cols-2 lg:gap-16 lg:pt-8">
 		<div>
 			<h1
 				class="text-5xl leading-[1.02] font-medium tracking-[-0.04em] sm:text-7xl lg:text-[4.25rem] xl:text-[5rem]"
@@ -90,12 +86,8 @@
 		<div
 			class="relative h-[26rem] overflow-hidden rounded-xl bg-blue-pale sm:h-[36rem] lg:h-[42rem]"
 		>
-			<img
-				src={poseImg}
-				alt="I Ketut Andika Pradnyana"
-				width="1021"
-				height="1540"
-				fetchpriority="high"
+			<Portrait
+				sizes="(min-width: 64rem) 32rem, (min-width: 40rem) 29rem, 20rem"
 				class="absolute top-8 left-1/2 h-auto w-80 max-w-none -translate-x-1/2 sm:top-12 sm:w-[29rem] lg:w-[32rem]"
 			/>
 		</div>

@@ -15,34 +15,26 @@ export const ACADEMIC_PROFILES = {
 	orcid: 'https://orcid.org/0000-0002-9132-7871'
 };
 
+/**
+ * The public address of the site, without a slash at the end.
+ * Change it here only: page addresses, the sitemap, robots.txt, llms.txt and
+ * structured data all follow it.
+ */
+const SITE_URL = 'https://pradnya.com';
+
+/** Turns a path into a full address, which search engines and social apps need */
+export function absoluteUrl(path: string) {
+	return /^https?:/.test(path) ? path : SITE_URL + path;
+}
+
 export const SITE_CONFIG = {
 	name: 'Andika Academy',
-	shortName: 'Andika Academy',
-	url: 'https://pradnya.com', // Replace with production domain if different
-	defaultTitle: 'I Ketut Andika Pradnyana | Andika Academy',
-	titleTemplate: '%s - Andika Academy',
+	url: SITE_URL,
 	description:
-		'Situs resmi & akademi I Ketut Andika Pradnyana, S.Pd., M.Pd. Bimbingan & edukasi seputar AI in Education, VR Learning, Publikasi Scopus, Metodologi Penelitian, dan Analisis Data.',
-	keywords: [
-		'I Ketut Andika Pradnyana',
-		'I Ketut Andika Pradnyana',
-		'Ketut Andika',
-		'Andika Pradnyana',
-		'Andika Academy',
-		'AI in Education',
-		'VR Learning',
-		'Publikasi Scopus',
-		'Metodologi Penelitian',
-		'Analisis Data',
-		'Andika'
-	],
+		'Situs resmi I Ketut Andika Pradnyana, dosen Universitas Pendidikan Ganesha yang mengembangkan AI dan virtual reality untuk pembelajaran.',
 	author: {
 		name: 'I Ketut Andika Pradnyana, S.Pd., M.Pd.',
 		shortName: 'I Ketut Andika Pradnyana',
-		role: 'Dosen, Peneliti & Edukator Teknopedagogi',
-		jobTitle: 'Lecturer & Researcher in Educational Technology',
-		avatar: 'https://pradnya.com/images/andika.png',
-		url: 'https://pradnya.com/about',
 		cvUrl: cvPdf,
 		sameAs: [
 			ACADEMIC_PROFILES.scholar,
@@ -51,17 +43,16 @@ export const SITE_CONFIG = {
 			'https://linkedin.com/in/iketutandikapradnyana'
 		]
 	},
-	publisher: {
-		name: 'Andika Academy',
-		logo: 'https://pradnya.com/favicon.svg'
-	},
 	contact: {
 		phone: '+62 813-3800-5074',
 		whatsapp: '6281338005074',
 		whatsappUrl: 'https://wa.me/6281338005074',
 		email: 'info@andikaacademy.id'
 	},
-	defaultOgImage: 'https://pradnya.com/images/andika.png'
+	shareImage: {
+		path: '/images/share.jpg',
+		alt: 'I Ketut Andika Pradnyana, dosen Universitas Pendidikan Ganesha'
+	}
 };
 
 // ==========================================
@@ -125,53 +116,78 @@ export const socialsConfig: SocialLink[] = [
 // JSON-LD SCHEMAS
 // ==========================================
 
-/**
- * Returns canonical Person JSON-LD object for I Ketut Andika Pradnyana
- */
+const PERSON_ID = `${SITE_URL}/about#person`;
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+/** Short references to the full descriptions below, for use inside other schemas */
+export const PERSON_REF = {
+	'@type': 'Person',
+	'@id': PERSON_ID,
+	name: SITE_CONFIG.author.shortName,
+	url: `${SITE_URL}/about`
+};
+export const ORGANIZATION_REF = {
+	'@type': 'Organization',
+	'@id': ORGANIZATION_ID,
+	name: SITE_CONFIG.name,
+	url: SITE_URL
+};
+
 export function getPersonSchema() {
 	return {
-		'@context': 'https://schema.org',
-		'@type': 'Person',
-		'@id': `${SITE_CONFIG.url}/about#person`,
-		name: SITE_CONFIG.author.name,
-		alternateName: [
-			'I Ketut Andika Pradnyana',
-			'I Ketut Andika Pradnyana',
-			'Ketut Andika',
-			'Andika Pradnyana',
-			'Andika'
-		],
-		url: SITE_CONFIG.author.url,
-		image: SITE_CONFIG.author.avatar,
-		jobTitle: SITE_CONFIG.author.jobTitle,
-		description: SITE_CONFIG.description,
+		...PERSON_REF,
+		honorificSuffix: 'S.Pd., M.Pd.',
+		alternateName: ['Ketut Andika', 'Andika Pradnyana'],
+		image: absoluteUrl('/images/andika.png'),
+		jobTitle: 'Dosen',
+		worksFor: {
+			'@type': 'CollegeOrUniversity',
+			name: 'Universitas Pendidikan Ganesha',
+			url: 'https://undiksha.ac.id'
+		},
 		knowsAbout: [
-			'Educational Technology',
-			'Artificial Intelligence in Education',
-			'Virtual Reality Learning',
-			'Scopus Academic Publishing',
-			'Research Methodology',
-			'Data Analysis'
+			'Teknologi pendidikan',
+			'Artificial intelligence dalam pendidikan',
+			'Pembelajaran virtual reality',
+			'Metodologi penelitian',
+			'Analisis data'
 		],
 		sameAs: SITE_CONFIG.author.sameAs
 	};
 }
 
-/**
- * Returns WebSite & Organization JSON-LD object
- */
 export function getOrganizationSchema() {
 	return {
-		'@context': 'https://schema.org',
-		'@type': 'EducationalOrganization',
-		'@id': `${SITE_CONFIG.url}/#organization`,
+		...ORGANIZATION_REF,
+		logo: absoluteUrl('/logo.png'),
+		description: siteConfig.brand.description,
+		founder: { '@id': PERSON_ID },
+		sameAs: socialsConfig.map((social) => social.url)
+	};
+}
+
+/** Tells Google which name to show for the site */
+export function getWebsiteSchema() {
+	return {
+		'@type': 'WebSite',
+		'@id': `${SITE_URL}/#website`,
 		name: SITE_CONFIG.name,
-		url: SITE_CONFIG.url,
-		logo: SITE_CONFIG.publisher.logo,
-		founder: {
-			'@type': 'Person',
-			name: SITE_CONFIG.author.name
-		},
-		description: SITE_CONFIG.description
+		alternateName: SITE_CONFIG.author.shortName,
+		url: `${SITE_URL}/`,
+		inLanguage: 'id',
+		publisher: { '@id': ORGANIZATION_ID }
+	};
+}
+
+/** The path to a page, from the home page down */
+export function getBreadcrumbSchema(steps: { name: string; path: string }[]) {
+	return {
+		'@type': 'BreadcrumbList',
+		itemListElement: [{ name: 'Beranda', path: '/' }, ...steps].map((step, index) => ({
+			'@type': 'ListItem',
+			position: index + 1,
+			name: step.name,
+			item: absoluteUrl(step.path)
+		}))
 	};
 }

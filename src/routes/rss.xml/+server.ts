@@ -1,45 +1,42 @@
 import { getAllPosts } from '$cms';
-import { SITE_CONFIG } from '$cms/site';
+import { absoluteUrl, SITE_CONFIG } from '$cms/site';
 
 export const prerender = true;
 
-const SITE_URL = SITE_CONFIG.url;
+const escapeXml = (text: string) =>
+	text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export async function GET() {
-	const posts = await getAllPosts();
+	const posts = (await getAllPosts()).filter((post) => !post.metadata.noindex);
 
 	const items = posts
-		.map(
-			(post) => `
+		.map(({ slug, metadata }) => {
+			const url = absoluteUrl(`/blogs/${slug}`);
+			return `
 		<item>
-			<title><![CDATA[${post.metadata.title}]]></title>
-			<description><![CDATA[${post.metadata.description}]]></description>
-			<link>${SITE_URL}/blogs/${post.slug}</link>
-			<guid isPermaLink="true">${SITE_URL}/blogs/${post.slug}</guid>
-			<pubDate>${new Date(post.metadata.date).toUTCString()}</pubDate>
-			<author>${SITE_CONFIG.author.name}</author>
-			${post.metadata.tags.map((tag) => `<category>${tag}</category>`).join('\n\t\t\t')}
-		</item>`
-		)
+			<title>${escapeXml(metadata.title)}</title>
+			<description>${escapeXml(metadata.description)}</description>
+			<link>${url}</link>
+			<guid isPermaLink="true">${url}</guid>
+			<pubDate>${new Date(metadata.date).toUTCString()}</pubDate>
+			<dc:creator>${escapeXml(SITE_CONFIG.author.shortName)}</dc:creator>
+			${metadata.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join('')}
+		</item>`;
+		})
 		.join('');
 
-	const rss = `<?xml version="1.0" encoding="UTF-8" ?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	return new Response(
+		`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 	<channel>
-		<title>Blog & Artikel - I Ketut Andika Pradnyana</title>
-		<description>Edukasi AI, VR Learning, Metodologi Penelitian, & Publikasi Scopus oleh I Ketut Andika Pradnyana</description>
-		<link>${SITE_URL}/blogs</link>
-		<atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-		<language>id</language>
-		<lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-		${items}
+		<title>Tulisan ${escapeXml(SITE_CONFIG.author.shortName)}</title>
+		<description>Panduan penelitian, analisis data, penulisan ilmiah, dan teknologi pembelajaran.</description>
+		<link>${absoluteUrl('/blogs')}</link>
+		<atom:link href="${absoluteUrl('/rss.xml')}" rel="self" type="application/rss+xml" />
+		<language>id</language>${items}
 	</channel>
-</rss>`;
-
-	return new Response(rss.trim(), {
-		headers: {
-			'Content-Type': 'application/xml',
-			'Cache-Control': 'max-age=0, s-maxage=3600'
-		}
-	});
+</rss>
+`,
+		{ headers: { 'Content-Type': 'application/rss+xml' } }
+	);
 }

@@ -11,7 +11,7 @@
 	import ProductCard from '$lib/components/ui/ProductCard.svelte';
 	import { formatPrice } from '$lib/format';
 	import { cart } from '$lib/stores/cart.svelte';
-	import { intro, reveal } from '$lib/motion';
+	import { reveal } from '$lib/motion';
 
 	let { product, relatedProducts = [] }: { product: Product; relatedProducts?: Product[] } =
 		$props();
@@ -57,12 +57,7 @@
 <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 	<BackLink href={resolve('/store')}>Semua produk</BackLink>
 
-	<div
-		{@attach intro}
-		data-motion
-		data-hero
-		class="grid gap-10 pt-12 lg:grid-cols-2 lg:gap-16 lg:pt-14"
-	>
+	<div data-hero class="grid gap-10 pt-12 lg:grid-cols-2 lg:gap-16 lg:pt-14">
 		<!-- The tile shows the name in large type, so it serves as the page heading -->
 		<h1 class="lg:sticky lg:top-28 lg:self-start">
 			<span class="sr-only">{product.name}</span>

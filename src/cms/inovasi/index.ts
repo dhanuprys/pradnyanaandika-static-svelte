@@ -57,7 +57,6 @@ export async function getInovasiById(id: string): Promise<EdtechInnovationWithCo
 /** Generate JSON-LD SoftwareApplication Schema for SEO. */
 export function getInovasiSchema(item: EdtechInnovation) {
 	return {
-		'@context': 'https://schema.org',
 		'@type': 'SoftwareApplication',
 		'@id': `${SITE_CONFIG.url}/portofolio#inovasi-${item.id}`,
 		name: item.title,

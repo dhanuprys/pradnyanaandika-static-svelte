@@ -1,8 +1,24 @@
 <!doctype html>
 <html lang="id">
 	<head>
-		<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-MN2RLFXWNL"></script>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="alternate" type="application/rss+xml" title="Tulisan" href="/rss.xml" />
+		<!-- Lets the stylesheet hide animated content only when scripts can show it again -->
+		<script>
+			document.documentElement.classList.add('js');
+		</script>
+		%sveltekit.head%
+		<!-- Google Analytics, after everything the page needs to appear -->
+		<script
+			async
+			fetchpriority="low"
+			src="https://www.googletagmanager.com/gtag/js?id=G-MN2RLFXWNL"
+		></script>
 		<script>
 			window.dataLayer = window.dataLayer || [];
 			function gtag() {
@@ -12,20 +28,6 @@
 
 			gtag('config', 'G-MN2RLFXWNL');
 		</script>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="text-scale" content="scale" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap"
-			rel="stylesheet"
-		/>
-		<!-- Lets the stylesheet hide animated content only when scripts can show it again -->
-		<script>
-			document.documentElement.classList.add('js');
-		</script>
-		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>

@@ -1,6 +1,6 @@
 import type { Product, ProductCategory } from './types';
 import { extractSlug } from '../utils';
-import { SITE_CONFIG } from '$cms/site';
+import { absoluteUrl, ORGANIZATION_REF, SITE_CONFIG } from '$cms/site';
 
 type ProductModule = { product: Omit<Product, 'id'> };
 
@@ -68,22 +68,23 @@ export async function getProductIds(): Promise<string[]> {
 
 /** Generate JSON-LD Product Schema for SEO. */
 export function getProductSchema(product: Product) {
+	const url = absoluteUrl(`/store/${product.id}`);
 	return {
-		'@context': 'https://schema.org',
 		'@type': 'Product',
-		'@id': `${SITE_CONFIG.url}/store/${product.id}`,
+		'@id': `${url}#product`,
 		name: product.name,
-		description: product.description || product.shortDescription,
-		image: product.images,
+		description: product.shortDescription,
+		image: product.images.map(absoluteUrl),
+		sku: product.id,
+		category: PRODUCT_CATEGORY_LABELS[product.category],
+		brand: { '@type': 'Brand', name: SITE_CONFIG.name },
 		offers: {
 			'@type': 'Offer',
+			url,
 			priceCurrency: product.currency,
 			price: product.price,
-			availability: 'https://schema.org/InStock'
-		},
-		brand: {
-			'@type': 'Brand',
-			name: SITE_CONFIG.name
+			availability: 'https://schema.org/InStock',
+			seller: ORGANIZATION_REF
 		}
 	};
 }

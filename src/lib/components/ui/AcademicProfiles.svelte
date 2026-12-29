@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ACADEMIC_PROFILES } from '$cms/site';
-	import sintaLogo from '$lib/assets/images/sinta.png';
+	import sintaLogo from '$lib/assets/images/sinta.webp';
 
 	let { class: className = '' }: { class?: string } = $props();
 	const labelId = $props.id();
@@ -35,7 +35,7 @@
 				rel="noopener noreferrer external"
 				class={linkClass}
 			>
-				<img src={sintaLogo} alt="" width="128" height="128" class="size-6" />
+				<img src={sintaLogo} alt="" width="72" height="72" class="size-6" />
 				SINTA
 			</a>
 		</li>

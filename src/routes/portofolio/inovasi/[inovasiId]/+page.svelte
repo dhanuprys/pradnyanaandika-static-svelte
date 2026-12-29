@@ -2,7 +2,7 @@
 	import type { Component } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { getInovasiSchema, INOVASI_STATUS_LABELS } from '$cms';
-	import { SITE_CONFIG } from '$cms/site';
+	import { getBreadcrumbSchema } from '$cms/site';
 	import SEO from '$lib/components/seo/SEO.svelte';
 	import BackLink from '$lib/components/ui/BackLink.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
@@ -20,12 +20,16 @@
 </script>
 
 <SEO
-	title="{inovasi.title} | I Ketut Andika Pradnyana"
+	title={inovasi.title}
 	description={inovasi.description}
-	canonical="{SITE_CONFIG.url}/portofolio/inovasi/{inovasi.id}"
-	type="article"
-	image={inovasi.image || SITE_CONFIG.defaultOgImage}
-	jsonLd={getInovasiSchema(inovasi)}
+	path="/portofolio/inovasi/{inovasi.id}"
+	jsonLd={[
+		getInovasiSchema(inovasi),
+		getBreadcrumbSchema([
+			{ name: 'Portofolio', path: '/portofolio' },
+			{ name: inovasi.title, path: `/portofolio/inovasi/${inovasi.id}` }
+		])
+	]}
 />
 
 <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">

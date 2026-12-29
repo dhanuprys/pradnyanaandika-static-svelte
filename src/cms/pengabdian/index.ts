@@ -52,8 +52,8 @@ export function getPengabdianById(id: string): PengabdianProgram | undefined {
 /** Generate JSON-LD Event Schema for SEO */
 export function getPengabdianSchema(item: PengabdianProgram) {
 	return {
-		'@context': 'https://schema.org',
-		'@type': 'Event',
+		// Not an Event: that would need exact dates
+		'@type': 'Project',
 		'@id': `${SITE_CONFIG.url}/portofolio#pengabdian-${item.id}`,
 		name: item.title,
 		description: item.description,
