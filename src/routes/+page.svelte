@@ -6,6 +6,7 @@
 	import poseImg from '$lib/assets/images/pose.png';
 	import PostList from '$lib/components/blog/PostList.svelte';
 	import SEO from '$lib/components/seo/SEO.svelte';
+	import AcademicProfiles from '$lib/components/ui/AcademicProfiles.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import ContactPanel from '$lib/components/ui/ContactPanel.svelte';
 	import ProductCard from '$lib/components/ui/ProductCard.svelte';
@@ -77,6 +78,7 @@
 				<Button href={resolve('/portofolio')}>Lihat riset</Button>
 				<Button variant="text" href={SITE_CONFIG.author.cvUrl} target="_blank">Unduh CV</Button>
 			</div>
+			<AcademicProfiles class="mt-8" />
 		</div>
 
 		<div
